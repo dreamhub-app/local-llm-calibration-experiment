@@ -1,25 +1,26 @@
-# Opzione 1 — correggere senza toccare il modello
+# Option 1 — correct without touching the model
 
-Parte dai dati già raccolti in `../00-data-collection/` (non li modifica).
+Starts from the data already collected in `../00-data-collection/` (doesn't modify it).
 
-- `analizza.py` — il report base: Brier score e tabella di calibrazione per ciascuno dei tre segnali grezzi (confidenza dichiarata, entropia, self-consistency), per ciascun modello.
-- `ricalibrazione_e_composito.py` — le due tecniche vere e proprie, valutate con cross-validation a 5 fold (così il Brier score riportato è onesto, non ottimistico, nonostante il campione piccolo):
-  1. **Ricalibrazione (Platt scaling)**: raddrizza la sola confidenza dichiarata con una regressione logistica 1D.
-  2. **Segnale composito**: combina le tre firme con una regressione logistica a 3 variabili.
+- `analizza.py` — the base report: Brier score and calibration table for each of the three raw signals (declared confidence, entropy, self-consistency), per model.
+- `ricalibrazione_e_composito.py` — the two real techniques, evaluated with 5-fold cross-validation (so the reported Brier score is honest, not optimistic, despite the small sample):
+  1. **Recalibration (Platt scaling)**: straightens out declared confidence alone with a 1D logistic regression.
+  2. **Composite signal**: combines the three signatures with a 3-variable logistic regression.
 
-## Risultato (run del 30/11/2026 su 60 domande, poi confermato su 240)
+## Result (run of 2026-11-30 on 60 questions, later confirmed on 240)
 
-| Modello | Confidenza dichiarata, grezza | Ricalibrata | Composito (3 firme) |
+| Model | Declared confidence, raw | Recalibrated | Composite (3 signals) |
 |---|---|---|---|
-| LFM3-1.7B (60 domande) | Brier 0,261 | Brier 0,204 (+22%) | **Brier 0,201 (+23%)** |
-| Qwen3.5-9B (60 domande) | Brier 0,050 | Brier 0,050 (+0%) | **Brier 0,035 (+31%)** |
-| LFM3-1.7B (240 domande) | Brier 0,262 | Brier 0,198 (+25%) | **Brier 0,179 (+32%)** |
-| Qwen3.5-9B (240 domande) | Brier 0,068 | Brier 0,063 (+8%) | **Brier 0,041 (+41%)** |
+| LFM3-1.7B (60 questions) | Brier 0.261 | Brier 0.204 (+22%) | **Brier 0.201 (+23%)** |
+| Qwen3.5-9B (60 questions) | Brier 0.050 | Brier 0.050 (+0%) | **Brier 0.035 (+31%)** |
+| LFM3-1.7B (240 questions) | Brier 0.262 | Brier 0.198 (+25%) | **Brier 0.179 (+32%)** |
+| Qwen3.5-9B (240 questions) | Brier 0.068 | Brier 0.063 (+8%) | **Brier 0.041 (+41%)** |
 
-**La ricalibrazione da sola ha un limite strutturale**: può solo correggere un *livello* sbagliato (sposta la scala), non può creare discriminazione dove il segnale originale non ne ha. Su Qwen3.5 la confidenza dichiarata è quasi una costante (100% su quasi tutte le domande): ricalibrarla sposta quel livello al valore medio giusto, ma resta comunque debole nel distinguere le domande rischiose da quelle sicure.
+**Recalibration alone has a structural limit**: it can only correct a wrong *level* (shifts the scale), it cannot create discrimination where the original signal has none. On Qwen3.5 declared confidence is nearly constant (100% on almost every question): recalibrating it shifts that level to the right average value, but it stays weak at telling risky questions apart from safe ones.
 
-**Il segnale composito invece funziona bene**, su entrambi i modelli, perché si appoggia sull'entropia e sulla self-consistency (pesi di gran lunga maggiori di quello della confidenza dichiarata in ogni fit — anzi, nel run a 240 domande il peso della confidenza dichiarata diventa **negativo** in entrambi i modelli: il modello composito ha imparato che quel segnale, da solo, è più rumore che informazione). Con 240 domande il composito mostra una progressione pulita e monotona: su LFM3, l'accuratezza reale sale da 0% (bucket 20-39%) a 68,2% a 74,6% a 78,9% (bucket 80-99%); su Qwen3.5 da 25% a 25% a 64,3% a 97,7%. Il segnale composito sa davvero distinguere le domande rischiose da quelle sicure — la confidenza dichiarata da sola no.
+**The composite signal works well instead**, on both models, because it leans on entropy and self-consistency (weights far larger than declared confidence's in every fit — in fact, in the 240-question run, declared confidence's weight becomes **negative** on both models: the composite model learned that this signal, alone, is more noise than information). With 240 questions the composite shows a clean, monotonic progression: on LFM3, real accuracy rises 0% (20-39% bucket) → 68.2% → 74.6% → 78.9% (80-99% bucket); on Qwen3.5 from 25% → 25% → 64.3% → 97.7%. The composite signal genuinely tells risky questions apart from safe ones — declared confidence alone doesn't.
 
-## Idee non ancora implementate (a basso rapporto beneficio/sforzo con 60 domande per modello)
-- Self-consistency "semantica": raggruppare risposte equivalenti nel significato invece che nella stringa esatta (richiederebbe un'altra chiamata al modello come giudice, o un embedding).
-- Allargare il benchmark (più di 60 domande) per ridurre il rumore statistico, specialmente nei bucket con pochi esempi.
+## Ideas not yet implemented (low benefit/effort ratio with 60 questions per model)
+
+- "Semantic" self-consistency: group answers that are equivalent in meaning instead of exact string match (would need another model call as a judge, or an embedding).
+- Widen the benchmark (more than 60 questions) to reduce statistical noise, especially in buckets with few examples.

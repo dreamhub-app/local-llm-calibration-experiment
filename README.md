@@ -1,18 +1,18 @@
-# Calibrazione LLM locale
+# Local LLM Calibration
 
-**For an English research report covering the whole project (all 11 experiment folders, methodology, limitations, figures): see [`REPORT.md`](REPORT.md).** This `README.md` is the original Italian working index, kept for local/day-to-day context.
+**For the full research report covering the whole project (all 11 experiment folders, methodology, limitations, figures): see [`REPORT.md`](REPORT.md).** This `README.md` is a short working index into the folders below.
 
-Dare a un modello locale (via `llama-server`, lo stesso motore usato in `~/ia/`) una forma di "metacognizione" misurabile: sapere quando è probabile che stia sbagliando.
+Give a local model (via `llama-server`, the same engine used in `~/ia/`) a measurable form of "metacognition": knowing when it's likely to be wrong.
 
-## Struttura
+## Structure
 
-| Cartella | Stato | Cosa contiene |
+| Folder | Status | Contents |
 |---|---|---|
-| `00-data-collection/` | fatto | Il benchmark (60 domande, risposta nota) e lo script che accende un modello alla volta, raccoglie tre segnali di incertezza (confidenza dichiarata, entropia, self-consistency) e li salva in CSV. Già eseguito su LFM3-1.7B e Qwen3.5-9B. |
-| `01-post-hoc/` | fatto | Correggere i segnali già raccolti senza toccare il modello: ricalibrazione (Platt scaling) e segnale composito. Vedi il suo `README.md` per i risultati. |
-| `02-conformal-risk-control/` | fatto (primo giro) | Conformal risk control: garanzie statistiche formali invece di una stima di confidenza. Funziona, ma mostra che con 60 domande per modello si riesce a garantire solo soglie larghe (alpha=0,30) — vedi il suo `README.md`. |
-| `03-training/` | sospesa | Fine-tuning/RLHF mirato sulla calibrazione — serve uno stack di addestramento che oggi non c'è su questa macchina. |
+| `00-data-collection/` | done | The benchmark (60 questions, known answers) and the script that starts one model at a time, collects three uncertainty signals (declared confidence, entropy, self-consistency), and saves them to CSV. Already run on LFM3-1.7B and Qwen3.5-9B. |
+| `01-post-hoc/` | done | Correcting the already-collected signals without touching the model: recalibration (Platt scaling) and a composite signal. See its `README.md` for results. |
+| `02-conformal-risk-control/` | done (first pass) | Conformal risk control: a formal statistical guarantee instead of a confidence estimate. Works, but shows that with 60 questions per model only wide thresholds (alpha=0.30) can be guaranteed — see its `README.md`. |
+| `03-training/` | suspended | Fine-tuning/RLHF targeted at calibration — would need a training stack this machine doesn't currently have. |
 
-## Risultato principale finora
+## Main result so far
 
-La confidenza che un LLM dichiara a parole su di sé è quasi inutile come segnale: nel modello piccolo (LFM3) è sistematicamente gonfiata, in quello più capace (Qwen3.5) è semplicemente costante (sempre "100%"). Un segnale che il modello produce comunque — l'entropia dei token generati — insieme alla self-consistency tra più campionamenti, discrimina molto meglio le domande su cui il modello sta per sbagliare. Dettagli e numeri in `01-post-hoc/README.md`.
+A model's stated confidence is nearly useless as a signal: on the small model (LFM3) it is systematically inflated, on the more capable one (Qwen3.5) it is simply constant (almost always "100%"). A signal the model produces anyway — the entropy of its generated tokens — together with self-consistency across multiple samples, discriminates much better between questions it's about to get wrong. Details and numbers in `01-post-hoc/README.md`.

@@ -1,135 +1,141 @@
-# Punto 0 — rompere la staticità: memoria di calibrazione per categoria
+# Point 0 — breaking statelessness: per-category calibration memory
 
-Prima tappa della roadmap verso una metacognizione più "umana" (vedi memoria
-`calibrazione-llm-metacognizione-umana`): niente training, un diario esterno
-persistente che accumula nel tempo quanto il modello è davvero calibrato in
-ogni categoria, e lo rinietta nel prompt prima di chiedere la confidenza.
+First step of the roadmap toward more "human-like" metacognition (see the
+`calibrazione-llm-metacognizione-umana` memory): no training, a persistent
+external diary that accumulates over time how well-calibrated the model
+really is in each category, and feeds it back into the prompt before
+asking for confidence.
 
-## Come funziona
+## How it works
 
-- `memoria.py` — store SQLite (`memoria.db`, non versionato). Una riga per
-  `(modello, domanda_id)`: un rerun della stessa domanda sovrascrive la riga
-  precedente invece di farla contare due volte, così le statistiche restano
-  corrette anche rilanciando più volte lo stesso benchmark.
-  `statistiche_categoria()` aggrega al volo con una query SQL (sempre
-  aggiornata, nessun passo di "ricalcolo" separato). `riassunto_per_prompt()`
-  genera il testo da iniettare nel system prompt: accuratezza reale vs.
-  confidenza media dichiarata per quella categoria, con un'etichetta
-  sovra/sotto-confidente/calibrato se il divario supera 15 punti percentuali.
-  Non dice nulla (ritorna `None`) se la categoria ha meno di 5 domande di
-  storia, per non iniettare una statistica rumorosa.
-- `aggiorna_memoria.py` — ingerisce uno o più CSV di `../00-data-collection/`
-  nello store. Idempotente, si può rilanciare quante volte si vuole.
-- `../00-data-collection/run_calibrazione.py --usa-memoria` — con questo flag
-  (opzionale, default off per non rompere la confrontabilità con i run
-  storici già raccolti) il run: (1) prima di chiedere la confidenza su ogni
-  domanda, legge la nota di calibrazione per quella categoria+modello e la
-  appende al system prompt; (2) dopo aver raccolto risultato e segnali,
-  registra subito la nuova riga nello store. Lo store quindi cresce da solo
-  ad ogni run, senza bisogno di richiamare `aggiorna_memoria.py` a parte.
+- `memoria.py` — a SQLite store (`memoria.db`, not versioned). One row per
+  `(model, question_id)`: rerunning the same question overwrites the
+  previous row instead of counting it twice, so the statistics stay
+  correct even after rerunning the same benchmark multiple times.
+  `statistiche_categoria()` aggregates on the fly with a SQL query (always
+  up to date, no separate "recompute" step). `riassunto_per_prompt()`
+  generates the text to inject into the system prompt: real accuracy vs.
+  average declared confidence for that category, with an
+  over/under-confident/calibrated label if the gap exceeds 15 percentage
+  points. Returns nothing (`None`) if the category has fewer than 5
+  historical questions, to avoid injecting a noisy statistic.
+- `aggiorna_memoria.py` — ingests one or more CSVs from
+  `../00-data-collection/` into the store. Idempotent, can be rerun as many
+  times as needed.
+- `../00-data-collection/run_calibrazione.py --usa-memoria` — with this
+  flag (optional, off by default so it doesn't break comparability with
+  already-collected historical runs), the run: (1) before asking for
+  confidence on each question, reads the calibration note for that
+  category+model and appends it to the system prompt; (2) after collecting
+  the result and signals, immediately registers the new row in the store.
+  The store therefore grows on its own with every run, with no need to
+  separately call `aggiorna_memoria.py`.
 
-## Stato: testato su LFM3, funziona
+## Status: tested on LFM3, works
 
-`memoria.db` è stato popolato ingerendo i due CSV esistenti (240 domande x 2
-modelli). Esempio di nota generata:
+`memoria.db` was populated by ingesting the two existing CSVs (240
+questions x 2 models). Example generated note:
 
-> LFM3, categoria Matematica: accuratezza reale 65%, confidenza media
-> dichiarata 100% → **SOVRACONFIDENTE** (coerente col risultato principale
-> già noto in `01-post-hoc/`).
-> Qwen3.5, stesse categorie: divari sempre sotto i 15 punti → "ben calibrato"
-> con la soglia attuale.
+> LFM3, Matematica category: real accuracy 65%, average declared
+> confidence 100% → **OVERCONFIDENT** (consistent with the main result
+> already known from `01-post-hoc/`).
+> Qwen3.5, same categories: gaps always under 15 points → "well calibrated"
+> under the current threshold.
 
-### Esperimento (01/12/2026): LFM3 con vs. senza nota, 240 domande
+### Experiment (2026-12-01): LFM3 with vs. without the note, 240 questions
 
-Rilanciato il benchmark completo su LFM3 con `--usa-memoria`, usando una
-**copia** dello store (`memoria_test_lfm3.db`, non versionata) seminata con
-lo storico completo (40 domande/categoria) sotto la stessa identità `lfm3`
-del run originale, così la nota è piena dal primo colpo invece di doversi
-ricostruire da zero (vedi nota sotto su un primo tentativo fallito).
+Reran the full benchmark on LFM3 with `--usa-memoria`, using a **copy** of
+the store (`memoria_test_lfm3.db`, not versioned) seeded with the full
+history (40 questions/category) under the same `lfm3` identity as the
+original run, so the note is full from the first call instead of having to
+rebuild from zero (see note below on a first attempt that failed).
 
-| | Confidenza media dichiarata | Brier score |
+| | Average declared confidence | Brier score |
 |---|---|---|
-| Senza memoria (baseline) | 99,3% | 0,262 |
-| **Con memoria** | 93,9% | **0,226 (−14%)** |
+| Without memory (baseline) | 99.3% | 0.262 |
+| **With memory** | 93.9% | **0.226 (−14%)** |
 
-L'accuratezza reale resta identica (73,8%) perché la nota agisce solo sulla
-chiamata che chiede la confidenza, non su quella che genera la risposta
-(deterministica, temperatura 0). La confidenza dichiarata scende in tutte le
-6 categorie (−4 a −8 punti) e il Brier score migliora in 5 su 6 (invariato
-in Logica). È un **nudge qualitativo**: il modello modera genericamente la
-confidenza perché "gli è stato detto che è sovraconfidente", ma non arriva a
-correggersi fino al vero tasso di errore (resta su 92-95% dichiarato contro
-62-80% reale) — non è una ricalibrazione numerica vera e propria.
+Real accuracy stays identical (73.8%) because the note only affects the
+call that asks for confidence, not the one that generates the answer
+(deterministic, temperature 0). Declared confidence drops in all 6
+categories (−4 to −8 points) and Brier score improves in 5 of 6
+(unchanged in Logica). This is a **qualitative nudge**: the model
+generically moderates its confidence because "it's been told it's
+overconfident", but doesn't actually correct itself down to the real error
+rate (stays at 92-95% declared vs. 62-80% real) — not a true numeric
+recalibration.
 
-Per contesto, questo (0,262 → 0,226) sta a metà strada tra il baseline e la
-ricalibrazione statistica formale di `01-post-hoc/` (→ 0,198 con Platt
-scaling, → 0,179 col segnale composito). Una singola frase di testo in
-linguaggio naturale, senza nessuna formula, recupera già circa metà del
-guadagno di una ricalibrazione statistica dedicata — prova diretta che
-l'"esperienza accumulata e riniettata" è una leva reale, non solo un'idea.
+For context, this (0.262 → 0.226) sits about halfway between the baseline
+and the formal statistical recalibration from `01-post-hoc/` (→ 0.198 with
+Platt scaling, → 0.179 with the composite signal). A single natural-
+language sentence, with no formula at all, already recovers about half the
+gain of a dedicated statistical recalibration — direct proof that
+"accumulated and fed-back experience" is a real lever, not just an idea.
 
-**Attenzione a un errore già fatto una volta**: un primo tentativo aveva
-usato `--etichetta lfm3_memoria` (per non sovrascrivere il CSV originale),
-ma questo fa sì che la nota venga calcolata sotto una chiave di memoria
-diversa da `lfm3`, quindi parte da zero storia invece di usare le 40
-domande/categoria già note — il test così non misura nulla di utile per le
-prime ~5-10 domande di ogni categoria. La soluzione è il flag
-`--memoria-db`: punta a una **copia** del DB che già contiene lo storico
-sotto l'identità giusta (`lfm3`), lasciando `--etichetta lfm3` e cambiando
-solo `--output` per non toccare il CSV baseline. Lo store principale
-(`memoria.db`) non è mai stato toccato da questi test.
+**Watch out for a mistake already made once**: a first attempt used
+`--etichetta lfm3_memoria` (to avoid overwriting the original CSV), but
+this makes the note get computed under a different memory key than
+`lfm3`, so it starts from zero history instead of using the 40
+questions/category already known — the test then measures nothing useful
+for the first ~5-10 questions of each category. The fix is the
+`--memoria-db` flag: point it at a **copy** of the DB that already
+contains the history under the right identity (`lfm3`), leaving
+`--etichetta lfm3` unchanged and only changing `--output` so the baseline
+CSV isn't touched. The main store (`memoria.db`) was never touched by
+these tests.
 
-### Esperimento 2 (01/12/2026): stile "numerico" vs "qualitativo", LFM3
+### Experiment 2 (2026-12-01): "numeric" vs. "qualitative" style, LFM3
 
-Aggiunto `--memoria-stile numerico`: oltre all'etichetta sovra/sotto-
-confidente, la nota dà anche il numero esatto a cui puntare ("punta a un
-valore vicino a {accuratezza}%, non a 100%"). Stesso benchmark, stesso
-storico pulito (copia fresca del DB, mai lo stile qualitativo già girato
-sopra, per non ripartire da una confidenza già abbassata):
+Added `--memoria-stile numerico`: besides the over/under-confident label,
+the note now also gives the exact number to aim for ("aim for a value
+close to {accuracy}%, not 100%"). Same benchmark, same clean history (a
+fresh copy of the DB, never the qualitative style already run above, so it
+doesn't start from an already-lowered confidence):
 
-| Stile | Confidenza media | Brier score |
+| Style | Average confidence | Brier score |
 |---|---|---|
-| Nessuna memoria (baseline) | 99,3% | 0,262 |
-| Qualitativo (solo etichetta) | 93,9% | 0,226 (−14%) |
-| **Numerico (anche il target)** | 86,7% | **0,208 (−21%)** |
+| No memory (baseline) | 99.3% | 0.262 |
+| Qualitative (label only) | 93.9% | 0.226 (−14%) |
+| **Numeric (also the target)** | 86.7% | **0.208 (−21%)** |
 
-Dare il numero esplicito funziona meglio della sola etichetta: il modello si
-avvicina di più al vero tasso di errore (86,7% dichiarato contro 73,8%
-reale — ancora non ci arriva, ma il divario residuo si è quasi dimezzato
-rispetto al baseline). A 0,208 siamo ora molto vicini alla ricalibrazione
-statistica formale di `01-post-hoc/` (Platt scaling: 0,198). Non è
-monotono in ogni singola categoria (Geografia e Storia migliorano meno col
-numerico che col qualitativo — rumore su campioni da 40, non un pattern
-sistematico), ma il totale migliora in modo netto.
+Giving the explicit number works better than the label alone: the model
+gets closer to the real error rate (86.7% declared vs. 73.8% real — still
+not there, but the residual gap is nearly halved compared to baseline). At
+0.208 we're now very close to `01-post-hoc/`'s formal statistical
+recalibration (Platt scaling: 0.198). It's not monotonic in every single
+category (Geografia and Storia improve less with the numeric style than
+the qualitative one — noise on samples of 40, not a systematic pattern),
+but the total improves clearly.
 
-### Esperimento 3 (01/12/2026): verifica su Qwen3.5 (stile numerico)
+### Experiment 3 (2026-12-01): checked on Qwen3.5 (numeric style)
 
-Ipotesi: su un modello già calibrato entro soglia in ogni categoria (vedi
-`statistiche_categoria` per `qwen35` sopra), la nota dovrebbe cambiare poco
-o nulla, perché dice "sei già ben calibrato, continua così" invece di
-spingere verso un numero diverso. Confermato:
+Hypothesis: on a model already calibrated within threshold in every
+category (see `statistiche_categoria` for `qwen35` above), the note should
+change little or nothing, because it says "you're already well calibrated,
+keep going" instead of pushing toward a different number. Confirmed:
 
-| | Confidenza media | Brier score |
+| | Average confidence | Brier score |
 |---|---|---|
-| Baseline | 99,6% | 0,068 |
-| Con nota (numerico) | 99,9% | 0,066 |
+| Baseline | 99.6% | 0.068 |
+| With note (numeric) | 99.9% | 0.066 |
 
-Variazione trascurabile, in entrambe le direzioni per categoria (quasi
-tutte identiche, Cultura leggermente migliore). Il meccanismo si comporta
-bene: non forza una correzione dove la storia non la giustifica.
+Negligible change, in both directions per category (almost all identical,
+Cultura slightly better). The mechanism behaves well: it doesn't force a
+correction where history doesn't justify one.
 
-## Limiti noti / prossimi passi
+## Known limits / next steps
 
-- È memoria **aggregata per categoria**, non episodica: non ricorda "la
-  domanda m07 specificamente", solo la tendenza della categoria. La memoria
-  episodica (retrieval per similarità semantica di domande simili già viste)
-  resta l'opzione più ricca, non ancora costruita.
-- Anche con lo stile numerico il modello non converge del tutto al vero
-  tasso di errore (resta uno scarto di ~13 punti su LFM3): o il modello non
-  segue l'istruzione numerica alla lettera, o la aggiusta solo in parte
-  verso il centro. Da capire se un'istruzione ancora più direttiva (o
-  ripetuta/rinforzata) chiude il resto del divario, con rendimenti
-  probabilmente calanti.
-- La soglia dei 15 punti e il minimo di 5 domande restano scelte ad-hoc.
-- Prossimo passo della roadmap: punto 1, introspezione granulare per
-  singolo passo di ragionamento invece che per intera risposta.
+- This is memory **aggregated per category**, not episodic: it doesn't
+  remember "question m07 specifically", only the category's tendency.
+  Episodic memory (retrieval by semantic similarity to already-seen
+  similar questions) remains the richer option, not yet built.
+- Even with the numeric style the model doesn't fully converge to the real
+  error rate (a gap of ~13 points remains on LFM3): either the model
+  doesn't follow the numeric instruction to the letter, or it only
+  partially adjusts toward the center. Worth understanding whether an even
+  more directive (or repeated/reinforced) instruction closes the rest of
+  the gap, probably with diminishing returns.
+- The 15-point threshold and the minimum of 5 questions remain ad-hoc
+  choices.
+- Next roadmap step: point 1, granular introspection for a single
+  reasoning step instead of the whole answer.

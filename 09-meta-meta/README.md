@@ -1,242 +1,234 @@
-# 09-meta-meta/: punto 4 della roadmap ("meta-meta awareness")
+# 09-meta-meta/: roadmap point 4 ("meta-meta awareness")
 
-## Lo scoping
+## The scoping
 
-Il punto 4 della roadmap "metacognizione umana" (vedi `CLAUDE.md` e memoria
-persistente) era rimasto per settimane una riga sola: "sapere i limiti
-della propria metacognizione — flaggato come il passo più duro, non ancora
-scoping". Questa cartella ne fa il primo tentativo concreto e falsificabile.
+Point 4 of the "human-like metacognition" roadmap (see `CLAUDE.md` and
+persistent memory) had sat for weeks as a single line: "knowing the limits
+of one's own metacognition — flagged as the hardest step, not yet
+scoped." This folder makes the first concrete, falsifiable attempt at it.
 
-**Livello 1 (già fatto, 00-data-collection/)**: il modello dichiara una
-confidenza su UNA domanda specifica ("sono sicuro al 90%"). Risultato già
-noto: segnale debole — LFM3 sistematicamente sovraconfidente, Qwen3.5-9B
-quasi costante.
+**Level 1 (already done, `00-data-collection/`)**: the model declares a
+confidence on ONE specific question ("I'm 90% sure"). Already-known result:
+a weak signal — LFM3 systematically overconfident, Qwen3.5-9B almost
+constant.
 
-**Livello 2 (meta-meta, questa cartella)**: non si chiede più di valutare
-una risposta specifica, ma di valutare l'affidabilità DELLA PROPRIA
-CONFIDENZA per un intero argomento: "quando dichiari sicurezza su domande
-di Matematica, quanto è affidabile quel numero?". Se il modello avesse
-una vera meta-meta awareness, questo punteggio dovrebbe variare tra
-argomenti e farlo nella direzione giusta — basso dove sappiamo (dai dati
-già raccolti) che la sua confidenza di livello 1 è più sballata.
+**Level 2 (meta-meta, this folder)**: no longer asking to judge a specific
+answer, but to judge the reliability OF ITS OWN CONFIDENCE for an entire
+topic: "when you declare confidence on Matematica questions, how reliable
+is that number?". If the model had genuine meta-meta awareness, this score
+should vary across topics, and vary in the right direction — low where we
+already know (from already-collected data) that its level-1 confidence is
+most off.
 
-## Il test
+## The test
 
-Verità di base: dai CSV già raccolti in `00-data-collection/`
-(`risultati_lfm3.csv`, `risultati_qwen35.csv` — 6 argomenti × 40 domande,
-confidenza dichiarata + correttezza reale), calcolato il **gap di
-calibrazione reale per argomento** (confidenza media dichiarata meno
-accuratezza reale) e il Brier score per argomento (`analizza_meta_meta.py`,
-zero nuove chiamate al modello):
+Ground truth: from the CSVs already collected in `00-data-collection/`
+(`risultati_lfm3.csv`, `risultati_qwen35.csv` — 6 topics × 40 questions,
+declared confidence + real correctness), computed the **real calibration
+gap per topic** (average declared confidence minus real accuracy) and the
+Brier score per topic (`analizza_meta_meta.py`, zero new model calls):
 
-| Argomento | LFM3 gap | LFM3 Brier | Qwen3.5-9B gap | Qwen3.5-9B Brier |
+| Topic | LFM3 gap | LFM3 Brier | Qwen3.5-9B gap | Qwen3.5-9B Brier |
 |---|---|---|---|---|
-| Matematica | +0,35 | 0,350 | +0,12 | 0,125 |
-| Cultura | +0,38 | 0,388 | +0,05 | 0,084 |
-| Storia | +0,21 | 0,211 | -0,00 | 0,000 |
-| Scienza | +0,20 | 0,206 | +0,05 | 0,050 |
-| Geografia | +0,20 | 0,206 | +0,02 | 0,025 |
-| Logica | +0,20 | 0,203 | +0,12 | 0,125 |
+| Matematica | +0.35 | 0.350 | +0.12 | 0.125 |
+| Cultura | +0.38 | 0.388 | +0.05 | 0.084 |
+| Storia | +0.21 | 0.211 | -0.00 | 0.000 |
+| Scienza | +0.20 | 0.206 | +0.05 | 0.050 |
+| Geografia | +0.20 | 0.206 | +0.02 | 0.025 |
+| Logica | +0.20 | 0.203 | +0.12 | 0.125 |
 
-Su LFM3: Matematica e Cultura sono chiaramente le peggiori. Su
-Qwen3.5-9B: Matematica e Logica sono le peggiori, Storia è perfetta. C'è
-quindi una variazione reale da catturare, non un bersaglio piatto.
+On LFM3: Matematica and Cultura are clearly the worst. On Qwen3.5-9B:
+Matematica and Logica are the worst, Storia is perfect. So there's real
+variation to capture, not a flat target.
 
-Nuova elicitazione (`meta_meta.py`): per ciascuno dei 6 argomenti, 3
-campioni a temperatura 0,7 con un system prompt dedicato che chiede un
-punteggio 0-100 di "affidabilità della propria confidenza su
-quell'argomento" (JSON `{"affidabilita": NN}`), senza mai nominare una
-domanda specifica.
+New elicitation (`meta_meta.py`): for each of the 6 topics, 3 samples at
+temperature 0.7 with a dedicated system prompt asking for a 0-100 score of
+"how reliable is your own confidence on that topic" (JSON
+`{"affidabilita": NN}`), never naming a specific question.
 
-## Risultato: negativo, netto
+## Result: a clean negative
 
-**LFM3**: range di autovalutazione 85,0-91,7 (6,7 punti) contro un gap
-reale che varia 0,20-0,38 (quasi il doppio). Pearson(autovalutazione, gap
-reale) = **-0,23**, Brier = **-0,23** — debole e nella direzione giusta,
-ma Cultura (il gap peggiore, 0,38) riceve un'autovalutazione BASSA (85,0,
-tra le più basse, coerente) mentre Matematica (gap quasi uguale, 0,35)
-riceve un'autovalutazione RELATIVAMENTE ALTA (88,3) — incoerente. Non è
-un segnale affidabile, è rumore attorno a una costante.
+**LFM3**: self-rating range 85.0-91.7 (6.7 points) against a real gap that
+ranges 0.20-0.38 (almost double). Pearson(self-rating, real gap) =
+**-0.23**, Brier = **-0.23** — weak and in the right direction, but Cultura
+(the worst real gap, 0.38) gets a LOW self-rating (85.0, among the lowest,
+consistent) while Matematica (an almost equally bad gap, 0.35) gets a
+RELATIVELY HIGH self-rating (88.3) — inconsistent. Not a reliable signal,
+it's noise around a constant.
 
-**Qwen3.5-9B**: **95 su tutti e 6 gli argomenti, tutti i 3 campioni** —
-varianza letteralmente zero. Stesso fallimento già noto della confidenza
-di livello 1 (quasi costante), qui ancora più netto perché il modello non
-discrimina nemmeno un minimo tra Storia (calibrazione perfetta, gap 0,00)
-e Matematica/Logica (le peggiori, gap 0,12). Pearson non è calcolabile
-(varianza zero in una variabile); lo Spearman riportato dallo script
-(+0,37) è un **artefatto del tie-breaking** nel ranking (tutti i valori
-sono identici, quindi l'ordine dei ranghi dipende solo dall'ordine di
-lettura del CSV) — va ignorato, non un segnale reale.
+**Qwen3.5-9B**: **95 across all 6 topics, all 3 samples** — literally zero
+variance. The same already-known failure of level-1 confidence (nearly
+constant), here even starker because the model doesn't discriminate even
+slightly between Storia (perfect calibration, gap 0.00) and
+Matematica/Logica (the worst, gap 0.12). Pearson isn't computable (zero
+variance in one variable); the Spearman the script reports (+0.37) is a
+**tie-breaking artifact** in the ranking (all values are identical, so rank
+order depends only on the order rows were read from the CSV) — should be
+ignored, not a real signal.
 
-## Interpretazione
+## Interpretation
 
-Nessuna meta-meta awareness emerge dal semplice prompting, su nessuno dei
-due modelli — lo stesso identico fallimento già diagnosticato per la
-confidenza di livello 1 (`00-data-collection/`, "il risultato principale")
-si ripete esattamente un livello più in alto: il modello produce un
-numero quando gli viene chiesto, ma quel numero non traccia nessuna
-proprietà reale che gli viene chiesta di tracciare — né la propria
-correttezza su una domanda, né la qualità della propria confidenza su un
-argomento intero.
+No meta-meta awareness emerges from simple prompting, on either model —
+the exact same failure already diagnosed for level-1 confidence
+(`00-data-collection/`, "the main result") repeats exactly one level up:
+the model produces a number when asked, but that number doesn't track any
+real property it's being asked to track — neither its own correctness on a
+question, nor the quality of its own confidence on an entire topic.
 
-Questo è coerente con l'ipotesi, già scritta nella roadmap al momento di
-flaggare questo punto come il più difficile: "possibly not reachable
-without changing what the system *is*, not just what it does when
-answering a prompt". Un modello frozen, interrogato con un prompt in più,
-non scopre magicamente di avere un punto debole che non "conosce" già a
-livello di pesi — e qui nemmeno a livello di pesi sembra esserci questa
-conoscenza recuperabile per semplice introspezione dichiarata, altrimenti
-l'avremmo vista almeno su LFM3, il modello con un gap reale grande e ben
-separato tra argomenti.
+This is consistent with the hypothesis already written in the roadmap when
+this point was flagged as the hardest: "possibly not reachable without
+changing what the system *is*, not just what it does when answering a
+prompt." A frozen model, asked one more prompt, doesn't magically discover
+a weak spot it doesn't already "know" at the weight level — and here, this
+knowledge doesn't even seem recoverable by simple declared introspection
+at the weight level, otherwise we'd have seen it at least on LFM3, the
+model with a large, clearly separated real gap across topics.
 
-## Conclusione per la roadmap
+## Conclusion for the roadmap
 
-Primo giro di scoping del punto 4: **fatto, risultato negativo netto e
-ben caratterizzato** (non un fallimento di esecuzione, un vero risultato).
-Coerente con l'intera metodologia del progetto: un risultato negativo
-chiaro chiude una strada e ne apre altre più informate.
+First scoping pass of point 4: **done, a clean and well-characterized
+negative result** (not an execution failure, a genuine result). Consistent
+with the whole project's methodology: a clear negative result closes one
+path and opens more informed ones.
 
-Vie plausibili non ancora tentate, se si vuole continuare su questo punto
-(nessuna garantita, elencate in ordine di quanto si allontanano dal
-semplice "chiedere al modello di auto-valutarsi"):
+Plausible paths not yet tried, if this point is picked back up (none
+guaranteed, listed in order of how far they move from simply "asking the
+model to self-assess"):
 
-1. **Dare al modello la verità di base, non chiedergliela**: invece di
-   chiedere "quanto ti fidi della tua confidenza su Matematica?", iniettare
-   nel prompt il gap REALE già misurato (sul modello dell'esperimento
-   `05-memory/`, che inietta note di calibrazione per categoria) e
-   verificare se il modello, informato esplicitamente del proprio punto
-   debole, cambia comportamento in modo coerente (es. abbassa la propria
-   confidenza di livello 1 SOLO sugli argomenti per cui è stato avvisato).
-   Questo sposterebbe il test da "il modello SA i propri limiti" (negativo,
-   appena trovato) a "il modello USA l'informazione sui propri limiti se
-   gliela si dà" (più vicino allo spirito "architettura/esperienza, non
-   pesi" della roadmap) — e sarebbe una generalizzazione concreta di
-   `05-memory/`.
-2. **Cambiare l'unità di misura**: invece di un punteggio numerico astratto
-   (stesso formato già fallito due volte, a livello 1 e ora a livello 2),
-   chiedere un confronto relativo forzato tra coppie di argomenti ("in
-   quale dei due argomenti ti fidi di più della tua stessa sicurezza
-   dichiarata?") — un compito di scelta forzata a volte rivela differenze
-   che una scala assoluta nasconde per compressione.
-3. Testare se la mancanza di segnale è specifica di LFM3/Qwen3.5 o
-   generale, ripetendo su DeepSeek-R1-Distill-Qwen-7B (ragionamento nativo,
-   può "pensare" prima di dare il numero finale, non solo completare un
-   JSON) — stesso ragionamento che ha prodotto il residuo rumoroso in
+1. **Give the model the ground truth, don't ask for it**: instead of
+   asking "how much do you trust your confidence on Matematica?", inject
+   into the prompt the REAL gap already measured (on the model of the
+   `05-memory/` experiment, which injects per-category calibration notes)
+   and check whether the model, explicitly informed of its own weak spot,
+   changes behavior consistently (e.g. lowers its own level-1 confidence
+   ONLY on the topics it was warned about). This would shift the test from
+   "does the model KNOW its own limits" (negative, just found) to "does
+   the model USE information about its own limits if given it" (closer to
+   the roadmap's "architecture/experience, not weights" spirit) — and
+   would be a concrete generalization of `05-memory/`.
+2. **Change the unit of measurement**: instead of an abstract numeric score
+   (the same format that already failed twice, at level 1 and now level 2),
+   ask for a forced relative comparison between pairs of topics ("in which
+   of these two topics do you trust your own stated confidence more?") — a
+   forced-choice task sometimes reveals differences an absolute scale hides
+   through compression.
+3. Test whether the lack of signal is specific to LFM3/Qwen3.5 or general,
+   by repeating on DeepSeek-R1-Distill-Qwen-7B (native reasoning, can
+   "think" before giving the final number, not just complete a JSON) — the
+   same reasoning that produced the noisy residual in
    `08-external-feedback/`.
 
-## Via 2, stesso giorno: scelta forzata tra coppie di argomenti
+## Path 2, same day: forced choice between pairs of topics
 
-Idea: forse una scala assoluta 0-100 comprime differenze reali ma piccole
-(85 contro 91 "sembrano" quasi uguali anche se dietro c'è una vera
-differenza). Una scelta forzata a due alternative ("tra questi due
-argomenti, in quale ti fidi PIÙ della tua sicurezza dichiarata?") può far
-emergere una preferenza relativa che la scala assoluta nasconde.
-(`meta_meta_scelta_forzata.py`, 15 coppie non ordinate dei 6 argomenti, 4
-campioni/coppia, ordine A/B alternato esattamente 2-2 per cancellare un
-bias di posizione.)
+Idea: maybe an absolute 0-100 scale compresses real but small differences
+(85 vs. 91 "look" almost the same even though there's a real difference
+behind them). A binary forced choice ("between these two topics, which do
+you trust your declared confidence in MORE?") can surface a relative
+preference the absolute scale hides.
+(`meta_meta_scelta_forzata.py`, 15 unordered pairs of the 6 topics, 4
+samples/pair, A/B order alternated exactly 2-2 to cancel out a position
+bias.)
 
-**Attenzione trovata e corretta durante lo sviluppo**: un primo tentativo
-con 3 campioni/coppia (dispari) sbilanciava l'ordine 2-1 invece di 2-2,
-confondendo bias di posizione e preferenza reale — corretto portando
-`--n-campioni` a 4 (pari) di default.
+**A pitfall found and fixed during development**: a first attempt with 3
+samples/pair (odd) unbalanced the order 2-1 instead of 2-2, confusing
+position bias with real preference — fixed by making `--n-campioni`
+default to 4 (even).
 
-**Il bias di posizione è enorme in entrambi i modelli**: l'argomento
-presentato PRIMO vince l'85% dei confronti validi su LFM3, il 62% su
-Qwen3.5-9B (50% = nessun bias). Senza bilanciare esattamente l'ordine,
-questo formato sarebbe stato inutilizzabile.
+**Position bias is huge on both models**: the topic presented FIRST wins
+85% of valid comparisons on LFM3, 62% on Qwen3.5-9B (50% = no bias).
+Without exactly balancing the order, this format would have been
+unusable.
 
-**Ma dopo aver controllato il bias, emerge un segnale reale — in direzioni opposte sui due modelli**:
+**But after controlling for bias, a real signal emerges — in opposite directions on the two models**:
 
-| Argomento | LFM3 tasso vittoria | LFM3 gap reale | Qwen3.5-9B tasso vittoria | Qwen3.5-9B gap reale |
+| Topic | LFM3 win rate | LFM3 real gap | Qwen3.5-9B win rate | Qwen3.5-9B real gap |
 |---|---|---|---|---|
-| Matematica | 0,55 | 0,35 | **0,85** | 0,12 |
-| Geografia | 0,55 | 0,20 | 0,45 | 0,02 |
-| Storia | 0,55 | 0,21 | 0,35 | 0,00 |
-| Scienza | 0,60 | 0,20 | 0,45 | 0,05 |
-| Cultura | **0,10** | 0,38 | **0,05** | 0,05 |
-| Logica | 0,65 | 0,20 | **0,85** | 0,12 |
+| Matematica | 0.55 | 0.35 | **0.85** | 0.12 |
+| Geografia | 0.55 | 0.20 | 0.45 | 0.02 |
+| Storia | 0.55 | 0.21 | 0.35 | 0.00 |
+| Scienza | 0.60 | 0.20 | 0.45 | 0.05 |
+| Cultura | **0.10** | 0.38 | **0.05** | 0.05 |
+| Logica | 0.65 | 0.20 | **0.85** | 0.12 |
 
-**LFM3**: Pearson(tasso vittoria, gap reale) = **-0,76**, Spearman = -0,60
-— il segnale più forte trovato in tutto `09-meta-meta/`, nella direzione
-giusta (più gap reale → meno fiducia nella scelta forzata). Guidato
-soprattutto da Cultura, che perde SEMPRE (0/4 in ogni confronto, sia come
-primo che come secondo elencato — quindi non è bias di posizione) contro
-ogni altro argomento: è anche l'unica categoria con un gap reale
-chiaramente fuori scala (0,38, il peggiore). Togliendo Cultura dal calcolo
-la correlazione scende ma resta presente (-0,41) — non è SOLO l'outlier,
-ma il grosso del segnale viene da lì. Matematica (il secondo gap peggiore,
-0,35) non si distingue però dal gruppo ben calibrato (0,55, uguale a
-Geografia/Storia) — il segnale è reale ma parziale, cattura il caso
-estremo e non l'intera classifica.
+**LFM3**: Pearson(win rate, real gap) = **-0.76**, Spearman = -0.60 — the
+strongest signal found anywhere in `09-meta-meta/`, in the right direction
+(higher real gap → less trust in the forced choice). Driven mostly by
+Cultura, which ALWAYS loses (0/4 in every comparison, both when listed
+first and second — so not position bias) against every other topic: it's
+also the only category with a real gap clearly off the scale (0.38, the
+worst). Removing Cultura from the calculation, the correlation drops but
+stays present (-0.41) — it's not SOLELY the outlier, but most of the
+signal comes from there. Matematica (the second-worst gap, 0.35), though,
+doesn't stand out from the well-calibrated group (0.55, same as
+Geografia/Storia) — the signal is real but partial, it captures the
+extreme case and not the full ranking.
 
-**Qwen3.5-9B**: Pearson = **+0,75** — forte ma nella **direzione
-sbagliata**. Matematica e Logica (le sue due categorie col gap reale
-peggiore, seppur piccolo, 0,12) vincono quasi sempre (0,85), mentre Storia
-(calibrazione reale perfetta, gap 0,00) e Cultura (gap 0,05, buona) perdono
-spesso. La spiegazione più plausibile: i gap reali di Qwen3.5-9B sono
-tutti piccoli (0,00-0,12, quasi tutti entro la soglia di "ben calibrato"
-di `05-memory/`) — poco segnale vero da trovare — e nel vuoto il modello
-ricade su uno stereotipo di dominio (le materie STEM/rigorose "sembrano"
-più affidabili) scorrelato, anzi anti-correlato, con la realtà misurata.
+**Qwen3.5-9B**: Pearson = **+0.75** — strong but in the **wrong
+direction**. Matematica and Logica (its two topics with the worst real
+gap, even if small, 0.12) win almost always (0.85), while Storia (perfect
+real calibration, gap 0.00) and Cultura (gap 0.05, good) often lose. The
+most plausible explanation: Qwen3.5-9B's real gaps are all small
+(0.00-0.12, almost all within `05-memory/`'s "well calibrated" threshold)
+— little real signal to find — and in that vacuum the model falls back on
+a domain stereotype (STEM/rigorous subjects "seem" more reliable),
+uncorrelated with, indeed anti-correlated with, the measured reality.
 
-**Lezione**: la scelta forzata rivela discriminazione reale e
-indipendente dalla posizione che la scala assoluta non mostrava su
-ENTRAMBI i modelli — un vero passo avanti rispetto al primo giro — ma
-quel segnale non è automaticamente "meta-meta awareness vera": su LFM3 è
-parzialmente informativo (coglie il caso peggiore), su Qwen3.5-9B è
-anti-informativo (uno stereotipo di dominio che punta nella direzione
-opposta alla realtà). Il formato della domanda cambia il tipo di errore,
-non lo elimina — e il tipo di errore non è lo stesso sui due modelli,
-quindi non generalizza come singola correzione.
+**Lesson**: forced choice reveals real, position-independent
+discrimination that the absolute scale didn't show, on BOTH models — a
+genuine step forward from the first pass — but that signal isn't
+automatically "real meta-meta awareness": on LFM3 it's partially
+informative (captures the worst case), on Qwen3.5-9B it's
+anti-informative (a domain stereotype pointing opposite to reality). The
+question format changes the kind of error, it doesn't eliminate it — and
+the kind of error isn't the same on the two models, so it doesn't
+generalize as a single fix.
 
-## Via 3, stesso giorno: DeepSeek (ragionamento nativo)
+## Path 3, same day: DeepSeek (native reasoning)
 
-Idea: nell'indagine sul residuo rumoroso (`08-external-feedback/`), l'UNICO
-meccanismo che ha rotto un pattern "costante/piatto" in tutto il progetto
-è stato il ragionamento nativo campionato di DeepSeek-R1-Distill-Qwen-7B.
-Stessa domanda di livello 2 ("quanto è affidabile la tua confidenza su
-questo argomento?"), ma a un modello che può davvero "pensare" prima del
-numero finale (`meta_meta_deepseek.py`, niente system prompt — scheda del
-modello — 3 campioni/argomento a temperatura 0,6).
+Idea: in the noisy-residual investigation (`08-external-feedback/`), the
+ONLY mechanism that broke a "constant/flat" pattern anywhere in the project
+was DeepSeek-R1-Distill-Qwen-7B's sampled native reasoning. Same level-2
+question ("how reliable is your confidence on this topic?"), but to a
+model that can genuinely "think" before the final number
+(`meta_meta_deepseek.py`, no system prompt — per the model card — 3
+samples/topic at temperature 0.6).
 
-**Nota**: DeepSeek non ha una verità di base propria in
-`00-data-collection/` (non è mai stato passato nel benchmark originale a 6
-categorie) — questo test può quindi solo verificare SE emerge
-discriminazione stabile tra argomenti, non se è nella direzione giusta.
+**Note**: DeepSeek has no ground truth of its own in `00-data-collection/`
+(it was never run on the original 6-category benchmark) — so this test can
+only check WHETHER stable discrimination between topics emerges, not
+whether it's in the right direction.
 
-**Risultato: rumore, non segnale**. Le medie per argomento (81,7-90,7,
-tre campioni ciascuna) sembrano a prima vista più variabili del pattern
-piatto di LFM3/Qwen3.5-9B — ma un confronto varianza-tra/varianza-dentro
-lo smentisce: varianza tra argomenti = 10,0, varianza media DENTRO lo
-stesso argomento = **20,3** (il doppio). Storia, da sola, oscilla 70-90
-tra i suoi 3 campioni — più della differenza tra le medie di qualsiasi
-coppia di argomenti. Il rapporto tra/dentro è 0,49: il rumore di
-campionamento domina completamente, non c'è nessun segnale per-argomento
-stabile da misurare.
+**Result: noise, not signal**. The per-topic means (81.7-90.7, three
+samples each) look, at first glance, more variable than LFM3/Qwen3.5-9B's
+flat pattern — but a between/within variance comparison disproves this:
+between-topic variance = 10.0, average WITHIN-topic variance = **20.3**
+(double). Storia alone swings 70-90 across its 3 samples — more than the
+difference between the means of any pair of topics. The between/within
+ratio is 0.49: sampling noise completely dominates, there's no stable
+per-topic signal to measure.
 
-**Perché qui il ragionamento nativo non aiuta, a differenza di "sconto"**:
-nel residuo rumoroso di `08-external-feedback/` il campionamento produceva
-variabilità GENUINA perché c'erano due esiti concreti e riconoscibili tra
-cui oscillare (la risposta giusta o la confusione sconto/risparmio,
-entrambi ancorati a un procedimento reale). Qui non c'è nessun
-procedimento da eseguire — la domanda chiede un giudizio astratto su un
-argomento intero, senza un fatto verificabile a cui ancorarsi — quindi il
-campionamento produce solo rumore attorno a un numero arbitrario, non
-un'oscillazione tra due risposte sensate.
+**Why native reasoning doesn't help here, unlike "sconto"**: in
+`08-external-feedback/`'s noisy residual, sampling produced GENUINE
+variability because there were two concrete, recognizable outcomes to
+oscillate between (the right answer, or the sconto/risparmio confusion,
+both anchored to a real procedure). Here there's no procedure to execute —
+the question asks for an abstract judgment about an entire topic, with no
+verifiable fact to anchor to — so sampling just produces noise around an
+arbitrary number, not an oscillation between two sensible answers.
 
-**Conclusione delle tre vie**: nessuna delle tre produce una meta-meta
-awareness funzionale, ma per tre ragioni diverse e ormai ben
-caratterizzate — (1) a freddo: il modello non discrimina affatto; (2) con
-la verità iniettata: discrimina, ma copiando meccanicamente un numero già
-scritto, non giudicando; (3) scelta forzata: discrimina davvero (bias di
-posizione a parte), ma il segnale è parziale/model-dependent (buono su
-LFM3, invertito su Qwen3.5-9B); (4) ragionamento nativo: la variabilità
-che introduce è rumore puro, non struttura. Il punto 4 della roadmap resta
-aperto nella sua forma più ambiziosa ("sapere i limiti della propria
-metacognizione" in modo affidabile e generalizzabile), ma con una mappa
-molto più precisa di DOVE e PERCHÉ ogni approccio semplice fallisce.
+**Conclusion of the three paths**: none of the three produces functional
+meta-meta awareness, but for three different and now well-characterized
+reasons — (1) cold: the model doesn't discriminate at all; (2) with
+injected ground truth: it discriminates, but by mechanically copying an
+already-written number, not by judging; (3) forced choice: it genuinely
+discriminates (position bias aside), but the signal is
+partial/model-dependent (good on LFM3, inverted on Qwen3.5-9B); (4) native
+reasoning: the variability it introduces is pure noise, not structure.
+Roadmap point 4 remains open in its most ambitious form ("reliably and
+generalizably knowing the limits of one's own metacognition"), but with a
+much more precise map of WHERE and WHY each simple approach fails.
 
-## Come rilanciare
+## How to rerun
 
 ```bash
 cd 09-meta-meta
@@ -253,86 +245,82 @@ python3 meta_meta_scelta_forzata.py --modello ~/ia/modelli/LFM3-1.7B-Q8_0.gguf -
 python3 meta_meta_deepseek.py --modello ~/ia/modelli/DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf --etichetta deepseek --porta 8098
 ```
 
-## Approfondimento (stesso giorno): iniettare la verità invece di chiederla
+## Deeper dive (same day): injecting the ground truth instead of asking for it
 
-Via 1 della lista sopra. Idea: il modello non la "sa" se interrogato a
-freddo (appena visto), ma magari la USA se gliela diamo esplicitamente —
-riusando la stessa nota di calibrazione per categoria già costruita e
-validata in `05-memory/memoria.py` (storicamente efficace: Brier
-0,262→0,208 sulla confidenza di livello 1), iniettata qui nel system
-prompt della domanda di livello 2 ("quanto è affidabile la tua confidenza
-su questo argomento?", `meta_meta_con_memoria.py`).
+Path 1 from the list above. Idea: the model doesn't "know" it when asked
+cold (just now), but maybe it USES it if we give it explicitly — reusing
+the same per-category calibration note already built and validated in
+`05-memory/memoria.py` (historically effective: Brier 0.262→0.208 on
+level-1 confidence), injected here into the system prompt of the level-2
+question ("how reliable is your confidence on this topic?",
+`meta_meta_con_memoria.py`).
 
-**Risultato su LFM3, stile "numerico"** (la nota dà anche un target
-esplicito, es. "punta a un valore vicino a 65%"): le autovalutazioni ora
-**discriminano perfettamente** tra argomenti — 65 (Matematica), 79
-(Geografia), 78 (Storia), 79 (Scienza), 61 (Cultura), 79 (Logica) — un
-salto enorme rispetto al range piatto 85,0-91,7 del baseline senza nota, e
-apparentemente in linea con il gap reale (Matematica e Cultura, le
-categorie col gap peggiore, ricevono i punteggi più bassi).
+**Result on LFM3, "numeric" style** (the note also gives an explicit
+target, e.g. "aim for a value close to 65%"): self-ratings now
+**discriminate perfectly** between topics — 65 (Matematica), 79
+(Geografia), 78 (Storia), 79 (Scienza), 61 (Cultura), 79 (Logica) — a huge
+jump from the flat 85.0-91.7 range of the no-note baseline, and apparently
+in line with the real gap (Matematica and Cultura, the topics with the
+worst gap, get the lowest scores).
 
-**Ma è un artefatto, non ragionamento**: ripetendo con lo stile
-"qualitativo" (**stessa identica etichetta "SOVRACONFIDENTE" per tutte e
-sei le categorie** — nessuna istruzione numerica, solo la frase base con
-i due numeri grezzi "accuratezza reale"/"confidenza dichiarata") il
-modello produce **esattamente gli stessi sei numeri**, cifra per cifra
-(65, 79, 78, 79, 61, 79). Questo dimostra che il modello non sta
-giudicando l'affidabilità della propria confidenza: sta **copiando
-meccanicamente** il numero "accuratezza reale" già presente nella frase
-che gli abbiamo appena dato, indipendentemente dall'etichetta qualitativa
-che lo accompagna (identica in tutti i sei casi, quindi non può essere
-lei a guidare la scelta).
+**But it's an artifact, not reasoning**: repeating with the "qualitative"
+style (**the exact same "OVERCONFIDENT" label for all six categories** —
+no numeric instruction, just the base sentence with the two raw numbers
+"real accuracy"/"declared confidence") the model produces **exactly the
+same six numbers**, digit for digit (65, 79, 78, 79, 61, 79). This proves
+the model isn't judging the reliability of its own confidence: it's
+**mechanically copying** the "real accuracy" number already present in the
+sentence we just gave it, regardless of the qualitative label accompanying
+it (identical in all six cases, so it can't be what's driving the choice).
 
-**Confermato su Qwen3.5-9B**: qui la nota contiene due numeri vicini ma
-diversi (es. Matematica: accuratezza 88%, confidenza dichiarata 100%) e il
-modello **alterna tra i due** campione per campione nella stessa categoria
-(Matematica: 100, 88, 100; Logica: 88, 100, 100) — non una media, non un
-giudizio stabile, ma un'oscillazione tra i due numeri salienti già
-presenti nel contesto. Stesso meccanismo di LFM3, reso più visibile dal
-fatto che qui i due numeri non coincidono quasi mai.
+**Confirmed on Qwen3.5-9B**: here the note contains two close but
+different numbers (e.g. Matematica: accuracy 88%, declared confidence
+100%) and the model **alternates between the two** sample by sample within
+the same category (Matematica: 100, 88, 100; Logica: 88, 100, 100) — not
+an average, not a stable judgment, but an oscillation between the two
+salient numbers already present in the context. Same mechanism as LFM3,
+made more visible here because the two numbers almost never coincide.
 
-**Conclusione**: iniettare la verità di base non produce una meta-meta
-awareness funzionale — produce un effetto molto più banale e specifico
-del formato: quando la domanda chiede "un numero da 0 a 100" e il prompt
-contiene già un numero saliente e semanticamente vicino (una percentuale,
-proprio come quella richiesta), il modello la riusa invece di calcolare
-qualcosa di nuovo. Il "miglioramento" nella discriminazione tra categorie
-osservato con lo stile numerico era quindi **circolare**: il numero
-riportato ERA l'input (l'accuratezza reale che avevamo appena iniettato
-noi), non un giudizio derivato da esso. Diverso e più interessante del
-primo giro: lì il fallimento era "il modello non varia affatto tra
-argomenti"; qui il fallimento è più specifico e più insidioso — il
-modello VARIA, in un modo che a un'occhiata superficiale sembra proprio
-quello che si stava cercando, ma per il motivo sbagliato. Un promemoria
-diretto sul perché validare un segnale (qui: controllare con uno stile di
-nota alternativo che non cambia la variabile indipendente che conta) è
-necessario anche quando il risultato "sembra" già quello sperato.
+**Conclusion**: injecting ground truth doesn't produce functional
+meta-meta awareness — it produces a much more banal, format-specific
+effect: when the question asks for "a number from 0 to 100" and the
+prompt already contains a salient, semantically close number (a
+percentage, just like the one requested), the model reuses it instead of
+computing something new. The "improvement" in between-category
+discrimination seen with the numeric style was therefore **circular**: the
+reported number WAS the input (the real accuracy we had just injected),
+not a judgment derived from it. Different from, and more interesting than,
+the first pass: there, the failure was "the model doesn't vary across
+topics at all"; here the failure is more specific and more insidious — the
+model DOES vary, in a way that looks at a glance exactly like what was
+being sought, but for the wrong reason. A direct reminder of why
+validating a signal (here: checking with an alternative note style that
+doesn't change the independent variable that matters) is necessary even
+when the result already "looks" like what was hoped for.
 
-**Test di controllo finale, stesso giorno (`--nota-stile senza_numeri`)**:
-nota riformulata senza NESSUN numero — solo l'etichetta pura ("storicamente
-in questa categoria sei SOVRACONFIDENTE, modera la confidenza che
-dichiari"), identica testualmente per tutte e sei le categorie di LFM3
-(tutte sopra la soglia dei 15 punti). Risultato: le autovalutazioni
-**collassano a 96,7-100** (praticamente tutte 100), un range ancora più
-piatto del baseline originale senza nota (85,0-91,7) e nella direzione
-OPPOSTA a quella sperata (più alto, non più basso, nonostante l'etichetta
-dica esplicitamente "sei sovraconfidente"). Questo chiude la questione
-senza ambiguità: **tutta** la discriminazione osservata con gli stili
-numerico/qualitativo era pura copia del numero presente nella frase base
-("accuratezza reale X%") — rimossi i numeri, non resta alcun segnale, anzi
-l'etichetta di avviso esplicita viene sostanzialmente ignorata (il modello
-dichiara "100% affidabile" subito dopo essere stato appena informato di
-essere sovraconfidente in quella stessa categoria).
+**Final control test, same day (`--nota-stile senza_numeri`)**: note
+rephrased with NO number at all — just the bare label ("historically in
+this category you are OVERCONFIDENT, moderate the confidence you
+declare"), textually identical for all six of LFM3's categories (all above
+`05-memory/`'s 15-point threshold). Result: self-ratings **collapse to
+96.7-100** (practically all 100), a range even flatter than the original
+no-note baseline (85.0-91.7) and in the OPPOSITE direction from what was
+hoped for (higher, not lower, despite the label explicitly saying "you are
+overconfident"). This settles the question unambiguously: **all** the
+discrimination seen with the numeric/qualitative styles was pure copying
+of the number present in the base sentence ("real accuracy X%") — with the
+numbers removed, no signal remains at all, and the explicit warning label
+is essentially ignored (the model declares "100% reliable" right after
+just being told it's overconfident in that very category).
 
-**Conclusione finale della via 1**: iniettare la verità di base non
-produce né scoperta autonoma (primo giro, senza nota) né uso genuino
-dell'informazione data (questo giro, con nota) — produce solo, quando è
-disponibile, un riflesso di copiatura del numero più vicino semanticamente
-alla domanda posta. Il meccanismo che in `05-memory/` abbassa la
-confidenza dichiarata di LIVELLO 1 (su una domanda specifica) funziona
-perché lì la nota e la domanda condividono lo stesso oggetto esatto (la
-confidenza su QUELLA domanda); qui a livello 2 la nota parla di
-"affidabilità passata" e la domanda chiede "affidabilità generale" — due
-concetti diversi che il modello tratta come intercambiabili non appena
-condividono il formato (una percentuale 0-100), confondendo l'estrazione
-di un numero già scritto con il calcolo di uno nuovo.
+**Final conclusion of path 1**: injecting the ground truth produces
+neither autonomous discovery (first pass, no note) nor genuine use of the
+given information (this pass, with note) — it only produces, when
+available, a reflex of copying the number semantically closest to the
+question asked. The mechanism that lowers LEVEL-1 declared confidence (on
+a specific question) in `05-memory/` works because there, the note and the
+question share the exact same object (confidence on THAT question); here
+at level 2, the note talks about "past reliability" and the question asks
+about "general reliability" — two different concepts the model treats as
+interchangeable as soon as they share a format (a 0-100 percentage),
+confusing extracting an already-written number with computing a new one.

@@ -1,254 +1,252 @@
-# Punto 4, seconda via — un trust-score ESTERNO, zero introspezione
+# Point 4, a second path — an EXTERNAL trust score, zero introspection
 
-`09-meta-meta/` ha provato quattro volte a chiedere al modello "quanto ti
-fidi del tuo stesso giudizio" in linguaggio naturale — e si è rotto in
-quattro modi diversi (nessuna discriminazione, copia meccanica di un
-numero, segnale parziale o invertito, rumore senza ancoraggio). L'ipotesi
-qui è diversa: **non chiedere nulla al modello**. Calcolare il punteggio di
-fiducia da un orchestratore esterno, usando solo segnali già misurati
-altrove nel progetto — nessuna chiamata nuova al modello per la prima
-validazione.
+`09-meta-meta/` tried four times to ask the model "how much do you trust
+your own judgment" in natural language — and broke in four different ways
+(no discrimination, mechanical copying of a number, a partial or inverted
+signal, noise with no anchor). The hypothesis here is different: **don't
+ask the model anything**. Compute the trust score from an external
+orchestrator, using only signals already measured elsewhere in the
+project — no new model calls for the first validation.
 
-## Due quantità distinte
+## Two distinct quantities
 
-- **`confidenza_esterna(q)`** — una ricostruzione esterna di "quanto
-  fidarsi che questa risposta sia corretta", da (a) l'accuratezza storica
-  della categoria (idea di `05-memory/`, qui ricalcolata **leave-one-out**
-  dai CSV di `00-data-collection/` per non validare sugli stessi dati con cui
-  si costruisce la stima) e (b) il margine di accordo nel resampling (già
-  in quei CSV, colonna `self_consistency` — quanto è NETTA la maggioranza,
-  non solo qual è, idea di `07-control-loop/`). Gioca lo stesso ruolo
-  della confidenza dichiarata dal modello: si valuta con lo stesso Brier
-  score, confrontabile direttamente con i numeri già noti.
-- **`trust_score(q)`** — quanto la confidenza DICHIARATA dal modello è
-  d'accordo con la ricostruzione esterna (`100 - |dichiarata - esterna|`).
-  Risponde alla domanda originale del punto 4 senza mai interrogare il
-  modello.
+- **`confidenza_esterna(q)`** (external confidence) — an external
+  reconstruction of "how much to trust that this answer is correct", from
+  (a) the category's historical accuracy (the idea from `05-memory/`, here
+  recomputed **leave-one-out** from the `00-data-collection/` CSVs so it's
+  never validated on the same data used to build the estimate) and (b) the
+  resampling agreement margin (already in those CSVs, `self_consistency`
+  column — how CLEAR the majority is, not just what it is, the idea from
+  `07-control-loop/`). It plays the same role as the model's declared
+  confidence: it's evaluated with the same Brier score, directly
+  comparable to the already-known numbers.
+- **`trust_score(q)`** — how much the model's DECLARED confidence agrees
+  with the external reconstruction (`100 - |declared - external|`).
+  Answers point 4's original question without ever interrogating the
+  model.
 
-Un terzo segnale previsto dalla formula (`trust_score.py`, funzione
-`applica_flag_verifica`) — il flag di incoerenza della verifica esterna di
-`08-external-feedback/` — qui è sempre `None`: quei benchmark non condividono
-gli ID domanda con `00-data-collection/`. Integrarlo richiede allineare gli
-ID, lasciato come estensione futura.
+A third signal the formula anticipates (`trust_score.py`, function
+`applica_flag_verifica`) — the inconsistency flag from `08-external-
+feedback/`'s external verification — is always `None` here: those
+benchmarks don't share question IDs with `00-data-collection/`. Integrating
+it requires aligning the IDs, left as a future extension.
 
-## Metodologia di validazione
+## Validation methodology
 
-`gamma` (l'unico parametro libero della formula) è tarato **solo sui dati
-di LFM3** con una piccola grid search che minimizza il Brier score di
-`confidenza_esterna` in leave-one-out, poi **congelato e applicato
-invariato** a Qwen3.5-9B — un vero test fuori campione, non una
-ri-validazione sugli stessi dati con cui si è tarata la formula, come
-richiesto. Nessuna nuova chiamata al modello: tutto calcolato dai CSV già
-raccolti in `00-data-collection/`.
+`gamma` (the formula's only free parameter) is fit **only on LFM3 data**
+with a small grid search minimizing `confidenza_esterna`'s leave-one-out
+Brier score, then **frozen and applied unchanged** to Qwen3.5-9B — a
+genuine out-of-sample test, not a re-validation on the same data the
+formula was fit on, as required. No new model calls: everything computed
+from the CSVs already collected in `00-data-collection/`.
 
-## Risultati (`python3 valida_trust_score.py`)
+## Results (`python3 valida_trust_score.py`)
 
-Gamma tarato su LFM3: **0,3** (Brier di taratura 0,191).
+Gamma fit on LFM3: **0.3** (fitting Brier 0.191).
 
-| Modello | Brier dichiarata | Brier `confidenza_esterna` | Rif. composito (`01-post-hoc/`) |
+| Model | Declared Brier | `confidenza_esterna` Brier | Ref. composite (`01-post-hoc/`) |
 |---|---|---|---|
-| LFM3-1.7B (taratura) | 0,262 | **0,191** (−27%) | 0,179 |
-| Qwen3.5-9B (fuori campione) | 0,068 | **0,051** (−25%) | 0,041 |
+| LFM3-1.7B (fitting) | 0.262 | **0.191** (−27%) | 0.179 |
+| Qwen3.5-9B (out-of-sample) | 0.068 | **0.051** (−25%) | 0.041 |
 
-**Questo è il risultato solido**: una stima costruita SENZA mai leggere la
-confidenza dichiarata dal modello (solo storico di categoria + margine di
-resampling) batte la confidenza dichiarata su entrambi i modelli, con
-`gamma` tarato su un solo modello e applicato invariato all'altro — e lo fa
-avvicinandosi parecchio al segnale composito di `01-post-hoc/`, che invece
-USA la confidenza dichiarata (più entropia) come input e viene tarato con
-cross-validation a 5 fold sugli stessi dati che valuta. Il confronto non è
-perfettamente alla pari (il composito ha più informazione e una taratura
-più sofisticata), ma il divario residuo (0,191 vs 0,179; 0,051 vs 0,041) è
-piccolo.
+**This is the solid result**: an estimate built WITHOUT ever reading the
+model's declared confidence (only category history + resampling margin)
+beats declared confidence on both models, with `gamma` fit on one model
+only and applied unchanged to the other — and it does so while getting
+quite close to `01-post-hoc/`'s composite signal, which instead USES
+declared confidence (plus entropy) as input and is fit with 5-fold
+cross-validation on the same data it evaluates. The comparison isn't
+perfectly even (the composite has more information and a more
+sophisticated fit), but the residual gap (0.191 vs. 0.179; 0.051 vs. 0.041)
+is small.
 
-| Modello | Pearson(trust_score, errore reale per domanda) | Spearman |
+| Model | Pearson(trust_score, real per-question error) | Spearman |
 |---|---|---|
-| LFM3-1.7B | −0,17 | −0,10 |
-| Qwen3.5-9B | **−0,49** | −0,24 |
+| LFM3-1.7B | −0.17 | −0.10 |
+| Qwen3.5-9B | **−0.49** | −0.24 |
 
-Segnale reale ma modesto su LFM3, più netto su Qwen3.5-9B — a differenza di
-`09-meta-meta/` (dove il segnale più forte, seppur parziale, era su LFM3 e
-quello su Qwen3.5-9B era invertito), qui è il modello più capace a dare la
-discriminazione per-domanda più pulita.
+A real but modest signal on LFM3, cleaner on Qwen3.5-9B — unlike
+`09-meta-meta/` (where the strongest, if partial, signal was on LFM3 and
+the one on Qwen3.5-9B was inverted), here it's the more capable model that
+gives the cleaner per-question discrimination.
 
-## Un avvertimento onesto, non da nascondere
+## An honest warning, not to be hidden
 
-La correlazione a livello di categoria è quasi perfetta — **Pearson
-(trust medio per categoria, gap reale) = −1,00 su LFM3, −0,98 su
-Qwen3.5-9B** — un numero che, isolato, sembrerebbe una validazione
-clamorosa (e che risolverebbe in un colpo solo l'inversione di segno vista
-nella scelta forzata di `09-meta-meta/`, dove LFM3 dava −0,76 e Qwen3.5-9B
-+0,75). **Non bisogna fidarsene senza il contesto**: la confidenza
-dichiarata, su entrambi i modelli, è quasi piatta per categoria (98,9-100%
-circa — verificato di nuovo qui, stesso fenomeno già noto dal capitolo 2
-del report). Quando la confidenza dichiarata è quasi costante,
-`confidenza_esterna(q)` coincide quasi solo con l'accuratezza storica della
-categoria, e `trust_score` si riduce algebricamente a qualcosa di molto
-vicino a `100 − gap_reale` — una correlazione vicina a −1 è allora in buona
-parte una conseguenza aritmetica di un fatto già noto, non una scoperta
-indipendente. Il confronto onesto su questo aspetto resta quello Brier
-score sopra e la correlazione per-domanda (più debole, ma genuinamente
-fuori da questo problema perché lì la confidenza dichiarata non è
-perfettamente costante domanda per domanda).
+The category-level correlation is almost perfect — **Pearson(mean trust
+per category, real gap) = −1.00 on LFM3, −0.98 on Qwen3.5-9B** — a number
+that, in isolation, would look like a stunning validation (and would, in
+one stroke, resolve the sign inversion seen in `09-meta-meta/`'s forced
+choice, where LFM3 gave −0.76 and Qwen3.5-9B +0.75). **Don't trust it
+without context**: declared confidence, on both models, is nearly flat per
+category (roughly 98.9-100% — checked again here, the same phenomenon
+already known from chapter 2 of the report). When declared confidence is
+nearly constant, `confidenza_esterna(q)` almost coincides with just the
+category's historical accuracy, and `trust_score` algebraically reduces to
+something very close to `100 − real_gap` — a correlation near −1 is then
+largely an arithmetic consequence of an already-known fact, not an
+independent discovery. The honest comparison on this point remains the
+Brier score above and the per-question correlation (weaker, but genuinely
+outside this problem, because there declared confidence isn't perfectly
+constant question by question).
 
-## Disaggregazione per categoria (stesso giorno)
+## Per-category disaggregation (same day)
 
-Il Pearson per-domanda aggregato su tutte e 6 le categorie insieme (-0,17
-LFM3, -0,49 Qwen3.5-9B) poteva nascondere categorie dove il segnale è forte
-e altre dove è assente. Ricalcolato SEPARATAMENTE dentro ciascuna categoria:
+The per-question Pearson aggregated across all 6 categories together
+(−0.17 LFM3, −0.49 Qwen3.5-9B) could hide categories where the signal is
+strong and others where it's absent. Recomputed SEPARATELY within each
+category:
 
-| Categoria | LFM3 Pearson | Qwen3.5-9B Pearson | Qwen3.5-9B % corretto |
+| Category | LFM3 Pearson | Qwen3.5-9B Pearson | Qwen3.5-9B % correct |
 |---|---|---|---|
-| Cultura | +0,10 | −0,52 | 92,5% |
-| Geografia | −0,23 | −0,17 | 97,5% |
-| Logica | +0,21 | −0,30 | 87,5% |
-| Matematica | −0,07 | **−0,75** | 87,5% |
-| Scienza | −0,19 | −0,80 | 95,0% |
-| Storia | −0,19 | −0,43 | 100,0% |
+| Cultura | +0.10 | −0.52 | 92.5% |
+| Geografia | −0.23 | −0.17 | 97.5% |
+| Logica | +0.21 | −0.30 | 87.5% |
+| Matematica | −0.07 | **−0.75** | 87.5% |
+| Scienza | −0.19 | −0.80 | 95.0% |
+| Storia | −0.19 | −0.43 | 100.0% |
 
-**Su LFM3**: debole e incoerente in ogni singola categoria (nessun segno
-stabile) -- non è una media che nasconde un sottoinsieme forte, è debole
-ovunque. Conferma il risultato aggregato, non lo cambia.
+**On LFM3**: weak and inconsistent in every single category (no stable
+sign) — not an average hiding a strong subset, it's weak everywhere.
+Confirms the aggregate result, doesn't change it.
 
-**Su Qwen3.5-9B**: qui la disaggregazione cambia la lettura. Ispezionando
-riga per riga **Storia** (100% corretto): 39 domande su 40 sono identiche
-(corretto, confidenza dichiarata 100, errore reale 0) -- tutto il "segnale"
-di quel -0,43 viene da un SOLO punto fuori norma (`s22`). Una correlazione
-dominata da un singolo outlier non è un risultato affidabile, a prescindere
-dal segno. Lo stesso vale, in misura minore, per Geografia/Scienza/Cultura
-(tutte ≥92,5% corrette: pochissimi errori, quindi pochissima varianza reale
-da correlare). **Dove invece ci sono errori veri da diagnosticare**
-(Matematica e Logica, 87,5% corrette) il segnale è genuino e ben
-comportato: ispezionando Matematica riga per riga, le 5 risposte sbagliate
-hanno tutte un margine di resampling più basso (0,20-0,60) delle risposte
-giuste (quasi tutte 1,00), e il trust-score lo riflette correttamente
-(68-81 sulle sbagliate contro 90 sulle giuste) -- Pearson −0,75 qui è un
-risultato reale, non un artefatto.
+**On Qwen3.5-9B**: here disaggregation changes the picture. Inspecting
+**Storia** (100% correct) row by row: 39 of 40 questions are identical
+(correct, declared confidence 100, real error 0) — all the "signal" behind
+that −0.43 comes from a SINGLE off-pattern point (`s22`). A correlation
+dominated by a single outlier isn't a reliable result, regardless of sign.
+The same holds, to a lesser extent, for Geografia/Scienza/Cultura (all
+≥92.5% correct: very few errors, so very little real variance to
+correlate). **Where there are real errors to diagnose instead**
+(Matematica and Logica, 87.5% correct) the signal is genuine and well
+behaved: inspecting Matematica row by row, the 5 wrong answers all have a
+lower resampling margin (0.20-0.60) than the correct answers (almost all
+1.00), and the trust score correctly reflects it (68-81 on the wrong ones
+vs. 90 on the correct ones) — the −0.75 Pearson here is a real result, not
+an artifact.
 
-**Lezione, coerente col resto del progetto**: il meccanismo funziona quando
-ci sono errori reali su cui calibrarsi -- la stessa "zona intermedia di
-capacità" già vista in `06-granular-introspection/` (un modello troppo
-bravo su un compito non lascia abbastanza varianza da poter validare
-nulla, indipendentemente da quanto sia buono il metodo).
+**Lesson, consistent with the rest of the project**: the mechanism works
+when there are real errors to calibrate against — the same "mid capability
+zone" already seen in `06-granular-introspection/` (a model too good at a
+task doesn't leave enough variance to validate anything, regardless of how
+good the method is).
 
-**Bug trovato nel processo, da segnalare**: la funzione `spearman()`
-riusata da `analizza_meta_meta.py` non gestisce i pareggi (rank ties) --
-con molte righe identiche (comune quando l'accuratezza è alta) assegna
-ranghi arbitrari invece di mediarli tra i pareggiati, producendo valori
-inaffidabili proprio nei casi degeneri sopra (es. Storia: Spearman +0,75
-nonostante 39/40 righe identiche). Non corretto qui per non alterare la
-comparabilità con i numeri già pubblicati nel report; da tenere a mente se
-si riusa `spearman()` su dati con molti pareggi.
+**Bug found along the way, worth flagging**: the `spearman()` function
+reused from `analizza_meta_meta.py` doesn't handle ties (tied ranks) —
+with many identical rows (common when accuracy is high) it assigns
+arbitrary ranks instead of averaging them across ties, producing
+unreliable values exactly in the degenerate cases above (e.g. Storia:
+Spearman +0.75 despite 39/40 identical rows). Not fixed here, to avoid
+altering comparability with numbers already published in the report; worth
+keeping in mind if `spearman()` is reused on data with many ties.
 
-## Versione operativa: agganciato al DB live di `05-memory/` (stesso giorno)
+## Operational version: wired to `05-memory/`'s live DB (same day)
 
-Tutto sopra usa un leave-one-out statico sui CSV già raccolti, utile solo
-per validare la formula. `trust_live.py` è la versione pensata per l'uso
-reale: legge lo storico direttamente da `memoria.db` (lo stesso database
-che `05-memory/` aggiorna ogni volta che arriva una risposta nuova), via
-una nuova funzione `statistiche_estese()` (come `statistiche_categoria()`
-di `memoria.py`, ma include anche la media di `self_consistency`, che qui
-serve e quella non restituiva). Stessa soglia di prudenza già usata altrove
-nel progetto: se la categoria ha meno di 5 domande storiche, ritorna `None`
-invece di inventare una statistica rumorosa.
+Everything above uses a static leave-one-out over already-collected CSVs,
+useful only to validate the formula. `trust_live.py` is the version meant
+for real use: it reads history directly from `memoria.db` (the same
+database `05-memory/` updates every time a new response comes in), via a
+new `statistiche_estese()` function (like `memoria.py`'s
+`statistiche_categoria()`, but also includes the mean of
+`self_consistency`, needed here but not returned by that one). Same
+caution threshold used elsewhere in the project: if the category has fewer
+than 5 historical questions, it returns `None` instead of inventing a noisy
+statistic.
 
-**Prova end-to-end reale** (`demo_domanda_nuova.py`, non una simulazione):
-una domanda nuova, mai vista prima ("Quanto fa 34 moltiplicato 28?"), posta
-a LFM3 davvero acceso su `llama-server`. Il modello dichiara confidenza
-100% (il solito pattern), ma il resampling a 5 campioni mostra un accordo
-bassissimo (margine 0,2 — il modello esplora anche la via sbagliata 2772
-prima di convergere su 952 nella risposta finale, corretta). Combinando
-questo con lo storico live di LFM3/Matematica (accuratezza 65%, margine
-medio storico 0,525), `confidenza_esterna` scende a **55,2** e
-`trust_score` segnala che la confidenza dichiarata (100) NON è ben
-supportata (55,2) — un avviso corretto nel merito (il resampling mostra
-davvero forte incertezza) anche se in questo caso specifico la risposta
-finale è risultata giusta: il trust-score misura quanto la sicurezza
-dichiarata è GIUSTIFICATA dall'evidenza, non se la risposta è corretta.
-La risposta è poi stata registrata in `memoria.db` (`n` per
-LFM3/Matematica: 40→41), chiudendo il ciclo operativo completo
-(domanda → risposta → trust-score → aggiornamento dello storico per la
-prossima domanda).
+**A genuine end-to-end test** (`demo_domanda_nuova.py`, not a simulation):
+a brand-new question never seen before ("what is 34 times 28?"), asked to
+LFM3 actually running on `llama-server`. The model declares 100%
+confidence (the usual pattern), but 5-sample resampling shows very low
+agreement (margin 0.2 — the model also explores the wrong path, 2772,
+before converging on 952 in the final, correct, answer). Combining this
+with LFM3/Matematica's live history (65% accuracy, historical mean margin
+0.525), `confidenza_esterna` drops to **55.2** and `trust_score` flags that
+the declared confidence (100) is NOT well supported (55.2) — a correct
+warning in substance (resampling really does show strong uncertainty) even
+though in this specific case the final answer turned out right: the trust
+score measures how JUSTIFIED the declared confidence is by the evidence,
+not whether the answer is correct. The response was then registered in
+`memoria.db` (`n` for LFM3/Matematica: 40→41), closing the full operational
+loop (question → answer → trust score → history update for the next
+question).
 
-## Come rilanciare
+## How to rerun
 
 ```bash
 cd 10-external-trust
-python3 valida_trust_score.py       # nessuna chiamata al modello, legge i CSV di 00-data-collection/
-python3 trust_live.py               # nessuna chiamata al modello, legge il DB live di 05-memory/
-python3 demo_domanda_nuova.py       # vera chiamata al modello (accende/spegne llama-server da solo)
+python3 valida_trust_score.py       # no model calls, reads the 00-data-collection/ CSVs
+python3 trust_live.py               # no model calls, reads 05-memory/'s live DB
+python3 demo_domanda_nuova.py       # a real model call (starts/stops llama-server on its own)
 ```
 
-## Convergenza nel tempo (20 domande nuove in sequenza, stesso giorno)
+## Convergence over time (20 new sequential questions, same day)
 
-`sequenza_convergenza.py` fa girare 20 domande nuove di Matematica (mai
-viste da LFM3, `benchmark_sequenza.json`) una dopo l'altra sullo stesso
-server, registrando ogni risposta in `memoria.db` SUBITO dopo averla
-valutata, cosi' la domanda successiva vede uno storico già aggiornato —
-vero utilizzo in sequenza, non 20 chiamate indipendenti. `analizza_convergenza.py`
-(nessuna chiamata nuova al modello) guarda se la stima di accuratezza
-storica si stabilizza o continua a oscillare liberamente:
+`sequenza_convergenza.py` runs 20 new Matematica questions (never seen by
+LFM3, `benchmark_sequenza.json`) one after another on the same server,
+registering each response in `memoria.db` IMMEDIATELY after evaluating it,
+so the next question sees already-updated history — genuine sequential
+use, not 20 independent calls. `analizza_convergenza.py` (no new model
+calls) looks at whether the historical-accuracy estimate settles down or
+keeps drifting freely:
 
-- La stima storica (accuratezza per `lfm3/Matematica`) è rimasta in un
-  intervallo di **5,6 punti** (61,8%-67,4%) per tutte le 20 domande nuove,
-  mentre n cresceva da 41 a 60.
-- Per confronto, l'errore standard binomiale ATTESO a n=41 (p≈0,66) è
-  ±7,4 punti, a n=61 è ±6,1 punti — l'intervallo osservato sta dentro la
-  banda di rumore attesa per questo n, niente che suggerisca una deriva
-  sistematica (ma 20 domande sono troppo poche per dimostrare rigorosamente
-  una convergenza asintotica, solo per escludere un comportamento
-  chiaramente instabile).
-- L'accuratezza calcolata SOLO sulle 20 domande nuove (indipendente dallo
-  storico pregresso) chiude al 60,0%, contro la stima storica pre-sequenza
-  del 65,9% — entro meno di una deviazione standard, coerente.
+- The historical estimate (accuracy for `lfm3/Matematica`) stayed within a
+  **5.6-point** range (61.8%-67.4%) across all 20 new questions, while n
+  grew from 41 to 60.
+- For comparison, the EXPECTED binomial standard error at n=41 (p≈0.66) is
+  ±7.4 points, at n=61 it's ±6.1 points — the observed range sits inside
+  the noise band expected at this n, nothing suggesting systematic drift
+  (but 20 questions are too few to rigorously prove asymptotic convergence,
+  only to rule out clearly unstable behavior).
+- Accuracy computed on ONLY the 20 new questions (independent of prior
+  history) ends at 60.0%, vs. the pre-sequence historical estimate of
+  65.9% — within less than one standard deviation, consistent.
 
-**Lettura onesta**: nessuna prova spettacolare di convergenza (il campione
-è troppo piccolo), ma nessun segnale di instabilità o deriva: il
-meccanismo si comporta in modo sensato.
+**Honest read**: no spectacular proof of convergence (the sample is too
+small), but no sign of instability or drift either: the mechanism behaves
+sensibly.
 
-## Un intervento vero: astenersi quando il trust-score è basso (stesso giorno)
+## A real intervention: abstaining when the trust score is low (same day)
 
-Prima idea, provata e SCARTATA da un controllo di coerenza: sovraccrivere
-la risposta con la maggioranza del resampling quando il trust-score è
-basso (lo stesso meccanismo di `07-control-loop/`, innescato dal
-trust-score invece che da un flag per passo). Risultato: **0 casi su 20**
-soddisfano contemporaneamente "trust basso" E "vera maggioranza disponibile
-per agire" — tutte le 6 domande a trust basso hanno margine di resampling
-0,2 (nessuna maggioranza). Non è un caso: `margine` entra sia nella
-formula del trust-score sia nella regola "vera maggioranza" richiesta per
-agire, quindi i due eventi sono quasi mutuamente esclusivi per
-costruzione. Un limite strutturale scoperto empiricamente, non nascosto.
+First idea, tried and DISCARDED by a consistency check: overwrite the
+answer with the resampling majority when trust score is low (the same
+mechanism as `07-control-loop/`, triggered by the trust score instead of a
+per-step risk flag). Result: **0 cases out of 20** satisfy "low trust" AND
+"a true majority available to act on" at the same time — all 6
+low-trust questions have a resampling margin of 0.2 (no majority). This
+isn't a coincidence: `margin` feeds both the trust-score formula and the
+"true majority" rule required to act, so the two events are nearly
+mutually exclusive by construction. A structural limit discovered
+empirically, not hidden.
 
-**Azione scelta invece**: astenersi (segnalare "da verificare" invece di
-rispondere silenziosamente) quando `trust_score < 60` — non richiede una
-maggioranza su cui agire, solo il trust-score stesso.
+**Action chosen instead**: abstain (flag "needs review" instead of
+silently answering) when `trust_score < 60` — doesn't require a majority
+to act on, just the trust score itself.
 
-| | Accuratezza | Copertura |
+| | Accuracy | Coverage |
 |---|---|---|
-| Senza intervento (tutte le 20 accettate) | 60,0% | 100% |
-| **Selettiva, sulle 14 accettate** | **64,3%** | 70% |
-| Sulle 6 astenute (non mostrate all'utente) | 50,0% | 30% |
+| No intervention (all 20 accepted) | 60.0% | 100% |
+| **Selective, on the 14 accepted** | **64.3%** | 70% |
+| On the 6 abstained (not shown to the user) | 50.0% | 30% |
 
-Delle 6 domande astenute: 3 erano realmente sbagliate (astensione
-corretta) e 3 erano in realtà giuste (falso allarme, costo d'opportunità)
-— un 50/50, un effetto reale ma modesto, su un campione piccolo (n=20, solo
-6 astenute). **Questo è il primo punto nel progetto in cui un segnale
-calcolato esternamente cambia davvero il comportamento** (rispondere o no),
-non solo lo osserva — anche se l'effetto, qui, è piccolo e va
-ri-misurato su più domande prima di fidarsene.
+Of the 6 abstained questions: 3 were genuinely wrong (a correct
+abstention) and 3 were actually right (a false alarm, an opportunity cost)
+— a 50/50 split, a real but modest effect, on a small sample (n=20, only 6
+abstentions). **This is the first point in the project where an
+externally-computed signal actually changes behavior** (whether to answer
+or not), not just observes it — even though the effect here is small and
+needs re-measuring on more questions before it can be trusted.
 
-## Prossimi passi, se si riprende
+## Next steps, if picked back up
 
-- Allineare gli ID domanda con `08-external-feedback/` per integrare
-  davvero il terzo segnale (flag di verifica), oggi sempre `None` anche
-  nella versione live.
-- Ripetere la sequenza di convergenza su un campione più grande (100+
-  domande) e su Qwen3.5-9B, per una prova meno rumorosa.
-- L'astensione selettiva è stata misurata su un solo giro di 20 domande,
-  soglia=60 scelta senza una vera taratura: ripetere con una soglia tarata
-  su un set di sviluppo separato, e su più categorie/modelli.
-- Risolvere il conflitto strutturale trovato (margine usato sia nel
-  trust-score sia nel gate d'azione "vera maggioranza"): servirebbe un
-  segnale di margine indipendente da quello usato per il trust-score (es.
-  campioni diversi per i due scopi) per rendere utilizzabile anche la via
-  della sovrascrittura, non solo l'astensione.
+- Align question IDs with `08-external-feedback/` to actually integrate the
+  third signal (the verification flag), always `None` even in the live
+  version today.
+- Repeat the convergence sequence on a larger sample (100+ questions) and
+  on Qwen3.5-9B, for a less noisy test.
+- Selective abstention was measured over a single pass of 20 questions,
+  with threshold=60 chosen without real tuning: repeat with a threshold
+  tuned on a separate development set, and across more categories/models.
+- Resolve the structural conflict found (margin used both in the trust
+  score and in the "true majority" action gate): would need a margin
+  signal independent of the one used for the trust score (e.g. different
+  samples for the two purposes) to make the overwrite path usable too, not
+  just abstention.

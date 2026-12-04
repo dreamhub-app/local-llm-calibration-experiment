@@ -1,713 +1,721 @@
-# 08-external-feedback/ — punto 3 della roadmap "metacognizione umana"
+# 08-external-feedback/ — roadmap point 3, "human-like metacognition"
 
-Punto 3: feedback **esterno**/verifica reale, invece di fidarsi del modello (punto 1,
-confidenza/self-consistency) o di rifare la stessa domanda al modello più volte
-(punto 2, resampling+voto in `../07-control-loop/`). Motivazione: nel punto 2 il
-resampling lasciava ~13/16 passi flaggati genuinamente irrisolti anche dopo
-l'escalation — quando il modello è sistematicamente diviso (non solo rumoroso),
-chiedergli ancora non aiuta. Qui si cambia tipo di segnale: si fa **verificare a
-Python** l'aritmetica che il modello dice di aver fatto, invece di continuare a
-interrogare il modello stesso.
+Point 3: **external** feedback/real verification, instead of trusting the model
+(point 1, confidence/self-consistency) or asking the model the same question
+multiple times (point 2, resampling+vote in `../07-control-loop/`). Motivation:
+in point 2, resampling left ~13/16 flagged steps genuinely unresolved even
+after escalation — when the model is systematically split (not just noisy),
+asking it again doesn't help. Here the type of signal changes: **Python
+verifies** the arithmetic the model says it performed, instead of continuing to
+interrogate the model itself.
 
-## Come funziona
+## How it works
 
-Per ciascuno dei 2 passi (solo categoria **Matematica** di `benchmark_passi.json`,
-30/60 domande — vedi "Perché solo Matematica" sotto) si chiede al modello non solo il
-risultato ma anche l'**espressione aritmetica** usata (es. `"(3*7) + (6*6)"`).
-Python valuta quell'espressione con un parser AST ad-hoc che accetta *solo* numeri e
-operatori `+ - * / // % **` — mai `eval()` su testo del modello, che sarebbe code
-injection (`valuta_espressione()` in `verifica_esterna.py`). Se il valore calcolato da
-Python non coincide col numero dichiarato dal modello, il passo è "incoerente": si usa
-il valore calcolato come correzione, **zero richieste aggiuntive al modello** (a
-differenza del resampling di `07-control-loop/`, che ne costa 5-10 extra per
-domanda flaggata).
+For each of the 2 steps (only the **Matematica** category of
+`benchmark_passi.json`, 30/60 questions — see "Why only Matematica" below) the
+model is asked not just for the result but also for the **arithmetic
+expression** used (e.g. `"(3*7) + (6*6)"`). Python evaluates that expression
+with an ad-hoc AST parser that accepts *only* numbers and the operators
+`+ - * / // % **` — never `eval()` on model-generated text, which would be code
+injection (`valuta_espressione()` in `verifica_esterna.py`). If the value
+Python computes doesn't match the number the model declared, the step is
+"incoherent": the computed value is used as the correction, with **zero
+additional requests to the model** (unlike `07-control-loop/`'s resampling,
+which costs 5-10 extra calls per flagged question).
 
-## Perché solo Matematica
+## Why only Matematica
 
-La Logica (modus ponens concatenato, progressione di giorni) non ha un'espressione
-numerica ricalcolabile in questo modo — verificarla esternamente richiederebbe
-un estrattore di premesse strutturate e un piccolo motore di inferenza, non ancora
-scritto. Scope-ato così deliberatamente per il primo giro, come i punti precedenti
-della roadmap. Resta nei prossimi passi.
+Logica (chained modus ponens, weekday progression) has no numeric expression
+that can be recomputed this way — verifying it externally would need a
+structured-premise extractor and a small inference engine, not yet written.
+Deliberately scoped this way for the first pass, like earlier roadmap points.
+Remains on the next-steps list.
 
-## Risultato 1 (collaterale, non era l'obiettivo): Qwen3.5-4B → 100% su Matematica
+## Result 1 (incidental, not the goal): Qwen3.5-4B → 100% on Matematica
 
-Il primo run (`risultati_qwen35_4b.csv`) non ha prodotto **nessun** errore né
-incoerenza su 30/30 domande — il modello ha risposto perfettamente a tutto. Non
-informativo per valutare la verifica esterna (niente da correggere), ma conferma per
-l'ennesima volta (vedi `06-granular-introspection/`) che forzare una struttura
-esplicita nell'output (qui: l'espressione, non solo il risultato) alza l'accuratezza
-reale — qui fino al soffitto per questo modello su questo compito. Confrontabile con
-56/60 (93%, non diviso per categoria ma il grosso degli errori era su Logica) ottenuto
-nello stesso modello senza richiedere l'espressione.
+The first run (`risultati_qwen35_4b.csv`) produced **no** errors or
+incoherence at all on 30/30 questions — the model answered everything
+perfectly. Not informative for evaluating external verification (nothing to
+correct), but confirms once more (see `06-granular-introspection/`) that
+forcing explicit structure into the output (here: the expression, not just the
+result) raises real accuracy — here, all the way to ceiling for this model on
+this task. Comparable to the 56/60 (93%, not split by category but most of the
+errors were on Logica) this same model got without requiring the expression.
 
-## Risultato 2 (quello che conta): LFM3-1.7B → 73,3% → 83,3%
+## Result 2 (the one that matters): LFM3-1.7B → 73.3% → 83.3%
 
-Modello debole scelto apposta per avere errori reali da correggere (`risultati_lfm3.csv`,
-analisi con `analizza_esterno.py`):
+A weak model chosen on purpose to have real errors to correct
+(`risultati_lfm3.csv`, analyzed with `analizza_esterno.py`):
 
-| Passo | Accuratezza greedy | Accuratezza dopo correzione esterna | Correzioni | Regressioni |
+| Step | Greedy accuracy | Accuracy after external correction | Corrections | Regressions |
 |---|---|---|---|---|
 | 1 | 100% (30/30) | 100% | 0 | 0 |
-| 2 (risposta finale) | 73,3% (22/30) | **83,3% (25/30)** | 5 | 2 |
+| 2 (final answer) | 73.3% (22/30) | **83.3% (25/30)** | 5 | 2 |
 
-Della flag "incoerente" sul passo 2: **precisione 71,4%** (5 veri su 7 flaggati),
-**richiamo 62,5%** (5 degli 8 errori reali catturati). I 3 errori non flaggati sono
-casi in cui l'espressione dichiarata è *internamente consistente* con un risultato
-comunque sbagliato (il modello ha sbagliato l'approccio, non l'esecuzione aritmetica —
-esattamente il limite previsto: la verifica esterna può catturare solo errori di
-*calcolo*, non di *impostazione* del problema).
+Of the "incoherent" flag on step 2: **precision 71.4%** (5 true out of 7
+flagged), **recall 62.5%** (5 of 8 real errors caught). The 3 unflagged errors
+are cases where the declared expression is *internally consistent* with a
+result that's still wrong (the model got the approach wrong, not the
+arithmetic execution — exactly the expected limit: external verification can
+only catch *computation* errors, not *setup* errors).
 
-Le **2 regressioni** sono istruttive: in entrambi i casi il modello aveva dato la
-risposta finale corretta ma un'espressione che calcola una quantità *diversa* (es.
-chiede il risparmio, risponde correttamente 30€, ma scrive come "espressione"
-`120-120*0.25` che è il prezzo scontato 90€, non il risparmio). La catena testuale e
-il numero dichiarato non erano generati dalla stessa procedura — forzare il modello a
-*scrivere* una formula non garantisce che quella formula rifletta davvero come ha
-ottenuto il numero. Rischio nuovo rispetto al resampling (lì non c'è questo tipo di
-disallineamento, si vota solo il risultato finale).
+The **2 regressions** are instructive: in both cases the model gave the
+correct final answer but an expression that computes a *different* quantity
+(e.g. asked for the savings, correctly answers 30€, but writes as the
+"expression" `120-120*0.25`, which is the discounted price 90€, not the
+savings). The textual chain and the declared number weren't generated by the
+same procedure — forcing the model to *write* a formula doesn't guarantee that
+formula really reflects how it got the number. A new risk compared to
+resampling (which has no such misalignment, since it only votes on the final
+result).
 
-## Isolamento dell'effetto "format forcing" vs verifica esterna (LFM3, Matematica)
+## Isolating the "format forcing" effect from external verification (LFM3, Matematica)
 
-Il salto 36,7%→73,3%→83,3% visto sopra mischiava due cose diverse: chiedere al
-modello di scrivere l'espressione (una forma di auto-esplicitazione, zero verifica)
-e verificare quell'espressione con Python. Scomponendoli su 4 livelli, usando anche i
-dati già raccolti in `06-granular-introspection/` per lo stesso modello/domande, la
-scala è più netta di quanto il solo confronto a 2 punti suggerisse:
+The 36.7%→73.3%→83.3% jump seen above mixed two different things: asking the
+model to write the expression (a form of self-explicitation, zero
+verification) and verifying that expression with Python. Breaking them into 4
+levels, also using data already collected in `06-granular-introspection/` for
+the same model/questions, the scale is clearer than the 2-point comparison
+alone suggested:
 
-| Livello | Prompt | Verifica esterna | Accuratezza passo finale |
+| Level | Prompt | External verification | Final-step accuracy |
 |---|---|---|---|
-| (0) risposta globale | nessuna struttura, una sola stringa | no | 10,0% (3/30) |
-| (1) JSON a 2 passi | solo `risultato` per passo | no | 36,7% (11/30) (+26,7) |
-| (2) JSON a 2 passi + espressione | anche `espressione`, si usa comunque `risultato` dichiarato | **no** | 73,3% (22/30) (+36,6) |
-| (3) JSON a 2 passi + espressione | idem | **sì** (corregge se incoerente) | 83,3% (25/30) (+10,0) |
+| (0) global answer | no structure, a single string | no | 10.0% (3/30) |
+| (1) 2-step JSON | only `result` per step | no | 36.7% (11/30) (+26.7) |
+| (2) 2-step JSON + expression | also `expression`, `result` still used as declared | **no** | 73.3% (22/30) (+36.6) |
+| (3) 2-step JSON + expression | same | **yes** (corrects if incoherent) | 83.3% (25/30) (+10.0) |
 
-Il salto (1)→(2) — chiedere la formula senza mai controllarla — è il **più grande dei
-tre**, più grande sia di quello della sola scomposizione in 2 passi (0)→(1) sia di
-quello della verifica Python vera e propria (2)→(3). Il livello (2) è esattamente la
-variante "chiedi espressione ma non verificarla mai" richiesta per isolare l'effetto:
-l'accuratezza lì (73,3%) è quella del modello che si auto-corregge semplicemente
-dovendo esplicitare il procedimento, non quella di Python che lo corregge. La verifica
-esterna (3) aggiunge un contributo reale ma più piccolo (+10 punti) sopra quella base,
-e — come visto sopra — a volte anche un rischio (2 regressioni) che il solo
-format-forcing non ha, perché a quel livello non si sovrascrive mai nulla.
+The (1)→(2) jump — asking for the formula without ever checking it — is the
+**largest of the three**, bigger than both the plain 2-step decomposition
+(0)→(1) and the real Python verification (2)→(3). Level (2) is exactly the
+"ask for the expression but never verify it" variant needed to isolate the
+effect: the accuracy there (73.3%) is the model self-correcting simply by
+having to spell out its procedure, not Python correcting it. External
+verification (3) adds a real but smaller contribution (+10 points) on top of
+that base, and — as seen above — sometimes also a risk (2 regressions) that
+plain format-forcing doesn't have, because at that level nothing is ever
+overwritten.
 
-## Confronto con il resampling di `07-control-loop/` su LFM3
+## Comparison with `07-control-loop/`'s resampling on LFM3
 
-`07-control-loop/` era stato validato solo su Qwen3.5-4B; per un confronto onesto
-è stato rilanciato anche su LFM3, stesso benchmark (`risultati_lfm3.csv` in quella
-cartella), filtrato poi qui alla sola categoria Matematica (30 domande, passo 2 =
-risposta finale):
+`07-control-loop/` had only been validated on Qwen3.5-4B; for an honest
+comparison it was rerun on LFM3 too, same benchmark (`risultati_lfm3.csv` in
+that folder), then filtered here to just the Matematica category (30
+questions, step 2 = final answer):
 
-| Variante | Chiamate/domanda | Accuratezza passo finale |
+| Variant | Calls/question | Final-step accuracy |
 |---|---|---|
-| greedy (prompt 06/07, SOLO risultato) | 1 | 36,7% (11/30) |
-| voto_sempre (5 campioni, vota sempre) | 5 | 43,3% (13/30) |
-| controllo v1 (voto naive sui passi a rischio) | 1-6 | 40,0% (12/30) |
-| controllo v2 (escalation + maggioranza vera) | 1-11 | 36,7% (11/30), 0 correzioni nette |
-| **greedy (prompt 08, risultato + espressione)** | **1** | **73,3% (22/30)** |
-| **controllo esterno (verifica Python dell'espressione)** | **1** | **83,3% (25/30)** |
+| greedy (06/07 prompt, result ONLY) | 1 | 36.7% (11/30) |
+| voto_sempre (5 samples, always votes) | 5 | 43.3% (13/30) |
+| control v1 (naive vote on at-risk steps) | 1-6 | 40.0% (12/30) |
+| control v2 (escalation + true majority) | 1-11 | 36.7% (11/30), 0 net corrections |
+| **greedy (08 prompt, result + expression)** | **1** | **73.3% (22/30)** |
+| **external control (Python verification of the expression)** | **1** | **83.3% (25/30)** |
 
-Il confronto rivela qualcosa di più interessante del previsto, e non era l'ipotesi di
-partenza: **il salto più grande non viene dalla correzione esterna in sé, ma dal solo
-fatto di costringere il modello a scrivere la sua espressione aritmetica**, prima
-ancora che Python la verifichi. Con lo stesso identico modello (LFM3) sulle stesse 30
-domande, a temperatura 0, una sola chiamata, cambia solo il prompt (chiedere anche
-"espressione" oltre a "risultato") e l'accuratezza greedy raddoppia abbondantemente
-(36,7%→73,3%). È lo stesso effetto già notato in `06-granular-introspection/`
-("forzare una struttura esplicita alza l'accuratezza reale"), qui più forte perché
-l'espressione è una struttura ancora più vincolante del solo risultato numerico — il
-modello non può "saltare" al numero senza passare (almeno nominalmente) dal calcolo.
+The comparison reveals something more interesting than expected, and it
+wasn't the starting hypothesis: **the biggest jump doesn't come from the
+external correction itself, but simply from forcing the model to write out
+its arithmetic expression**, even before Python verifies it. With the exact
+same model (LFM3) on the same 30 questions, at temperature 0, a single call,
+changing only the prompt (also asking for "expression" besides "result"),
+greedy accuracy more than doubles (36.7%→73.3%). This is the same effect
+already noted in `06-granular-introspection/` ("forcing explicit structure
+raises real accuracy"), here stronger because the expression is an even more
+constraining structure than the numeric result alone — the model can't
+"jump" to the number without going through (at least nominally) the
+calculation.
 
-Il resampling puro, sul prompt originale, guadagna molto meno (36,7%→43,3% nella sua
-versione più costosa, voto_sempre a 5 campioni/passo) e la versione con escalation+
-maggioranza vera (v2, quella validata su Qwen3.5-4B) qui non guadagna **nulla** di
-netto su Matematica (36,7%→36,7%, 0 correzioni) — con un modello così debole, 19/30
-passi restano "a rischio" e anche dopo l'escalation il voto non trova mai una vera
-maggioranza da fidarsi. Il resampling non è un correttivo universale: funziona meglio
-quando il modello sbaglia per rumore attorno a una risposta perlopiù giusta, non
-quando sbaglia sistematicamente.
+Plain resampling, on the original prompt, gains much less (36.7%→43.3% in its
+most expensive version, always-vote at 5 samples/step), and the escalation +
+true-majority version (v2, the one validated on Qwen3.5-4B) gains **nothing**
+net here on Matematica (36.7%→36.7%, 0 corrections) — with such a weak model,
+19/30 steps stay "at risk" and even after escalation the vote never finds a
+true majority to trust. Resampling isn't a universal fix: it works better when
+the model errs with noise around an otherwise-right answer, not when it errs
+systematically.
 
-**Conclusione pratica**: su un compito con struttura verificabile (qui: aritmetica),
-chiedere al modello di esplicitare la sua procedura — e poi verificarla esternamente —
-batte nettamente il resampling sia in accuratezza finale (83,3% vs 36,7-43,3%) sia in
-costo (1 chiamata contro 5-11). Il resampling resta l'unico strumento disponibile dove
-non esiste una struttura esterna da verificare (qui: la Logica).
+**Practical conclusion**: on a task with verifiable structure (here:
+arithmetic), asking the model to spell out its procedure — and then verifying
+it externally — clearly beats resampling, both in final accuracy (83.3% vs.
+36.7-43.3%) and in cost (1 call vs. 5-11). Resampling remains the only
+available tool where no external structure exists to verify (here: Logica).
 
-## Lezione per la roadmap
+## Lesson for the roadmap
 
-Un segnale esterno "gratuito" (zero chiamate extra al modello) esiste quando il
-compito ha una struttura verificabile indipendentemente (qui: aritmetica) — e quando
-c'è, batte nettamente il costo del resampling. Ma non è gratis in affidabilità: la
-correzione vale solo quanto l'onestà della "traccia" che il modello fornisce
-(l'espressione), e può introdurre un tipo di errore nuovo (disallineamento tra
-espressione dichiarata e procedura reale) che il resampling puro non ha. La verifica
-esterna e il monitoraggio comportamentale (punto 2) sembrano catturare classi di
-errore diverse — esecuzione vs. impostazione — quindi il passo successivo naturale è
-combinarli: usare la verifica esterna dove applicabile (gratis), e riservare il
-resampling/escalation ai casi che la verifica esterna non può nemmeno formulare (tutta
-la Logica, e i casi "internamente coerenti ma sbagliati" in Matematica).
+A "free" external signal (zero extra model calls) exists when the task has
+independently verifiable structure (here: arithmetic) — and when it exists, it
+clearly beats the cost of resampling. But it's not free in reliability: the
+correction is only as good as the honesty of the "trace" the model provides
+(the expression), and it can introduce a new kind of error (a mismatch between
+the declared expression and the real procedure) that plain resampling doesn't
+have. External verification and behavioral monitoring (point 2) seem to catch
+different error classes — execution vs. setup — so the natural next step is
+to combine them: use external verification where applicable (free), and
+reserve resampling/escalation for cases external verification can't even
+formulate (all of Logica, and the "internally coherent but wrong" cases in
+Matematica).
 
-## Combinazione (`verifica_combinata.py`): risultato negativo ma istruttivo
+## Combination (`verifica_combinata.py`): a negative but instructive result
 
-Messa in pratica l'idea di cui sopra: verifica esterna sui passi incoerenti (gratis),
-resampling+escalation (come `07-control-loop/`) riservato SOLO ai passi coerenti —
-quelli su cui l'esterno non può decidere. Su LFM3/Matematica (stesse 30 domande):
+Put the idea above into practice: external verification on incoherent steps
+(free), resampling+escalation (as in `07-control-loop/`) reserved ONLY for
+coherent steps — the ones external verification can't decide on. On
+LFM3/Matematica (same 30 questions):
 
-| | greedy | +correzione esterna | +resampling sui coerenti (combinata) |
+| | greedy | +external correction | +resampling on coherent ones (combined) |
 |---|---|---|---|
-| accuratezza passo finale | 73,3% | 83,3% | **83,3% (invariata)** |
-| chiamate extra/30 domande | 0 | 0 | **155** |
+| final-step accuracy | 73.3% | 83.3% | **83.3% (unchanged)** |
+| extra calls/30 questions | 0 | 0 | **155** |
 
-Il resampling non ha corretto **nessun** passo in più: su 23 passi coerenti, solo 1 è
-stato flaggato "a rischio" dal primo giro di campionamento (accordo 0,4 < soglia 0,6),
-e in quel caso il greedy era già corretto — l'escalation non ha trovato una vera
-maggioranza e correttamente non ha toccato nulla (nessuna regressione, ma nessun
-guadagno). I 3 errori "coerenti ma sbagliati" rimasti scoperti da `verifica_esterna.py`
-hanno tutti accordo = 0,6, esattamente alla soglia: sono tutti domande di sconto dove
-il modello confonde sistematicamente il prezzo scontato col risparmio — lo stesso
-errore concettuale ripetuto quasi ogni volta che si ricampiona. Per costruzione la
-self-consistency non può segnalarli come rischiosi: il modello è internamente
-*d'accordo con se stesso* nell'essere sbagliato. È esattamente il limite già
-documentato altrove nel progetto (`01-post-hoc/`, `06-granular-introspection/`): la
-self-consistency cattura rumore, non convinzioni sbagliate condivise da (quasi) tutti
-i campioni.
+Resampling corrected **no** additional step: of 23 coherent steps, only 1 was
+flagged "at risk" by the first sampling pass (agreement 0.4 < 0.6 threshold),
+and in that case greedy was already correct — escalation found no true
+majority and correctly left it untouched (no regression, but no gain either).
+The 3 "coherent but wrong" errors left uncaught by `verifica_esterna.py` all
+have agreement = 0.6, exactly at the threshold: they're all discount questions
+where the model systematically confuses the discounted price with the
+savings — the same conceptual error repeated almost every time it's
+resampled. By construction, self-consistency can't flag these as risky: the
+model is internally *in agreement with itself* about being wrong. This is
+exactly the limit already documented elsewhere in the project (`01-post-hoc/`,
+`06-granular-introspection/`): self-consistency catches noise, not wrong
+beliefs shared by (almost) all samples.
 
-**Lezione**: "coerente ma sbagliato" NON è una categoria omogenea. Si divide in (a)
-errori rumorosi, dove il modello esita tra risposte diverse — questi la
-self-consistency li vede, in linea di principio — e (b) errori sistematici e
-confidenti, dove il modello sbaglia sempre nello stesso modo — questi nessuna forma di
-resampling può vederli, qualunque sia la soglia o il numero di campioni, perché il
-segnale che si misura (l'accordo tra campioni) è alto esattamente quando l'errore è di
-questo secondo tipo. Su questo benchmark il residuo era quasi tutto di tipo (b): da qui
-il risultato nullo. Un residuo diverso (altri modelli, altri compiti) potrebbe avere
-più errori di tipo (a) e quindi beneficiare di più dalla combinazione — non si può
-escludere in generale, solo qui non ha pagato.
+**Lesson**: "coherent but wrong" is NOT a homogeneous category. It splits into
+(a) noisy errors, where the model wavers between different answers — these,
+self-consistency can see, in principle — and (b) systematic, confident
+errors, where the model always gets it wrong the same way — no form of
+resampling can see these, whatever the threshold or sample count, because the
+very signal being measured (agreement between samples) is high exactly when
+the error is of this second type. On this benchmark the residual was almost
+entirely type (b): hence the null result. A different residual (other models,
+other tasks) might have more type-(a) errors and so benefit more from the
+combination — this can't be ruled out in general, it just didn't pay off here.
 
-## Estensione alla Logica (`verifica_esterna_logica.py`): risultato misto
+## Extension to Logica (`verifica_esterna_logica.py`): a mixed result
 
-L'aritmetica ha un'operazione da ricalcolare in modo uniforme (un'espressione). La
-Logica no: il benchmark ha due sottotipi testualmente distinti (vedi `tipo_domanda()`,
-che li riconosce dal testo — niente letto dal benchmark oltre alla domanda stessa) e
-ciascuno ha una sua forma di "coerenza interna" diversa:
+Arithmetic has one operation to recompute uniformly (an expression). Logica
+doesn't: the benchmark has two textually distinct subtypes (see
+`tipo_domanda()`, which recognizes them from the text alone — nothing read
+beyond the question itself) and each has its own different kind of "internal
+coherence":
 
-- **"giorni"** (progressione di giorni della settimana): si chiede anche `giorno_base`
-  e `passi_avanti` oltre al risultato — l'analogo diretto dell'espressione. Python
-  ricalcola `GIORNI[base+avanti mod 7]` e confronta.
-- **"catena"** (modus ponens concatenato, sì/no): si chiede anche `fatto` (l'affermazione
-  è vera o falsa, IGNORANDO un'eventuale negazione nella domanda) e `nega` (la domanda
-  di quel passo chiede la negazione). La coerenza è una tavola di verità XOR: risultato
-  atteso = "sì" se `fatto` e `nega` sono discordanti.
+- **"giorni"** (weekday progression): also asks for `giorno_base` (base day)
+  and `passi_avanti` (steps forward) besides the result — the direct analogue
+  of the expression. Python recomputes `GIORNI[base+avanti mod 7]` and
+  compares.
+- **"catena"** (chained modus ponens, yes/no): also asks for `fatto` (is the
+  statement true or false, IGNORING any negation in the question) and `nega`
+  (does that step's question ask for the negation). Coherence is an XOR truth
+  table: expected result = "yes" if `fatto` and `nega` disagree.
 
-Risultati (LFM3 e Qwen3.5-4B, 30 domande di Logica = 15 "giorni" + 15 "catena"):
+Results (LFM3 and Qwen3.5-4B, 30 Logica questions = 15 "giorni" + 15
+"catena"):
 
-| Modello | Sottotipo | Passo | Greedy | Controllo | Correzioni | Regressioni |
+| Model | Subtype | Step | Greedy | Control | Corrections | Regressions |
 |---|---|---|---|---|---|---|
-| LFM3 | giorni | 1 | 73,3% | **100%** | 4 | 0 |
-| LFM3 | giorni | 2 | 60,0% | **33,3%** | 0 | **4** |
-| LFM3 | catena | 1-2 | ~0-7% | ~0-7% | 0 | 0 (modello troppo debole, non informativo) |
-| Qwen3.5-4B | giorni | 1-2 | 100% | 100% | 0 | 0 (soffitto, non informativo) |
-| Qwen3.5-4B | catena | 1 | 73,3% | **40,0%** | 0 | **5** |
-| Qwen3.5-4B | catena | 2 | 46,7% | **86,7%** | 6 | 0 |
+| LFM3 | giorni | 1 | 73.3% | **100%** | 4 | 0 |
+| LFM3 | giorni | 2 | 60.0% | **33.3%** | 0 | **4** |
+| LFM3 | catena | 1-2 | ~0-7% | ~0-7% | 0 | 0 (model too weak, not informative) |
+| Qwen3.5-4B | giorni | 1-2 | 100% | 100% | 0 | 0 (ceiling, not informative) |
+| Qwen3.5-4B | catena | 1 | 73.3% | **40.0%** | 0 | **5** |
+| Qwen3.5-4B | catena | 2 | 46.7% | **86.7%** | 6 | 0 |
 
-A differenza dell'aritmetica (dove la stessa idea funzionava in modo uniforme), qui il
-risultato è **genuinamente misto**, e i due casi negativi hanno due cause diverse e
-istruttive:
+Unlike arithmetic (where the same idea worked uniformly), here the result is
+**genuinely mixed**, and the two negative cases have two different, instructive
+causes:
 
-**1. "giorni", passo 2 su LFM3 (regressione): il valore propagato è quello
-dichiarato dal modello, non quello corretto.** Nei casi dove il passo 1 viene
-corretto (es. il modello "vede" un giorno inventato come "gigliese" e Python lo
-corregge in "giovedì"), il passo 2 continua a usare il `giorno_base` *dichiarato dal
-modello* per il proprio calcolo — che a volte è sbagliato pur essendo il risultato
-finale del modello giusto per altra via (il modello dichiara `sabato+2` ma risponde
-correttamente "domenica", calcolato mentalmente in modo diverso da come l'ha
-etichettato). La traccia dichiarata e la vera procedura non coincidono — lo stesso
-rischio già visto nell'aritmetica (le 2 regressioni di LFM3 lì), ma qui più frequente
-perché riguarda TUTTI i casi con un certo pattern (il giorno "venerdì" di partenza).
+**1. "giorni", step 2 on LFM3 (regression): the propagated value is the one
+the model declared, not the corrected one.** In cases where step 1 gets
+corrected (e.g. the model "sees" a made-up day like "gigliese" and Python
+corrects it to "giovedì"), step 2 keeps using the `giorno_base` *declared by
+the model* in its own calculation — which is sometimes wrong even though the
+model's final result is right via a different route (the model declares
+`sabato+2` but correctly answers "domenica", computed mentally in a way
+different from how it labeled it). The declared trace and the real procedure
+don't match — the same risk already seen in arithmetic (LFM3's 2 regressions
+there), but more frequent here because it affects ALL cases with a certain
+pattern (the starting day "venerdì").
 
-**2. "catena", passo 1 su Qwen3.5-4B (regressione): `fatto` non è un dettaglio di
-esecuzione, è quasi una costante.** Per costruzione del benchmark, l'affermazione
-diretta (prima del passo 1) è **sempre vera** — la catena è sempre valida. Chiedere al
-modello di dichiararlo esplicitamente non verifica un calcolo che potrebbe
-legittimamente sbagliare in molti modi (come un'espressione aritmetica): verifica
-piuttosto se il modello ha capito la catena, cioè la stessa cosa che gli chiede già la
-domanda. Quando il modello dichiara `fatto=falso` per errore (pur rispondendo
-correttamente "no" alla domanda negata, per una via di ragionamento diversa e non
-dichiarata), la "correzione" propaga il SUO equivoco, non lo risolve: il
-campo `fatto` qui non porta informazione indipendente dal resto della risposta, a
-differenza dell'espressione aritmetica (che codifica davvero un calcolo separato,
-verificabile a prescindere dal capire il problema).
+**2. "catena", step 1 on Qwen3.5-4B (regression): `fatto` isn't an execution
+detail, it's almost a constant.** By construction of the benchmark, the direct
+statement (before step 1) is **always true** — the chain is always valid.
+Asking the model to declare it explicitly doesn't verify a computation that
+could legitimately go wrong in many ways (like an arithmetic expression): it
+rather checks whether the model understood the chain, i.e. the very same
+thing the question already asks. When the model mistakenly declares
+`fatto=falso` (while still correctly answering "no" to the negated question,
+via a different, undeclared line of reasoning), the "correction" propagates
+ITS mistake instead of resolving it: the `fatto` field here carries no
+information independent from the rest of the answer, unlike the arithmetic
+expression (which really does encode a separate, independently verifiable
+calculation).
 
-**3. "catena", passo 2 su Qwen3.5-4B (6 correzioni, 0 regressioni): qui invece
-funziona.** Al secondo "salto" della catena il modello sembra confondersi più spesso
-tra l'affermazione diretta e la sua negazione — dichiarare esplicitamente `fatto` e
-`nega` separatamente lo aiuta davvero a disambiguare, probabilmente perché a questo
-punto `fatto` si comporta più come un dettaglio genuinamente separabile dalla domanda
-(il modello deve aver già "superato" il primo salto per arrivare al secondo).
+**3. "catena", step 2 on Qwen3.5-4B (6 corrections, 0 regressions): here it
+does work.** At the second "hop" of the chain the model seems to confuse the
+direct statement and its negation more often — explicitly declaring `fatto`
+and `nega` separately really helps disambiguate, probably because at this
+point `fatto` behaves more like a genuinely separable detail from the
+question (the model must have already "gotten past" the first hop to reach
+the second).
 
-**Lezione**: il metodo (verificare la coerenza di una struttura dichiarata dal
-modello) generalizza solo quando quella struttura codifica davvero un passaggio
-eseguibile indipendentemente dalla comprensione del problema (l'espressione
-aritmetica, "catena" al passo 2) — non quando è solo una riformulazione di ciò che il
-modello deve già capire per rispondere (`fatto` al passo 1, dove è quasi sempre vero
-per costruzione e la vera difficoltà è capirlo, non eseguirlo). E un secondo rischio,
-nuovo rispetto all'aritmetica: quando i passi sono concatenati, propagare il valore
-*dichiarato* (non quello corretto) da un passo all'altro può amplificare un errore
-invece di limitarlo a un solo passo.
+**Lesson**: the method (checking the coherence of a structure the model
+declares) only generalizes when that structure really encodes a step
+executable independently of understanding the problem (the arithmetic
+expression, "catena" at step 2) — not when it's just a rephrasing of what the
+model already has to understand to answer (`fatto` at step 1, where it's
+almost always true by construction and the real difficulty is understanding
+it, not executing it). And a second risk, new compared to arithmetic: when
+steps are chained, propagating the *declared* value (not the corrected one)
+from one step to the next can amplify an error instead of containing it to a
+single step.
 
-### v2: le due correzioni applicate
+### v2: the two fixes applied
 
-**(a) Propagazione del valore corretto tra passi (`giorni`).** Quando il `giorno_base`
-dichiarato per un passo coincide testualmente col risultato *dichiarato* (non quello
-corretto) del passo precedente, e quel passo precedente È STATO corretto, si
-ricalcola `atteso` sostituendo il valore corretto al posto di quello dichiarato prima
-di valutare la coerenza (commento `[propagato:...]` nella colonna `espressione`).
-Si attiva solo quando prima non si correggeva nulla (per costruzione non introduce
-regressioni nuove).
+**(a) Propagating the corrected value between steps (`giorni`).** When the
+`giorno_base` declared for a step textually matches the *declared* (not
+corrected) result of the previous step, and that previous step WAS corrected,
+`atteso` (expected) is recomputed substituting the corrected value for the
+declared one before evaluating coherence (annotated `[propagato:...]` in the
+`espressione` column). Only triggers where nothing was previously corrected
+(by construction, it introduces no new regressions).
 
-**(b) `fatto` forzato a "vero" al passo 1 di `catena`.** Il modello non viene più
-interrogato su questo campo per il passo 1: si usa direttamente `"vero"`, noto per
-costruzione del benchmark (un solo salto di modus ponens su una premessa data per
-vera — `genera_benchmark.py` genera solo catene con l'antecedente affermato, mai
-negato, un'invariante del *template*, non letta dal file delle risposte attese). Dal
-passo 2 in poi si continua a fidarsi dell'auto-report, dove si era già mostrato utile.
-**Limite da tenere a mente**: questo sfrutta una proprietà note a priori di *questo*
-generatore (`domanda_catena_logica` in `genera_benchmark.py`) — se il benchmark
-cambiasse per includere anche l'antecedente negato, l'invariante "fatto always vero"
-non sarebbe più valida e questa scelta andrebbe rivista.
+**(b) `fatto` forced to "true" at step 1 of `catena`.** The model is no longer
+asked about this field for step 1: `"vero"` (true) is used directly, known by
+construction of the benchmark (a single modus-ponens hop on a premise given as
+true — `genera_benchmark.py` only generates chains with the antecedent
+asserted, never negated, an invariant of the *template*, not read from the
+expected-answers file). From step 2 onward, self-report is still trusted,
+where it had already proven useful. **Limit to keep in mind**: this exploits a
+property known a priori about *this* generator
+(`domanda_catena_logica` in `genera_benchmark.py`) — if the benchmark changed
+to also include the negated antecedent, the "fatto always true" invariant
+would no longer hold and this choice would need revisiting.
 
-Risultato (`_v2` nei nomi dei CSV):
+Result (`_v2` in the CSV names):
 
-| Modello | Sottotipo | Passo | Greedy | Controllo v1 | Controllo v2 | Esito |
+| Model | Subtype | Step | Greedy | Control v1 | Control v2 | Outcome |
 |---|---|---|---|---|---|---|
-| LFM3 | giorni | 1 | 73,3% | 100% | 100% | invariato (già corretto) |
-| LFM3 | giorni | 2 | 60,0% | 33,3% | **60,0%** | regressione eliminata (4 correzioni + 4 regressioni residue, nette a zero) |
-| LFM3 | catena | 1 | 0,0% | 0,0% | **33,3%** | sbloccato (5 correzioni) |
-| LFM3 | catena | 2 | 6,7% | 6,7% | 6,7% | invariato (troppo debole) |
-| Qwen3.5-4B | giorni | 1-2 | 100% | 100% | 100% | invariato (soffitto) |
-| Qwen3.5-4B | catena | 1 | 73,3% | **40,0%** | **100%** | regressione eliminata e superata (4 correzioni, 0 regressioni) |
-| Qwen3.5-4B | catena | 2 | 46,7% | 86,7% | 86,7% | invariato (già buono) |
+| LFM3 | giorni | 1 | 73.3% | 100% | 100% | unchanged (already correct) |
+| LFM3 | giorni | 2 | 60.0% | 33.3% | **60.0%** | regression eliminated (4 corrections + 4 residual regressions, net zero) |
+| LFM3 | catena | 1 | 0.0% | 0.0% | **33.3%** | unlocked (5 corrections) |
+| LFM3 | catena | 2 | 6.7% | 6.7% | 6.7% | unchanged (too weak) |
+| Qwen3.5-4B | giorni | 1-2 | 100% | 100% | 100% | unchanged (ceiling) |
+| Qwen3.5-4B | catena | 1 | 73.3% | **40.0%** | **100%** | regression eliminated and exceeded (4 corrections, 0 regressions) |
+| Qwen3.5-4B | catena | 2 | 46.7% | 86.7% | 86.7% | unchanged (already good) |
 
-Il caso più netto è Qwen3.5-4B/catena: ora **entrambi** i passi migliorano senza
-nessuna regressione (73,3%→100% e 46,7%→86,7%), confermando che il problema era
-davvero la fonte del dato (chiedere al modello un fatto quasi-costante), non l'idea
-della verifica in sé.
+The clearest case is Qwen3.5-4B/catena: now **both** steps improve with no
+regressions at all (73.3%→100% and 46.7%→86.7%), confirming the real problem
+was the data source (asking the model for an almost-constant fact), not the
+idea of verification itself.
 
-Su LFM3/giorni la propagazione elimina la regressione pura ma **non risolve** tutti i
-casi: i 4 casi "venerdì" (`sabato+2` invece di `sabato+1` o `venerdì+2`) restano
-regressioni identiche, perché lì il problema non è un valore propagato in modo stantio
-ma un'incoerenza TUTTA interna allo stesso passo (il modello usa una base e un
-offset che non sono reciprocamente coerenti, pur arrivando al risultato giusto per
-un'altra via) — un terzo problema distinto, non ancora affrontato, da riprendere se
-si torna su "giorni".
+On LFM3/giorni, propagation eliminates the pure regression but **doesn't
+resolve** every case: the 4 "venerdì" cases (`sabato+2` instead of `sabato+1`
+or `venerdì+2`) remain identical regressions, because there the problem isn't
+a staleley propagated value but an incoherence entirely WITHIN the same step
+(the model uses a base and an offset that aren't mutually consistent, while
+still reaching the right result via a different route) — a third, distinct
+problem, not yet addressed, to pick up if "giorni" is revisited.
 
-### Il terzo problema ("venerdì"): diagnosi, un tentativo fallito, e il fix che funziona
+### The third problem ("venerdì"): diagnosis, a failed attempt, and the fix that works
 
-**Diagnosi.** Sui 4 casi "venerdì" (oggi=venerdì, passo2="dopodomani"), LFM3 dichiara
-al passo 2 `giorno_base=sabato` (corretto, è il risultato del passo 1) e
-`passi_avanti=2` — ma `sabato+2` fa "lunedì", non "domenica" come il modello risponde
-(correttamente: `venerdì+2` calcolato dall'inizio, non `sabato+2` come la sua
-scomposizione dichiara). Il modello sembra prendere il "2" dalla parola "dopodomani"
-e rimetterlo in `passi_avanti` anche quando `giorno_base` è già avanzato di 1 — due
-procedure diverse (una corretta, diretta dall'inizio; una sbagliata, dichiarata come
-scomposizione) mescolate nello stesso JSON. Succede in 4/4 domande col template
-"venerdì", 0/9 con "lunedì"/"mercoledì"/"domenica": specifico al lessico di questo
-template per questo modello, non rumore generico.
+**Diagnosis.** On the 4 "venerdì" cases (today=venerdì, step2="dopodomani"/day
+after tomorrow), at step 2 LFM3 declares `giorno_base=sabato` (correct, it's
+step 1's result) and `passi_avanti=2` — but `sabato+2` is "lunedì", not
+"domenica" as the model answers (correctly: `venerdì+2` computed from the
+start, not `sabato+2` as its own decomposition states). The model seems to
+take the "2" from the word "dopodomani" and put it back into `passi_avanti`
+even when `giorno_base` is already one day ahead — two different procedures
+(one correct, direct from the start; one wrong, declared as the breakdown)
+mixed in the same JSON. Happens in 4/4 "venerdì"-template questions, 0/9 with
+"lunedì"/"mercoledì"/"domenica": specific to this template's wording for this
+model, not generic noise.
 
-**Tentativo 1 (fallito): chiarire il prompt.** Ipotesi: `SYSTEM_GIORNI` non dice
-esplicitamente che `passi_avanti` è la distanza SOLO da `giorno_base` di quel passo,
-non il totale dall'inizio. Provata una variante (`SYSTEM_GIORNI_CHIARO`, flag
-`--prompt-chiaro`) che lo chiarisce con un esempio. Risultato: **netto peggioramento
-su tutta la categoria**, non solo sui casi "venerdì" — LFM3/giorni passo1 greedy
-11/15→6/15, passo2 greedy 9/15→2/15, controllo 9/15→0/15 (CSV:
-`risultati_logica_lfm3_v3_chiaro.csv`). Un modello da 1,7B non regge
-un'istruzione meta-esplicativa più lunga: invece di disambiguare, confonde anche casi
-prima perfetti. Negativo documentato, non nel codice di default (serve solo passando
+**Attempt 1 (failed): clarify the prompt.** Hypothesis: `SYSTEM_GIORNI`
+doesn't explicitly say `passi_avanti` is the distance ONLY from that step's
+`giorno_base`, not the total from the start. Tried a variant
+(`SYSTEM_GIORNI_CHIARO`, flag `--prompt-chiaro`) that clarifies this with an
+example. Result: **clear across-the-board regression**, not just on
+"venerdì" cases — LFM3/giorni step1 greedy 11/15→6/15, step2 greedy
+9/15→2/15, control 9/15→0/15 (CSV: `risultati_logica_lfm3_v3_chiaro.csv`). A
+1.7B model can't handle a longer meta-explanatory instruction: instead of
+disambiguating, it confuses even previously-perfect cases too. A documented
+negative, not in the default code path (only triggers with
 `--prompt-chiaro`).
 
-**Tentativo 2 (funziona): un'ancora esterna, indipendente dal self-report.** Invece di
-toccare il prompt, si aggiunge un secondo controllo che NON usa nessun valore
-dichiarato dal modello: `genera_benchmark.py` (`domanda_giorni`) usa sempre e solo
-"Oggi è X." + "domani"/"dopodomani", quindi si può ricalcolare il giorno atteso di
-ogni passo parsando direttamente il testo della domanda (`ancora_giorni()` in
-`verifica_esterna_logica.py`) — "oggi" + offset 1 o 2, mai dal `giorno_base`/
-`passi_avanti` dichiarati. Quando la scomposizione dichiarata è incoerente MA il
-risultato dichiarato combacia con questa ancora esterna, si tiene il risultato invece
-di sovrascriverlo con la scomposizione (che qui è lei a essere sbagliata, non il
-risultato). Come il `fatto="vero"` forzato della catena, sfrutta un'invariante nota
-del *template* di questo generatore (solo "domani"/"dopodomani", mai altre
-formulazioni) — se il generatore cambiasse frase andrebbe rivista.
+**Attempt 2 (works): an external anchor, independent of self-report.** Instead
+of touching the prompt, a second check is added that uses NO value declared by
+the model at all: `genera_benchmark.py` (`domanda_giorni`) always and only
+uses "Oggi è X." ("Today is X.") + "domani"/"dopodomani" ("tomorrow"/"day
+after tomorrow"), so the expected day for each step can be recomputed by
+parsing the question text directly (`ancora_giorni()` in
+`verifica_esterna_logica.py`) — "today" + offset 1 or 2, never from the
+declared `giorno_base`/`passi_avanti`. When the declared breakdown is
+incoherent BUT the declared result matches this external anchor, the result is
+kept instead of being overwritten by the breakdown (which is what's wrong
+here, not the result). Like `catena`'s forced `fatto="vero"`, this exploits a
+known invariant of this generator's *template* (only "domani"/"dopodomani",
+never other phrasings) — if the generator's wording changed, this would need
+revisiting.
 
-Risultato (`risultati_logica_lfm3_v4.csv`, stesso modello/benchmark/prompt originale):
-LFM3/giorni passo2 controllo **9/15→13/15, le 4 regressioni "venerdì" eliminate, 0
-regressioni nuove, nessun altro valore della tabella toccato** (passo1 di giorni,
-intera catena, tutti invariati). Verificato anche su Qwen3.5-4B (già al 100% su
-giorni): **zero differenze**, l'ancora non interferisce quando non serve.
+Result (`risultati_logica_lfm3_v4.csv`, same model/benchmark/original
+prompt): LFM3/giorni step2 control **9/15→13/15, the 4 "venerdì" regressions
+eliminated, 0 new regressions, nothing else in the table touched** (giorni
+step1, the whole catena, all unchanged). Also checked on Qwen3.5-4B (already
+at 100% on giorni): **zero differences**, the anchor doesn't interfere when
+it isn't needed.
 
-### Cercare un residuo rumoroso: numeri più grandi, stesso errore
+### Hunting for a noisy residual: bigger numbers, same error
 
-**Ipotesi**: il residuo "coerente ma sbagliato" su Matematica/LFM3 (sconto, numeri
-piccoli) era interamente un errore CONCETTUALE sistematico (confondere "scontato"
-con "risparmio"), ripetuto con accordo alto a ogni ricampionamento — per questo la
-combinazione verifica+resampling (`verifica_combinata.py`) non guadagnava nulla
-(83,3%→83,3%). Se l'errore residuo venisse invece da ESECUZIONE (numeri grandi,
-slittamenti di cifra) piuttosto che da impostazione, dovrebbe essere più sensibile
-al campionamento — quindi più rumoroso, e potenzialmente visibile alla
-self-consistency.
+**Hypothesis**: the "coherent but wrong" residual on Matematica/LFM3
+(discount, small numbers) was entirely a systematic CONCEPTUAL error
+(confusing "discounted price" with "savings"), repeated with high agreement
+on every resample — which is why combining verification+resampling
+(`verifica_combinata.py`) gained nothing (83.3%→83.3%). If the residual error
+instead came from EXECUTION (bigger numbers, digit slips) rather than setup,
+it should be more sensitive to sampling — hence noisier, and potentially
+visible to self-consistency.
 
-**Primo test (`genera_benchmark_difficile.py`, acquisto/velocità a 2 cifre,
-`benchmark_matematica_difficile.json`, 30 domande, niente trappola concettuale)**:
-su LFM3, la verifica esterna risolve **tutto** da sola — 22/22 casi incoerenti
-corretti perfettamente, **0 casi "coerente ma sbagliato"**. Conferma che il
-residuo di questo tipo esiste solo in presenza di una trappola concettuale (quale
-quantità riportare): un puro slittamento aritmetico, quando c'è, rende la
-dichiarazione INCOERENTE con la propria espressione (quindi già risolta
-dall'esterno), non "coerente ma sbagliata".
+**First test (`genera_benchmark_difficile.py`, 2-digit purchase/speed
+questions, `benchmark_matematica_difficile.json`, 30 questions, no conceptual
+trap)**: on LFM3, external verification resolves **everything** on its own —
+22/22 incoherent cases corrected perfectly, **0 "coherent but wrong" cases**.
+Confirms this type of residual only exists in the presence of a conceptual
+trap (which quantity to report): a pure arithmetic slip, when it occurs,
+makes the declared result INCOHERENT with its own expression (so already
+resolved externally), not "coherent but wrong".
 
-**Secondo test (`domanda_sconto_difficile`, stessa trappola scontato/risparmio ma
-prezzi e percentuali più grandi, `benchmark_sconto_difficile.json`, 30 domande)**:
-su Qwen3.5-4B (già al soffitto sul sconto a numeri piccoli) resta **26/26 su 26
-righe valide** (4 fallimenti di parsing JSON, non di ragionamento) — numeri più
-grandi non bastano a produrre errori su questo modello per questo compito, non
-informativo. Su LFM3: passo2 greedy 13/30, **7 casi "coerente ma sbagliato"**
-(più del doppio dei 3 originali) — ma al resampling (`verifica_combinata.py`),
-**6/7 restano sistematici** (accordo 0,6-0,8, stessa confusione di sempre) e
-**solo 1/7** (`s24`) diventa genuinamente rumoroso (accordo 0,44 — nessun valore
-raccoglie una maggioranza tra i campioni). Anche quel caso rumoroso non viene
-corretto: lo split è troppo netto per superare la soglia di maggioranza vera
-(>50%), quindi resta greedy, giustamente non sovrascritto a caso (stessa logica
-v2 di `07-control-loop/`: niente di meglio di un plurality debole è ancora
-niente). Netto: combinata 12/30, invariata rispetto alla sola verifica esterna
-— stessa conclusione del test originale, ma ora si capisce meglio perché:
-ingrandire i numeri **non rompe l'euristica sbagliata** del modello quasi mai,
-la rende rumorosa solo in un caso isolato, non abbastanza per far pagare la
-combinazione.
+**Second test (`domanda_sconto_difficile`, same discount/savings trap but
+bigger prices and percentages, `benchmark_sconto_difficile.json`, 30
+questions)**: on Qwen3.5-4B (already at ceiling on the small-number discount
+task) it stays at **26/26 of 26 valid rows** (4 JSON parsing failures, not
+reasoning failures) — bigger numbers aren't enough to produce errors for this
+model on this task, not informative. On LFM3: step2 greedy 13/30, **7
+"coherent but wrong" cases** (more than double the original 3) — but on
+resampling (`verifica_combinata.py`), **6/7 stay systematic** (agreement
+0.6-0.8, the same confusion as always) and **only 1/7** (`s24`) becomes
+genuinely noisy (agreement 0.44 — no value gathers a majority among the
+samples). Even that noisy case doesn't get corrected: the split is too even to
+clear the true-majority threshold (>50%), so it stays greedy, rightly not
+overwritten at random (same v2 logic as `07-control-loop/`: nothing better
+than a weak plurality is still nothing). Net: combined 12/30, unchanged from
+external verification alone — same conclusion as the original test, but now
+better understood: scaling up the numbers **almost never breaks** the model's
+wrong heuristic, it only makes it noisy in one isolated case, not enough to
+make the combination pay off.
 
-**Lezione**: la dimensione dei numeri e la natura dell'errore (euristica
-concettuale stabile vs. incertezza genuina) sono assi perlopiù indipendenti per
-questo modello su questo tipo di trappola — scalare l'aritmetica cambia quanto
-spesso il modello sbaglia "scontato/risparmio" in generale (non misurato qui
-direttamente) ma non il fatto che, quando sbaglia, lo fa quasi sempre allo stesso
-modo. Per trovare un residuo davvero rumoroso servirebbe probabilmente una
-trappola diversa (non "sconto", un pattern troppo comune per avere un'euristica
-instabile) o un modello con un processo di generazione meno deterministico per
-costruzione (ragionamento nativo a catena, non ancora provato qui).
+**Lesson**: the size of the numbers and the nature of the error (a stable
+conceptual heuristic vs. genuine uncertainty) are mostly independent axes for
+this model on this kind of trap — scaling the arithmetic changes how often
+the model gets "discount/savings" wrong in general (not measured directly
+here) but not the fact that, when it's wrong, it's almost always wrong the
+same way. Finding a genuinely noisy residual probably needs a different trap
+(not "discount", too common a pattern to have an unstable heuristic) or a
+model with a less deterministic generation process by construction (native
+chain-of-thought reasoning, not yet tried here).
 
-### Una trappola diversa ("margine"): nessuna trappola affatto, risultato negativo ma istruttivo
+### A different trap ("margine"/profit margin): no trap at all, a negative but instructive result
 
-Tentativo (2026-12-04): invece di scalare "sconto", cambiare completamente
-trappola concettuale, con l'ipotesi che un pattern meno comune nei problemi
-scolastici abbia un'euristica scorretta meno stabile (quindi più sensibile al
-campionamento quando sbaglia). Scelto il **margine di profitto**: si chiede
-la percentuale di profitto calcolata sul prezzo DI VENDITA (`genera_benchmark_difficile.py`
-→ `domanda_margine_difficile`, 30 domande, `benchmark_margine.json`), convenzione
-meno comune nei problemi scolastici italiani della alternativa più diffusa
-(margine sul COSTO, il "markup") — l'ipotesi era che LFM3 confondesse le due
-convenzioni, in modo stabile (come sconto) o rumoroso.
+Attempt (2026-12-04): instead of scaling up "sconto" (discount), switch to a
+completely different conceptual trap, hypothesizing that a less common
+pattern in school problems would have a less stable wrong heuristic (hence
+more sensitive to sampling when it errs). Chose **profit margin**: asking for
+the profit percentage computed on the SALE price
+(`genera_benchmark_difficile.py` → `domanda_margine_difficile`, 30 questions,
+`benchmark_margine.json`), a less common convention in Italian school
+problems than the more widespread alternative (margin on COST, "markup") —
+the hypothesis was that LFM3 would confuse the two conventions, either stably
+(like discount) or noisily.
 
-Primo tentativo, domanda scritta male: formulata come
-`"...profitto diviso il prezzo DI VENDITA, espresso in percentuale?"` — questo
-DETTA la formula invece di lasciare al modello la scelta, azzerando la
-trappola per costruzione (0/30 casi "coerente ma sbagliato", accuratezza
-greedy 93,3%). Corretto riformulando in linguaggio naturale, senza menzionare
-l'operazione: `"che percentuale del prezzo DI VENDITA rappresenta questo
-profitto?"` (stesso registro di "quanto risparmi rispetto al prezzo
-originale?" in "sconto").
+First attempt, a badly worded question: phrased as
+`"...profit divided by the SALE price, expressed as a percentage?"` — this
+DICTATES the formula instead of leaving the choice to the model, eliminating
+the trap by construction (0/30 "coherent but wrong" cases, greedy accuracy
+93.3%). Fixed by rephrasing in natural language, without mentioning the
+operation: `"what percentage of the SALE price does this profit
+represent?"` (same register as "how much do you save relative to the
+original price?" in "sconto").
 
-Risultato con la domanda corretta: **LFM3 non cade MAI nella trappola** —
-29/30 risposte greedy corrette, **zero casi "coerente ma sbagliato"** (l'unico
-errore era un'incoerenza vera, risolta dalla verifica esterna). A differenza
-di "sconto" (dove LFM3 sbaglia sistematicamente ~26% delle volte con un'unica
-euristica sbagliata), qui il modello applica la formula profitto/vendita
-corretta quasi sempre, senza bisogno che la domanda gliela detti.
+Result with the fixed question: **LFM3 NEVER falls into the trap** — 29/30
+correct greedy answers, **zero "coherent but wrong" cases** (the only error
+was a genuine incoherence, resolved by external verification). Unlike
+"sconto" (where LFM3 systematically errs ~26% of the time with a single
+wrong heuristic), here the model applies the correct profit/sale-price
+formula almost always, with no need for the question to dictate it.
 
-**Lezione**: non tutti i concetti "ambigui" (due convenzioni plausibili)
-diventano trappole per un modello — solo quelli per cui il modello ha
-un'euristica SBAGLIATA ma forte dai dati di addestramento (come
-scontato/risparmio, probabilmente iper-rappresentato nei problemi scolastici
-con quell'errore specifico già presente). Un concetto che il modello non ha
-mai imparato in modo scorretto non produce nessun errore, stabile o rumoroso
-che sia — semplicemente esegue l'istruzione alla lettera. Questo restringe
-la ricerca del residuo rumoroso: non basta "un'altra trappola plausibile",
-serve una trappola per cui il modello ha GIÀ un'euristica sbagliata ma debole
-o instabile (non assente, non forte) — una zona intermedia difficile da
-costruire a tavolino senza conoscere la distribuzione di addestramento del
-modello. Il lead più promettente resta il modello a ragionamento nativo
-(DeepSeek-R1-Distill-Qwen-7B): un processo di generazione con vero
-chain-of-thought campionato a temperatura non nulla potrebbe produrre
-disaccordo genuino anche su "sconto" stesso, dove LFM3 invece converge sempre
-sulla stessa scelta sbagliata by design (JSON a singolo turno, nessuna
-esplorazione del procedimento).
+**Lesson**: not every "ambiguous" concept (two plausible conventions) becomes
+a trap for a model — only those for which the model has a WRONG but strong
+heuristic from training data (like discounted-price/savings, probably
+over-represented in school problems with that exact error already baked in).
+A concept the model never learned incorrectly produces no error at all,
+stable or noisy — it simply executes the instruction literally. This narrows
+the search for a noisy residual: it's not enough to find "another plausible
+trap", it needs to be a trap the model already has a wrong heuristic for that
+is weak or unstable (not absent, not strong) — a middle zone hard to
+engineer on paper without knowing the model's training distribution. The most
+promising remaining lead is still the native-reasoning model
+(DeepSeek-R1-Distill-Qwen-7B): a generation process with genuine
+chain-of-thought sampled at non-zero temperature might produce real
+disagreement even on "sconto" itself, where LFM3 instead always converges on
+the same wrong choice by design (single-turn JSON, no exploration of the
+procedure).
 
-### Il residuo rumoroso, finalmente trovato: DeepSeek-R1-Distill-Qwen-7B su "sconto"
+### The noisy residual, finally found: DeepSeek-R1-Distill-Qwen-7B on "sconto"
 
-Confermata l'ipotesi: non era la trappola concettuale a dover cambiare, era
-il **meccanismo di generazione**. `deepseek_sconto.py` (nuovo script
-dedicato — la scheda di questo modello richiede ESPLICITAMENTE nessun system
-prompt e temperatura 0,5-0,7, incompatibile con la pipeline a system-prompt
-degli altri script) campiona **6 volte a temperatura 0,6** la stessa
-domanda di `benchmark_sconto_difficile.json` (30 domande, la stessa
-trappola scontato/risparmio già caratterizzata su LFM3), lasciando il
-modello ragionare liberamente in linguaggio naturale (nessun formato JSON
-imposto, solo un'istruzione nel prompt utente di terminare con
-`RISPOSTA FINALE: <numero>` per poterla estrarre — l'estrazione tollera
-anche `\boxed{...}` LaTeX, che il modello usa spesso).
+Hypothesis confirmed: it wasn't the conceptual trap that needed to change, it
+was the **generation mechanism**. `deepseek_sconto.py` (a new dedicated
+script — this model's card EXPLICITLY requires no system prompt and
+temperature 0.5-0.7, incompatible with the other scripts' system-prompt
+pipeline) samples the same question from `benchmark_sconto_difficile.json`
+(30 questions, the same discount/savings trap already characterized on LFM3)
+**6 times at temperature 0.6**, letting the model reason freely in natural
+language (no JSON format imposed, just a user-prompt instruction to end with
+`RISPOSTA FINALE: <number>` so it can be extracted — extraction also tolerates
+LaTeX `\boxed{...}`, which the model often uses).
 
-Risultato netto, molto diverso da LFM3:
+Net result, very different from LFM3:
 
-| | LFM3 (JSON, 1 turno, temp 0/0.8) | DeepSeek (CoT libero, 6 campioni, temp 0.6) |
+| | LFM3 (JSON, 1 turn, temp 0/0.8) | DeepSeek (free CoT, 6 samples, temp 0.6) |
 |---|---|---|
-| Domande MAI corrette (0/6 o 0/n campioni) | — (l'errore è quasi sempre lo stesso, ma non è questa la metrica misurata su LFM3) | **0/30** |
-| Domande SEMPRE corrette | — | 9/30 |
-| Domande MISTE (sia corrette che sbagliate tra campioni) | praticamente nessuna (accordo quasi sempre alto, anche sbagliando) | **21/30** |
-| Accordo medio | 0,6-0,8 anche sui casi sbagliati (sistematico) | 0,77 medio, ma **6/30 domande con accordo=0,50 esatto** (vero pareggio 3-3) |
+| Questions NEVER correct (0/6 or 0/n samples) | — (the error is almost always the same, but this isn't the metric measured on LFM3) | **0/30** |
+| Questions ALWAYS correct | — | 9/30 |
+| MIXED questions (both correct and wrong across samples) | practically none (agreement almost always high, even when wrong) | **21/30** |
+| Average agreement | 0.6-0.8 even on wrong cases (systematic) | 0.77 average, but **6/30 questions with agreement=exactly 0.50** (a genuine 3-3 tie) |
 
-Sui 53 campioni sbagliati raccolti in totale, il **92,5% è esattamente la
-stessa confusione concettuale di LFM3** (scontato al posto di risparmio) —
-non è un errore diverso, è lo STESSO errore concettuale, ma qui capita in
-modo incostante campione per campione invece di convergere sempre. Nei 21
-casi "misti", il voto di maggioranza è corretto in 13 e sbagliato in 8 — un
-vero mix, non il quasi-sempre-sbagliato-per-plurality-debole di LFM3 in
-`07-control-loop/`. Applicando la stessa regola già validata lì
-("vera maggioranza", >50% non solo plurality): 19/30 domande decise
-correttamente, 6/30 senza una vera maggioranza (pareggio esatto 3-3, nessuna
-azione presa — correttamente, non si inventa una decisione), **5/30 restano
-un residuo sistematico con accordo alto (0,6-0,83) sulla risposta
-sbagliata** anche qui: anche con vero CoT campionato, una minoranza di casi
-resta confidentemente sbagliata, non tutto il residuo "coerente ma
-sbagliato" diventa rumoroso.
+Of the 53 wrong samples collected in total, **92.5% are exactly the same
+conceptual confusion as LFM3** (discounted price instead of savings) — not a
+different error, it's the SAME conceptual error, just occurring inconsistently
+sample by sample instead of always converging. In the 21 "mixed" cases, the
+majority vote is correct in 13 and wrong in 8 — a genuine mix, not the
+almost-always-wrong-by-weak-plurality pattern LFM3 showed in
+`07-control-loop/`. Applying the same rule already validated there ("true
+majority", >50% not just plurality): 19/30 questions decided correctly, 6/30
+with no true majority (exact 3-3 tie, no action taken — correctly, no decision
+is invented), **5/30 remain a systematic residual with high agreement
+(0.6-0.83) on the wrong answer** even here: even with genuinely sampled CoT, a
+minority of cases stays confidently wrong — not all of the "coherent but
+wrong" residual turns noisy.
 
-**Lezione finale**: la domanda originale ("un residuo coerente-ma-sbagliato
-può essere rumoroso, non solo sistematico?") ha risposta SÌ, ma la variabile
-che conta non è la trappola concettuale (scalare i numeri, cambiare a
-"margine" — entrambi provati, entrambi negativi) ma **il meccanismo con cui
-il modello genera la risposta**: un completamento JSON a singolo turno
-(anche a temperatura >0) non esplora mai davvero procedimenti alternativi,
-mentre un vero chain-of-thought campionato a temperatura non banale a volte
-sì. Anche così, il residuo non è uniformemente rumoroso: resta un nocciolo
-(qui 5/30, ~17%) di casi dove anche il ragionamento libero converge in modo
-confidente sulla risposta sbagliata — la self-consistency, qualunque sia il
-meccanismo di generazione, non è mai una garanzia universale, solo un
-segnale che a volte (qui più spesso che su LFM3) coglie davvero
-l'incertezza del modello.
+**Final lesson**: the original question ("can a coherent-but-wrong residual be
+noisy, not just systematic?") has answer YES, but the variable that matters
+isn't the conceptual trap (scaling the numbers, switching to "margine" — both
+tried, both negative) but **the mechanism by which the model generates its
+answer**: a single-turn JSON completion (even at temperature >0) never really
+explores alternative procedures, while genuine chain-of-thought sampled at a
+non-trivial temperature sometimes does. Even so, the residual isn't uniformly
+noisy: a core remains (here 5/30, ~17%) of cases where even free reasoning
+confidently converges on the wrong answer — self-consistency, whatever the
+generation mechanism, is never a universal guarantee, just a signal that
+sometimes (here more often than on LFM3) genuinely captures the model's
+uncertainty.
 
-**Nota di costo**: ogni campione con ragionamento nativo richiede 6-10
-secondi (vs. frazioni di secondo per un completamento JSON diretto) — 180
-chiamate (30 domande × 6 campioni) hanno richiesto circa 20-25 minuti,
-molto più costoso di qualunque altro esperimento di questo progetto.
-Rilancio: `python3 deepseek_sconto.py --modello
+**Cost note**: each native-reasoning sample takes 6-10 seconds (vs. fractions
+of a second for a direct JSON completion) — 180 calls (30 questions × 6
+samples) took about 20-25 minutes, far more expensive than any other
+experiment in this project. To rerun: `python3 deepseek_sconto.py --modello
 ~/ia/modelli/DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf --etichetta sconto
 --porta 8098`.
 
-**Nota tecnica**: llama-server separa già da solo il "pensiero" dalla
-risposta finale (campo `reasoning_content` vs `content` nella risposta
-dell'API chat) — lo script legge solo `content` (cioè già la conclusione,
-non la traccia completa del ragionamento); la lunghezza "grezza" loggata
-nello script è quindi quella della sola risposta finale, non dell'intero
-ragionamento interno.
+**Technical note**: `llama-server` already separates "thinking" from the
+final answer on its own (`reasoning_content` vs. `content` fields in the chat
+API response) — the script only reads `content` (i.e. already the
+conclusion, not the full reasoning trace); the "raw" length logged by the
+script is therefore just the final answer's length, not the entire internal
+reasoning's.
 
-### Generalizzazione: altro trucco, stesso modello (margine su DeepSeek)
+### Generalization: a different trick, same model (margin on DeepSeek)
 
-Controllo di generalizzazione: lo stesso script (`--benchmark
-benchmark_margine.json`) sul trucco "margine" che su LFM3 non produceva
-NESSUN errore (vedi sopra, "Una trappola diversa"). Su DeepSeek: frazione
-media di campioni corretti 92,2%, accordo medio 0,92, **19/30 sempre
-corrette, 0/30 sempre sbagliate, 11/30 miste**, ma il voto di maggioranza è
-corretto **30/30** (100%). Conferma che "margine" non è un'euristica
-sbagliata nemmeno per questo modello (coerente con LFM3) — ma qui la
-variabilità tra campioni (11/30 miste) esiste comunque, senza mai produrre
-un disaccordo "pericoloso": è rumore attorno a una risposta sostanzialmente
-giusta, non un'oscillazione tra giusto e una specifica interpretazione
-sbagliata (il caso di "sconto"). **Distinzione utile**: campionare un
-modello con ragionamento nativo produce sempre un po' di variabilità
-superficiale (frasi diverse, percorsi diversi per arrivare allo stesso
-numero), ma questo non equivale automaticamente a un'incertezza reale sul
-risultato — il residuo rumoroso trovato su "sconto" è genuino (oscilla tra
-la risposta giusta e una sbagliata specifica, ben nota), non un artefatto
-del semplice campionamento stocastico.
+A generalization check: the same script (`--benchmark
+benchmark_margine.json`) on the "margine" trick, which produced NO error at
+all on LFM3 (see above, "A different trap"). On DeepSeek: average fraction of
+correct samples 92.2%, average agreement 0.92, **19/30 always correct, 0/30
+always wrong, 11/30 mixed**, but the majority vote is correct **30/30**
+(100%). Confirms "margine" isn't a wrong heuristic for this model either
+(consistent with LFM3) — but here the sample-to-sample variability (11/30
+mixed) exists regardless, without ever producing a "dangerous" disagreement:
+it's noise around a substantially correct answer, not an oscillation between
+right and a specific wrong interpretation (the "sconto" case). **A useful
+distinction**: sampling a native-reasoning model always produces a bit of
+surface variability (different phrasings, different paths to the same
+number), but this doesn't automatically equal real uncertainty about the
+result — the noisy residual found on "sconto" is genuine (it oscillates
+between the right answer and a specific, well-known wrong one), not an
+artifact of plain stochastic sampling.
 
-### Generalizzazione: stesso trucco, altro modello (Qwen3.5-4B con pensiero attivato su "sconto")
+### Generalization: same trick, different model (Qwen3.5-4B with reasoning enabled on "sconto")
 
-Controllo complementare: lo stesso trucco "sconto" (dove DeepSeek mostra
-rumore genuino), ma su un modello diverso. Qwen3.5-4B normalmente gira con
-`--reasoning off` nel resto del progetto (vedi `FLAG_PER_MODELLO` in
-`run_calibrazione.py`); qui si riaccende con `--reasoning on` (via il nuovo
-`--flag-override` di `deepseek_sconto.py`, generalizzato apposta per questo
-controllo — vedi sotto). Scala ridotta rispetto a DeepSeek (10 domande
-invece di 30, limite imposto da `--limite`): il "pensiero" di Qwen3.5-4B è
-molto più prolisso di quello di DeepSeek (reasoning_content tipicamente
->10.000 caratteri contro poche centinaia), quindi ogni campione impiega
-40-90 secondi invece di 6-10 — il timeout di rete fisso di 120s in
-`chat()` (`run_calibrazione.py`) è stato superato più volte, perdendo
-22/60 campioni richiesti (38/60 raccolti).
+A complementary check: the same "sconto" trick (where DeepSeek shows genuine
+noise), but on a different model. Qwen3.5-4B normally runs with
+`--reasoning off` elsewhere in the project (see `FLAG_PER_MODELLO` in
+`run_calibrazione.py`); here it's turned back on with `--reasoning on` (via
+`deepseek_sconto.py`'s new `--flag-override`, generalized specifically for
+this check — see below). Reduced scale compared to DeepSeek (10 questions
+instead of 30, limited via `--limite`): Qwen3.5-4B's "thinking" is far more
+verbose than DeepSeek's (`reasoning_content` typically >10,000 characters vs.
+a few hundred), so each sample took 40-90 seconds instead of 6-10 — the fixed
+120s network timeout in `chat()` (`run_calibrazione.py`) was exceeded
+multiple times, losing 22/60 requested samples (38/60 collected).
 
-Sui 38 campioni raccolti: **97,5% medi corretti, accordo medio 0,89, 9/10
-domande sempre corrette** (l'unico calo, 3/4 su una domanda, è quasi certo
-un artefatto di estrazione — il valore sbagliato raccolto, "45", è
-letteralmente la percentuale di sconto della domanda, non un prezzo
-plausibile). **Nessuna traccia della trappola scontato/risparmio**, a
-differenza sia di LFM3 (sistematica) sia di DeepSeek (rumorosa): con il
-ragionamento attivato, Qwen3.5-4B è semplicemente troppo capace su questo
-compito specifico per cadere nella trappola, coerente con quanto già visto
-altrove nel progetto (Qwen3.5-4B è quasi sempre al soffitto su "sconto"
-anche nelle pipeline a system-prompt).
+Of the 38 samples collected: **97.5% average correct, average agreement
+0.89, 9/10 questions always correct** (the one dip, 3/4 on one question, is
+almost certainly an extraction artifact — the wrong value collected, "45",
+is literally the discount percentage from the question, not a plausible
+price). **No trace of the discount/savings trap**, unlike both LFM3
+(systematic) and DeepSeek (noisy): with reasoning enabled, Qwen3.5-4B is
+simply too capable at this specific task to fall into the trap, consistent
+with what's already been seen elsewhere in the project (Qwen3.5-4B is almost
+always at ceiling on "sconto" even in the system-prompt pipelines).
 
-### Quadro completo della ricerca del residuo rumoroso
+### The full picture of the noisy-residual search
 
-Messi insieme, i quattro controlli (LFM3/sconto scalato, LFM3/margine,
-DeepSeek/margine, Qwen3.5-4B pensiero/sconto) più il risultato originale
-(DeepSeek/sconto) disegnano una condizione a DUE fattori, non uno solo:
+Put together, the four checks (LFM3/scaled-sconto, LFM3/margine,
+DeepSeek/margine, Qwen3.5-4B reasoning/sconto) plus the original result
+(DeepSeek/sconto) sketch a condition with TWO factors, not one:
 
-| | Euristica sbagliata forte per questo modello? | Generazione esplora davvero (CoT campionato)? | Risultato |
+| | Strong wrong heuristic for this model? | Generation genuinely explores (sampled CoT)? | Result |
 |---|---|---|---|
-| LFM3 su "sconto" (JSON, temp 0/0.8) | Sì | No | sistematico |
-| LFM3 su "margine" | No | No | nessun errore |
-| DeepSeek su "margine" | No | Sì | nessun errore (ma un po' di rumore benigno, 11/30 misto, voto sempre corretto) |
-| Qwen3.5-4B pensiero su "sconto" | No (troppo capace) | Sì | nessun errore |
-| **DeepSeek su "sconto"** | **Sì (parziale)** | **Sì** | **RUMOROSO (21/30 misto, 92,5% errori = stessa confusione)** |
+| LFM3 on "sconto" (JSON, temp 0/0.8) | Yes | No | systematic |
+| LFM3 on "margine" | No | No | no error |
+| DeepSeek on "margine" | No | Yes | no error (but some benign noise, 11/30 mixed, vote always correct) |
+| Qwen3.5-4B reasoning on "sconto" | No (too capable) | Yes | no error |
+| **DeepSeek on "sconto"** | **Yes (partial)** | **Yes** | **NOISY (21/30 mixed, 92.5% of errors = same confusion)** |
 
-Il residuo rumoroso serve l'INTERSEZIONE di entrambi i fattori: un modello
-con un'euristica sbagliata non fortissima (non assente come in "margine",
-non ferrea come LFM3 su "sconto" nel regime a temperatura 0/singolo turno)
-E un meccanismo di generazione che esplora davvero percorsi alternativi
-(CoT nativo campionato). Nessuno dei due fattori da solo basta — serve
-entrambi insieme, ed è per questo che la ricerca ha richiesto quattro
-tentativi prima di trovare la combinazione giusta.
+The noisy residual needs the INTERSECTION of both factors: a model with a
+wrong heuristic that isn't too strong (not absent as in "margine", not
+ironclad as LFM3's on "sconto" in the temperature-0/single-turn regime) AND a
+generation mechanism that genuinely explores alternative paths (sampled
+native CoT). Neither factor alone is enough — both are needed together, which
+is why the search took four attempts before finding the right combination.
 
-## Livello 4 (`genera_benchmark_livello4.py`, `livello4_esecuzione.py`): compito più difficile, verifica esterna quasi perfetta anche su modelli forti
+## Level 4 (`genera_benchmark_livello4.py`, `livello4_esecuzione.py`): a harder task, external verification almost perfect even on strong models
 
-Motivazione (ultimo punto rimasto nei "Prossimi passi"): sul benchmark a 2
-cifre sia LFM3 sia Qwen3.5-4B erano quasi al soffitto una volta chiesta
-l'espressione — serviva un compito dove restassero errori di esecuzione
-anche su un modello medio/forte. Stessi due template "puri" (acquisto,
-velocità, nessuna trappola concettuale) ma con moltiplicazioni **3 cifre per
-2 cifre** invece di 2 per 2 (30 domande, `benchmark_livello4.json`). Testato
-anche su **Qwen3.5-9B** (il modello "forte", finora sempre al soffitto in
-questo progetto) per la prima volta su questo tipo di compito.
+Motivation (the last remaining item in "Next steps"): on the 2-digit
+benchmark, both LFM3 and Qwen3.5-4B were nearly at ceiling once asked for the
+expression — a task was needed where execution errors would remain even for a
+medium/strong model. Same two "pure" templates (purchase, speed, no
+conceptual trap) but with **3-digit by 2-digit** multiplication instead of 2
+by 2 (30 questions, `benchmark_livello4.json`). Also tested on **Qwen3.5-9B**
+(the "strong" model, always at ceiling elsewhere in this project so far) for
+the first time on this kind of task.
 
-`livello4_esecuzione.py` misura i 4 livelli nello stesso run (3 chiamate/
-domanda, un solo avvio del server), invece di tre script/esperimenti
-separati come nella sezione precedente:
+`livello4_esecuzione.py` measures all 4 levels in the same run (3 calls/
+question, a single server start), instead of three separate scripts/
+experiments as in the previous section:
 
-| Modello | Liv.0 (libera) | Liv.1 p1/p2 (JSON, no espr.) | Liv.2 p1/p2 (+ espr., mai verificata) | Liv.3 p1/p2 (+ verifica Python) | Liv.3 + propagazione | **Liv.3 + propagazione + ancora** |
+| Model | Lvl.0 (free) | Lvl.1 step1/step2 (JSON, no expr.) | Lvl.2 step1/step2 (+ expr., never verified) | Lvl.3 step1/step2 (+ Python verification) | Lvl.3 + propagation | **Lvl.3 + propagation + anchor** |
 |---|---|---|---|---|---|---|
-| LFM3-1.7B | 3,3% | 36,7% / 33,3% | 93,3% / 40,0% | 100% / 86,7% | 100% / 90,0% | 100% / **96,7%** |
-| Qwen3.5-4B | 0,0% | 60,0% / 10,0% | 100% / 60,0% | 100% / 100% | 100% / 100% | 100% / **100%** (invariato) |
-| Qwen3.5-9B | 0,0% | 96,7% / 43,3% | 96,7% / 60,0% | 100% / 96,7% | 100% / 100% | 100% / **100%** (invariato) |
+| LFM3-1.7B | 3.3% | 36.7% / 33.3% | 93.3% / 40.0% | 100% / 86.7% | 100% / 90.0% | 100% / **96.7%** |
+| Qwen3.5-4B | 0.0% | 60.0% / 10.0% | 100% / 60.0% | 100% / 100% | 100% / 100% | 100% / **100%** (unchanged) |
+| Qwen3.5-9B | 0.0% | 96.7% / 43.3% | 96.7% / 60.0% | 100% / 96.7% | 100% / 100% | 100% / **100%** (unchanged) |
 
-Il compito ha funzionato esattamente come sperato: a differenza del
-benchmark a 2 cifre (dove il livello 2, cioè chiedere l'espressione senza
-verificarla, bastava quasi da solo), qui il passo finale resta sotto il 60%
-per TUTTI E TRE i modelli al livello 2 — anche Qwen3.5-9B, mai sceso sotto il
-soffitto altrove nel progetto. La verifica esterna (livello 3) lo riporta
-quasi ovunque al 100%: su **Qwen3.5-4B, perfetto** (60%→100%, 12 correzioni,
-0 regressioni, precisione e richiamo del flag "incoerente" **100%/100%** su
-entrambi i passi e tutti e tre i modelli — il risultato più netto misurato
-finora in questo progetto per questo meccanismo, senza nessuna delle 2
-regressioni viste sul benchmark più facile).
+The task worked exactly as hoped: unlike the 2-digit benchmark (where level
+2, asking for the expression without verifying it, was almost enough on its
+own), here the final step stays under 60% for ALL THREE models at level 2 —
+even Qwen3.5-9B, never below ceiling anywhere else in this project. External
+verification (level 3) brings it back to almost 100% nearly everywhere: on
+**Qwen3.5-4B, perfect** (60%→100%, 12 corrections, 0 regressions), precision
+and recall of the "incoherent" flag **100%/100%** on both steps and all three
+models — the cleanest result measured so far in this project for this
+mechanism, with none of the 2 regressions seen on the easier benchmark.
 
-**Un residuo nuovo, isolato qui per la prima volta**: su LFM3 (4/30) e
-Qwen3.5-9B (1/30) restano casi "incoerente ma non corretto" — diversi sia dal
-"coerente ma sbagliato" (trappola concettuale, non presente qui) sia dalle 2
-regressioni del benchmark a 2 cifre (lì il *risultato* dichiarato era giusto
-e l'espressione sbagliata). Qui è l'opposto: l'espressione dichiarata stessa
-è corrotta — manca un operatore (`"222+128*56"` invece di `"222*33+128*56"`,
-Python la valuta correttamente ma a un'espressione sbagliata) o porta un
-valore intermedio già sbagliato propagato dal passo 1 (es. `18650` invece di
-`18550`, uno slittamento di cifra nel riportare il proprio stesso risultato
-del passo precedente). La verifica esterna flagga correttamente
-l'incoerenza (richiamo 100%) ma "corregge" verso un altro numero comunque
-sbagliato — garbage-in-garbage-out: Python può solo verificare che il
-*calcolo dichiarato* sia eseguito bene, non che la *formula* o il *valore di
-partenza* dichiarati siano quelli giusti. Non genera mai regressioni (non
-sovrascrive nulla che fosse già corretto) ma non è un correttivo universale.
+**A new residual, isolated here for the first time**: on LFM3 (4/30) and
+Qwen3.5-9B (1/30), "incoherent but not corrected" cases remain — different
+from both "coherent but wrong" (a conceptual trap, not present here) and the
+2 regressions from the 2-digit benchmark (there, the declared *result* was
+right and the expression was wrong). Here it's the opposite: the declared
+expression itself is corrupted — missing an operator
+(`"222+128*56"` instead of `"222*33+128*56"`, Python correctly evaluates it
+but to a wrong expression) or carrying an already-wrong intermediate value
+propagated from step 1 (e.g. `18650` instead of `18550`, a digit slip in
+restating its own previous step's result). External verification correctly
+flags the incoherence (100% recall) but "corrects" toward another, still
+wrong number — garbage-in-garbage-out: Python can only verify that the
+*declared calculation* is executed correctly, not that the declared *formula*
+or *starting value* are the right ones. It never generates regressions (it
+never overwrites anything that was already correct) but it's not a universal
+fix.
 
-**Lezione**: la dimensione del problema non peggiora in modo uniforme la
-capacità del modello — ingrandisce semplicemente la finestra in cui
-l'auto-esplicitazione (livello 2) non basta più da sola, rendendo più visibile
-il contributo della verifica esterna vera e propria (livello 3), che qui
-arriva quasi sempre al 100% indipendentemente dalla forza del modello
-(perfino Qwen3.5-9B, non solo i modelli deboli). Non c'è un ordine di
-capacità netto nel residuo "incoerente e non corretto" (LFM3 4/30 > Qwen3.5-9B
-1/30 > Qwen3.5-4B 0/30) — probabile rumore su un campione così piccolo, non
-un effetto di cui fidarsi senza ripeterlo.
+**Lesson**: problem size doesn't uniformly degrade the model's ability — it
+simply widens the window where self-explicitation alone (level 2) is no
+longer enough, making the contribution of genuine external verification
+(level 3) more visible, which here reaches almost 100% nearly regardless of
+model strength (even Qwen3.5-9B, not just weak models). There's no clean
+capability ordering in the "incoherent and not corrected" residual (LFM3
+4/30 > Qwen3.5-9B 1/30 > Qwen3.5-4B 0/30) — likely noise on such a small
+sample, not an effect to trust without repeating it.
 
-### Il residuo "incoerente ma non corretto" si divide in due tipi — e uno si risolve con la propagazione (già vista in Logica)
+### The "incoherent but not corrected" residual splits into two types — and one is fixed with propagation (already seen in Logica)
 
-Ispezionando i 5 casi residui uno per uno, emergono due cause ben distinte,
-non una sola:
+Inspecting the 5 residual cases one by one, two clearly distinct causes
+emerge, not just one:
 
-**Tipo A — propagazione (2/5 casi: `l4_09` su Qwen3.5-9B, `l4_29` su LFM3).**
-Il passo 1 è esso stesso incoerente (es. LFM3 dichiara `14804` per
-`166*89`, Python calcola `14774`), e il passo 2 usa il valore DICHIARATO
-(sbagliato) del passo 1 dentro la propria espressione (`"150*38 + 14804"`)
-invece di quello vero. Esattamente lo stesso bug già diagnosticato e risolto
-per la Logica ("giorni", vedi sezione sopra) — qui applicato per la prima
-volta a Matematica. Fix in `livello4_esecuzione.py`
-(`propaga_valore_passo1()`): se il passo 1 non era coerente, si sostituisce
-nell'espressione del passo 2 il valore dichiarato del passo 1 con quello
-corretto da Python prima di valutarla (annotato `[propagato: prima -> dopo]`
-nella colonna `espressione` per trasparenza). Risultato (rilanciato su
-entrambi i modelli, CSV `_v2`): LFM3 passo 2 86,7%→**90,0%** (27/30),
-**Qwen3.5-9B passo 2 96,7%→100% (30/30, zero residuo)**, Qwen3.5-4B invariato
-(100%, nessun caso di propagazione era mai scattato lì). Nessuna regressione
-introdotta su nessuno dei tre modelli — convalidato prima come analisi
-post-hoc sui CSV già raccolti (`propaga_livello4.py`, nessuna chiamata
-aggiuntiva al modello) e poi integrato come comportamento di default dello
-script.
+**Type A — propagation (2/5 cases: `l4_09` on Qwen3.5-9B, `l4_29` on
+LFM3).** Step 1 is itself incoherent (e.g. LFM3 declares `14804` for
+`166*89`, Python computes `14774`), and step 2 uses the DECLARED (wrong)
+value of step 1 inside its own expression (`"150*38 + 14804"`) instead of the
+true one. The exact same bug already diagnosed and fixed for Logica
+("giorni", see section above) — here applied to Matematica for the first
+time. Fix in `livello4_esecuzione.py` (`propaga_valore_passo1()`): if step 1
+wasn't coherent, step 2's declared step-1 value is substituted with Python's
+corrected one inside its expression before evaluating it (annotated
+`[propagato: before -> after]` in the `espressione` column for transparency).
+Result (rerun on both models, `_v2` CSVs): LFM3 step 2 86.7%→**90.0%**
+(27/30), **Qwen3.5-9B step 2 96.7%→100% (30/30, zero residual)**, Qwen3.5-4B
+unchanged (100%, propagation never triggered there). No regression
+introduced on any of the three models — validated first as a post-hoc
+analysis on already-collected CSVs (`propaga_livello4.py`, no additional
+model calls), then integrated as the script's default behavior.
 
-Nota di implementazione: il primo tentativo confrontava il valore dichiarato
-del passo 1 (una stringa letta dal JSON) con quello calcolato da Python (un
-numero) con `==` — sempre falso per tipo anche quando i valori coincidono
-numericamente, quindi la propagazione scattava (in modo innocuo, perché le
-cifre coincidevano comunque) anche sui passi 1 già coerenti. Corretto
-passando esplicitamente il booleano "il passo 1 era coerente?" già calcolato
-nel ciclo, invece di ricavarlo da un confronto tra tipi diversi.
+Implementation note: the first attempt compared step 1's declared value (a
+string read from JSON) to Python's computed one (a number) with `==` —
+always false by type even when the values numerically match, so propagation
+triggered (harmlessly, since the digits matched anyway) even on already-
+coherent step-1s. Fixed by explicitly passing the already-computed "was step
+1 coherent?" boolean from the loop, instead of deriving it from a
+type-mismatched comparison.
 
-**Tipo B — operatore mancante (3/5 casi: `l4_07`, `l4_17`, `l4_27`, tutti su
-LFM3), non risolto dalla propagazione.** Qui il passo 1 è PERFETTAMENTE
-coerente (dichiarato e calcolato coincidono, es. `222*33=7326`), ma
-l'espressione del passo 2 non usa affatto il risultato del passo 1: usa la
-quantità grezza al posto del prodotto già calcolato (`"222+128*56"` invece di
-`"7326+128*56"` o `"222*33+128*56"`). Non c'è nessun valore da propagare — il
-modello non ha sbagliato a riportare un numero, ha omesso un'intera
-operazione dalla propria formula.
+**Type B — missing operator (3/5 cases: `l4_07`, `l4_17`, `l4_27`, all on
+LFM3), not fixed by propagation.** Here step 1 is PERFECTLY coherent
+(declared and computed match, e.g. `222*33=7326`), but step 2's expression
+doesn't use step 1's result at all: it uses the raw quantity instead of the
+already-computed product (`"222+128*56"` instead of `"7326+128*56"` or
+`"222*33+128*56"`). There's no value to propagate — the model didn't get a
+number wrong, it omitted an entire operation from its own formula.
 
-**Fix tentato e parzialmente riuscito: "ancora quantità grezza"
-(`ancora_quantita_livello4.py`, poi integrato in `livello4_esecuzione.py`).**
-Idea: se il valore del passo 1 non appare da nessuna parte nell'espressione
-del passo 2, ma tra i suoi termini isolati (non moltiplicati) ce n'è
-**esattamente uno** che coincide con un numero citato nella domanda (diverso
-dal valore del passo 1), è plausibile che il modello abbia scritto quella
-quantità grezza al posto del risultato del passo 1 — si sostituisce e si
-ri-valuta. Se i candidati sono 0 o più di uno (ambiguo), non si tocca nulla:
-meglio un errore noto che una correzione indovinata. Validato prima come
-analisi post-hoc su tutti i 90 passi-2 già raccolti (nessuna chiamata al
-modello, zero regressioni trovate), poi integrato come default ed eseguito
-di nuovo end-to-end per conferma:
+**A fix tried, and partially successful: "raw-quantity anchor"
+(`ancora_quantita_livello4.py`, later integrated into
+`livello4_esecuzione.py`).** Idea: if step 1's value doesn't appear anywhere
+in step 2's expression, but among its isolated (non-multiplied) terms there
+is **exactly one** that matches a number mentioned in the question (other
+than step 1's value), it's plausible the model wrote that raw quantity in
+place of step 1's result — substitute it and re-evaluate. If there are 0 or
+more than 1 candidates (ambiguous), nothing is touched: a known error beats a
+guessed correction. Validated first as a post-hoc analysis on all 90
+already-collected step-2 rows (no model calls, zero regressions found), then
+integrated as the default and rerun end-to-end to confirm:
 
-- `l4_07` (`"222+128*56"`): unico candidato isolato è `222` (quantità del
-  primo oggetto) → sostituito con `7326` → `"7326+128*56"` = 14494,
-  **corretto**.
-- `l4_17` (`"333+381*72"`): stesso meccanismo, `333`→`12321` → **corretto**.
-- `l4_27` (`"201+140+52*140"`): QUI i termini isolati sono DUE (`201` e
-  `140`, entrambi numeri della domanda) — ambiguo, l'euristica correttamente
-  non interviene e il caso resta sbagliato. Ispezionando a mano: l'errore qui
-  non è solo "quantità grezza al posto del risultato" ma anche un termine
-  `+140` spurio che non dovrebbe esserci affatto — un terzo tipo di
-  corruzione della formula, non riconducibile né alla propagazione né alla
-  sostituzione di un singolo numero isolato.
+- `l4_07` (`"222+128*56"`): the only isolated candidate is `222` (the first
+  item's quantity) → substituted with `7326` → `"7326+128*56"` = 14494,
+  **correct**.
+- `l4_17` (`"333+381*72"`): same mechanism, `333`→`12321` → **correct**.
+- `l4_27` (`"201+140+52*140"`): HERE there are TWO isolated terms (`201` and
+  `140`, both numbers from the question) — ambiguous, the heuristic correctly
+  does nothing and the case stays wrong. Inspected by hand: the error here
+  isn't just "raw quantity in place of the result" but also a spurious
+  `+140` term that shouldn't be there at all — a third kind of formula
+  corruption, not reducible to either propagation or single-isolated-number
+  substitution.
 
-Risultato netto su LFM3 (`risultati_livello4_lfm3_v3.csv`): passo 2
-**40,0%→96,7%** (29/30, contando tutta la catena livello2→3 con propagazione
-e ancora), 17 correzioni nette, **0 regressioni** su tutti i 90 passi-2 dei
-tre modelli. Resta un solo caso irrisolto (`l4_27`), lasciato intenzionalmente
-intatto per ambiguità genuina — coerente con il principio già validato in
-`07-control-loop/` ("niente di meglio di una pluralità debole è ancora
-niente"): quando due spiegazioni sono ugualmente plausibili, non sceglierne
-una a caso.
+Net result on LFM3 (`risultati_livello4_lfm3_v3.csv`): step 2
+**40.0%→96.7%** (29/30, counting the whole level2→3 chain with propagation
+and anchor), 17 net corrections, **0 regressions** across all 90 step-2 rows
+of the three models. One case remains unresolved (`l4_27`), deliberately left
+untouched due to genuine ambiguity — consistent with the principle already
+validated in `07-control-loop/` ("nothing better than a weak plurality is
+still nothing"): when two explanations are equally plausible, don't pick one
+at random.
 
-## Rilancio
+## How to rerun
 
 ```bash
 cd 08-external-feedback
@@ -723,72 +731,74 @@ python3 verifica_esterna_logica.py --modello ~/ia/modelli/Qwen3.5-4B-Q8_0.gguf  
 python3 analizza_esterno.py risultati_logica_qwen35_4b.csv
 ```
 
-## Prossimi passi
+## Next steps
 
-- ~~Isolare l'effetto "format forcing" dalla verifica esterna~~ — fatto, vedi sezione
-  sopra: il livello (2) (chiedi espressione, non verificarla mai) vale da solo
-  73,3%, il risultato più grande misurato in questo progetto per un intervento a
-  costo zero; la verifica esterna in sé aggiunge solo +10 punti sopra quello.
-- ~~Combinare i due meccanismi~~ — fatto (`verifica_combinata.py`), risultato negativo:
-  su LFM3/Matematica il resampling non ha corretto nulla in più (83,3%→83,3%, 155
-  chiamate extra per niente), perché il residuo "coerente ma sbagliato" qui è quasi
-  tutto fatto di errori sistematici e confidenti (accordo alto anche quando sbagliato),
-  non di errori rumorosi — il tipo che la self-consistency può in linea di principio
-  vedere. Prossimo angolo: trovare o costruire un residuo con più errori del tipo
-  "rumoroso" (es. un compito dove il modello esita davvero, non solo dove sbaglia
-  sempre uguale) per vedere se lì la combinazione paga davvero, invece di concludere
-  in generale che non serve mai.
-- ~~Estendere la verifica esterna alla Logica~~ — fatto (`verifica_esterna_logica.py`),
-  risultato MISTO (vedi sezione dedicata sotto): funziona bene in alcuni casi, male in
-  altri, a differenza del caso aritmetico dove la stessa idea funzionava in modo
-  uniforme. Interessante di per sé — rivela un limite del metodo non visibile prima.
-- Capire se chiedere anche la "traccia" (espressione) aiuta o rischia di
-  disallinearsi dal vero procedimento più spesso man mano che i problemi si
-  complicano (qui solo 2 regressioni su 30, ma il campione è piccolo).
-- ~~Ripetere su Qwen3.5-9B e su domande più difficili~~ — fatto
-  (`genera_benchmark_livello4.py` + `livello4_esecuzione.py`, sezione "Livello 4"
-  sopra): moltiplicazioni 3x2 cifre tengono TUTTI E TRE i modelli sotto il 60% al
-  livello 2 (anche Qwen3.5-9B), la verifica esterna li riporta quasi ovunque al
-  100% (perfetto su Qwen3.5-4B), zero regressioni, precisione/richiamo 100%/100%
-  ovunque.
-- ~~Capire la causa del residuo "incoerente ma non corretto"~~ — fatto: si
-  divide in due tipi (vedi sezione dedicata sopra). Tipo A (propagazione, 2/5
-  casi) risolto applicando a Matematica la stessa correzione già usata per la
-  Logica ("giorni"): sostituire nell'espressione del passo 2 il valore
-  CORRETTO (non quello dichiarato) del passo 1 quando quest'ultimo era
-  incoerente. Risultato: **Qwen3.5-9B 96,7%→100% (residuo azzerato)**, zero
-  regressioni.
-- ~~Tipo B (operatore mancante)~~ — fatto, parzialmente risolto (vedi sezione
-  "ancora quantità grezza" sopra): quando il valore del passo 1 non appare
-  affatto nell'espressione del passo 2, ma un SOLO numero della domanda (non
-  moltiplicato) coincide con una quantità grezza sospetta, si sostituisce.
-  2/3 casi corretti (`l4_07`, `l4_17`); il terzo (`l4_27`) resta
-  intenzionalmente non toccato perché i candidati sono due — ambiguo,
-  nessuna correzione forzata. Risultato netto finale su LFM3: passo 2
-  40,0%→**96,7%** (29/30), 0 regressioni su tutti i 90 passi-2 testati.
-  L'unico residuo rimasto (`l4_27`) ha una terza causa distinta (un termine
-  spurio nell'espressione, non riconducibile a propagazione o sostituzione di
-  un singolo numero) — non affrontata, probabilmente non generalizzabile da
-  un solo caso.
-- ~~Correggere i due problemi emersi dall'estensione alla Logica~~ — fatti entrambi
-  (sezione "v2" sopra). Su Qwen3.5-4B/catena: zero regressioni rimaste, entrambi i
-  passi migliorano.
-- ~~Il terzo problema ("venerdì")~~ — fatto, vedi sezione dedicata sopra. Un
-  chiarimento del prompt ha peggiorato tutto (negativo documentato); un'ancora
-  esterna (parsing di "oggi"+offset dalla domanda, indipendente dal self-report del
-  modello) ha eliminato le 4 regressioni residue senza toccare nient'altro, su
-  entrambi i modelli testati.
-- ~~Trovare un compito/modello con un residuo "coerente ma sbagliato" più rumoroso~~
-  — fatto, risultato MISTO (vedi sezione dedicata sotto). Ingrandire i numeri non
-  rompe l'euristica sbagliata del modello quasi mai: resta quasi sempre la stessa
-  cosa sistematica, solo un caso su sette diventa genuinamente rumoroso — e anche
-  quello resta irrisolto (nessuna maggioranza vera tra i campioni). Prossimo angolo
-  da provare se si torna sul punto: un compito/trappola diversa da "sconto" (meno
-  probabile che il modello abbia un'euristica memorizzata stabile), o il modello a
-  ragionamento nativo (DeepSeek-R1-Distill-Qwen-7B, non ancora integrato — scheda
-  del modello richiede nessun system prompt e temperatura 0,5-0,7, serve una
-  pipeline dedicata).
-- Ripetere la scomposizione a 4 livelli di Matematica su un compito più difficile,
-  dove restino errori di esecuzione anche su modelli medio/forti (LFM3 e
-  Qwen3.5-4B sono quasi al soffitto su quello attuale una volta chiesta
-  l'espressione).
+- ~~Isolate the "format forcing" effect from external verification~~ — done,
+  see section above: level (2) alone (ask for the expression, never verify
+  it) is worth 73.3%, the largest result measured in this project for a
+  zero-cost intervention; external verification itself adds only +10 points
+  on top of that.
+- ~~Combine the two mechanisms~~ — done (`verifica_combinata.py`), negative
+  result: on LFM3/Matematica resampling corrected nothing extra
+  (83.3%→83.3%, 155 extra calls for nothing), because the "coherent but
+  wrong" residual here is almost entirely systematic, confident errors (high
+  agreement even when wrong), not noisy errors — the kind self-consistency
+  can in principle see. Next angle: find or build a residual with more
+  "noisy"-type errors (e.g. a task where the model genuinely hesitates, not
+  just one where it always errs the same way) to see whether the
+  combination really pays off there, instead of concluding in general that
+  it never helps.
+- ~~Extend external verification to Logica~~ — done
+  (`verifica_esterna_logica.py`), a MIXED result (see dedicated section
+  below): works well in some cases, poorly in others, unlike the arithmetic
+  case where the same idea worked uniformly. Interesting in its own right —
+  reveals a limit of the method not visible before.
+- Understand whether also asking for the "trace" (expression) helps or risks
+  misaligning from the real procedure more often as problems get more
+  complex (only 2 regressions out of 30 here, but the sample is small).
+- ~~Repeat on Qwen3.5-9B and on harder questions~~ — done
+  (`genera_benchmark_livello4.py` + `livello4_esecuzione.py`, "Level 4"
+  section above): 3x2-digit multiplications keep ALL THREE models under
+  60% at level 2 (even Qwen3.5-9B), external verification brings them back
+  to almost 100% nearly everywhere (perfect on Qwen3.5-4B), zero
+  regressions, 100%/100% precision/recall everywhere.
+- ~~Understand the cause of the "incoherent but not corrected" residual~~ —
+  done: it splits into two types (see dedicated section above). Type A
+  (propagation, 2/5 cases) fixed by applying to Matematica the same fix
+  already used for Logica ("giorni"): substitute step 1's CORRECTED (not
+  declared) value inside step 2's expression when step 1 was incoherent.
+  Result: **Qwen3.5-9B 96.7%→100% (residual eliminated)**, zero
+  regressions.
+- ~~Type B (missing operator)~~ — done, partially fixed (see "raw-quantity
+  anchor" section above): when step 1's value doesn't appear at all in step
+  2's expression, but a SINGLE number from the question (not multiplied)
+  matches a suspect raw quantity, it's substituted. 2/3 cases fixed
+  (`l4_07`, `l4_17`); the third (`l4_27`) deliberately left untouched
+  because there are two candidates — ambiguous, no forced correction. Final
+  net result on LFM3: step 2 40.0%→**96.7%** (29/30), 0 regressions across
+  all 90 step-2 rows tested. The one remaining residual (`l4_27`) has a
+  third, distinct cause (a spurious term in the expression, not reducible to
+  propagation or single-number substitution) — not addressed, probably not
+  generalizable from a single case.
+- ~~Fix the two issues that came up from the Logica extension~~ — both done
+  (the "v2" section above). On Qwen3.5-4B/catena: zero regressions
+  remaining, both steps improve.
+- ~~The third problem ("venerdì")~~ — done, see dedicated section above. A
+  prompt clarification made everything worse (a documented negative); an
+  external anchor (parsing "today"+offset from the question, independent of
+  the model's self-report) eliminated the 4 residual regressions without
+  touching anything else, on both models tested.
+- ~~Find a task/model with a noisier "coherent but wrong" residual~~ — done,
+  a MIXED result (see dedicated section below). Scaling up the numbers
+  almost never breaks the model's wrong heuristic: it stays almost always
+  the same systematic thing, only one case in seven becomes genuinely noisy
+  — and even that stays unresolved (no true majority among the samples).
+  Next angle to try if this point is revisited: a different task/trap than
+  "sconto" (less likely the model has a stable memorized heuristic for it),
+  or the native-reasoning model (DeepSeek-R1-Distill-Qwen-7B, not yet
+  integrated at the time — the model card requires no system prompt and
+  temperature 0.5-0.7, needs a dedicated pipeline).
+- Repeat the 4-level Matematica decomposition on a harder task, where
+  execution errors remain even for medium/strong models (LFM3 and
+  Qwen3.5-4B are nearly at ceiling on the current one once the expression is
+  asked for).

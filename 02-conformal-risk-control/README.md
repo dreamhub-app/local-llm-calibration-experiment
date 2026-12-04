@@ -1,30 +1,31 @@
-# Opzione 2 — cambiare l'approccio (conformal risk control)
+# Option 2 — change the approach (conformal risk control)
 
-Invece di stimare "quanto il modello si fida di sé" (opzione 1), qui si cerca una **soglia sul segnale di confidenza con una garanzia statistica formale**: *"tra le risposte accettate (confidenza ≥ soglia), l'errore reale è al massimo alpha, con probabilità ≥ 1-delta"* — calibrata su metà dei dati e verificata sull'altra metà, nessun addestramento del modello.
+Instead of estimating "how much the model trusts itself" (option 1), here we look for a **threshold on the confidence signal with a formal statistical guarantee**: *"among accepted answers (confidence ≥ threshold), the real error rate is at most alpha, with probability ≥ 1-delta"* — calibrated on half the data and checked on the other half, no model training.
 
-`conformal.py` implementa il metodo con un limite superiore esatto (Clopper-Pearson) sul tasso di errore, corretto con Bonferroni sul numero di soglie candidate testate (altrimenti la garanzia varrebbe solo per una soglia scelta in anticipo, non per la migliore trovata cercando). Ripete su 300 split casuali calibrazione/verifica, perché con 60 domande per modello un solo split sarebbe fuorviante.
+`conformal.py` implements the method with an exact upper bound (Clopper-Pearson) on the error rate, corrected with a Bonferroni correction for the number of candidate thresholds tested (otherwise the guarantee would only hold for a threshold chosen in advance, not for the best one found by searching). Repeats over 300 random calibration/verification splits, because with 60 questions per model a single split would be misleading.
 
-## Risultato con 60 domande per modello (run iniziale)
+## Result with 60 questions per model (initial run)
 
-| alpha (errore max tollerato) | LFM3 (errore reale ≈28%) | Qwen3.5 (errore reale ≈5%) |
+| alpha (max tolerated error) | LFM3 (real error ≈28%) | Qwen3.5 (real error ≈5%) |
 |---|---|---|
-| 0,05 / 0,10 | nessuna soglia valida | nessuna soglia valida |
-| 0,20 | nessuna soglia valida | copertura 93,4%, errore reale 4,2% (45% degli split) |
-| 0,30 | copertura 50%, errore reale 46,7% — trovata solo nello 0,3% degli split | copertura 96,9%, errore reale 2,9% (100% degli split) |
+| 0.05 / 0.10 | no valid threshold | no valid threshold |
+| 0.20 | no valid threshold | coverage 93.4%, real error 4.2% (45% of splits) |
+| 0.30 | coverage 50%, real error 46.7% — found in only 0.3% of splits | coverage 96.9%, real error 2.9% (100% of splits) |
 
-## Risultato dopo aver allargato il benchmark a 240 domande per modello
+## Result after widening the benchmark to 240 questions per model
 
-| alpha (errore max tollerato) | LFM3 (errore reale ≈26%) | Qwen3.5 (errore reale ≈7%) |
+| alpha (max tolerated error) | LFM3 (real error ≈26%) | Qwen3.5 (real error ≈7%) |
 |---|---|---|
-| 0,05 | nessuna soglia valida | nessuna soglia valida |
-| 0,10 | nessuna soglia valida | **copertura 82,6%, errore reale 2,6%** (89% degli split) |
-| 0,20 | nessuna soglia valida | **copertura 99,0%, errore reale 5,8%** (100% degli split) |
-| 0,30 | copertura 57,2%, errore reale 24,4% — trovata nel 20,7% degli split (ancora inaffidabile) | copertura 99,0%, errore reale 5,9% (100% degli split) |
+| 0.05 | no valid threshold | no valid threshold |
+| 0.10 | no valid threshold | **coverage 82.6%, real error 2.6%** (89% of splits) |
+| 0.20 | no valid threshold | **coverage 99.0%, real error 5.8%** (100% of splits) |
+| 0.30 | coverage 57.2%, real error 24.4% — found in 20.7% of splits (still unreliable) | coverage 99.0%, real error 5.9% (100% of splits) |
 
-**Conferma esattamente l'ipotesi**: quadruplicando i dati, su Qwen3.5 è comparsa una garanzia affidabile ad `alpha=0,10` che prima non c'era (ora riesce nell'89% degli split, con errore reale 2,6% — ben sotto la soglia). Su LFM3 il miglioramento c'è (dallo 0,3% al 20,7% degli split che trovano una soglia ad alpha=0,30) ma resta troppo vicino al tasso di errore reale del modello (26%) per essere una garanzia su cui contare: va bene finché il target `alpha` resta comodamente sopra l'errore reale, qui non è ancora così.
+**Confirms the hypothesis exactly**: quadrupling the data, a reliable guarantee at `alpha=0.10` appeared on Qwen3.5 that wasn't there before (now succeeds in 89% of splits, real error 2.6% — well under the threshold). On LFM3 there's an improvement too (from 0.3% to 20.7% of splits finding a threshold at alpha=0.30) but it stays too close to the model's real error rate (26%) to be a guarantee worth relying on: this works fine as long as the target `alpha` stays comfortably above the real error rate, which isn't yet the case here.
 
-**Conclusione pratica**: il metodo scala bene con più dati, esattamente come previsto. Per LFM3 servirebbe probabilmente un altro raddoppio o triplicazione del benchmark per rendere affidabile anche `alpha=0,20`.
+**Practical conclusion**: the method scales well with more data, exactly as expected. For LFM3, another doubling or tripling of the benchmark would probably be needed to make `alpha=0.20` reliable too.
 
-## Da provare in seguito
-- Rifare lo stesso confronto usando il segnale composito di `../01-post-hoc/` al posto della sola entropia (richiede comunque di tenere calibrazione e verifica separate da qualunque dato usato per allenare il composito).
-- Allargare ulteriormente `benchmark.json` per vedere se `alpha=0,20` diventa affidabile anche per LFM3.
+## To try next
+
+- Redo the same comparison using the composite signal from `../01-post-hoc/` instead of entropy alone (still requires keeping calibration and verification separate from any data used to train the composite).
+- Widen `benchmark.json` further to see whether `alpha=0.20` becomes reliable for LFM3 too.

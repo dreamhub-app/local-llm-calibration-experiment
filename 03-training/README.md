@@ -1,13 +1,15 @@
-# Opzione 3 — addestramento (sospesa)
+# Option 3 — training (suspended)
 
-Sospesa per limiti hardware: serve uno stack di *addestramento*, non solo di inferenza. `llama.cpp` (quello che usiamo in `00-data-collection/`) fa solo inferenza. Per il fine-tuning servirebbe PyTorch, idealmente con supporto ROCm per la GPU AMD di questa macchina (non verificato/installato), oppure l'addestramento su CPU — molto più lento.
+Suspended due to hardware limits: this needs a *training* stack, not just an inference one. `llama.cpp` (used in `00-data-collection/`) only does inference. Fine-tuning would need PyTorch, ideally with ROCm support for this machine's AMD GPU (not verified/installed), or CPU training — much slower.
 
-## Perché servirebbe, in teoria
-La confidenza che un modello dichiara a parole non è mai stata l'obiettivo diretto di nessuna fase di addestramento standard (né il pre-training, né l'RLHF che segue) — anzi è documentato che l'RLHF tende a peggiorare la calibrazione rispetto al modello pre-RLHF, perché viene premiato il "suonare sicuro e utile", non l'onestà sull'incertezza. Per correggerlo alla radice servirebbe:
-- fine-tuning (anche leggero, LoRA) su dati tipo quelli raccolti in `00-data-collection/` (domanda, risposta, una confidenza-bersaglio calcolata dalla vera frequenza di correttezza), oppure
-- un reward specifico in stile RLHF/DPO che penalizza direttamente il Brier score della confidenza dichiarata.
+## Why it would help, in theory
 
-## Da verificare se/quando si riprende
-- Se esiste già un supporto ROCm funzionante per PyTorch su questa scheda (al momento non controllato).
-- Dimensione minima di dataset realistica per un LoRA di questo tipo (il benchmark attuale di 60 domande per modello è troppo piccolo).
-- Come tornare da un modello fine-tuned a un `.gguf` utilizzabile da `llama-server` (la pipeline di conversione esiste in llama.cpp, ma va verificata per il modello scelto).
+A model's stated confidence has never been the direct target of any standard training stage (neither pre-training nor the RLHF that follows it) — in fact it's documented that RLHF tends to make calibration *worse* than the pre-RLHF model, because "sounding confident and helpful" gets rewarded, not honesty about uncertainty. Fixing this at the root would need:
+- fine-tuning (even lightweight, LoRA) on data like what's collected in `00-data-collection/` (question, answer, a target confidence computed from the real correctness rate), or
+- an RLHF/DPO-style reward that directly penalizes the Brier score of the declared confidence.
+
+## To check if/when this is picked back up
+
+- Whether working ROCm support for PyTorch already exists for this card (not checked at the moment).
+- A realistic minimum dataset size for a LoRA of this kind (the current benchmark of 60 questions per model is too small).
+- How to get from a fine-tuned model back to a `.gguf` usable by `llama-server` (the conversion pipeline exists in llama.cpp, but needs verifying for the chosen model).
