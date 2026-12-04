@@ -1,8 +1,8 @@
 <!--
-Draft for r/LocalLLaMA. Fill in <GITHUB_REPO_URL> once the repo is pushed, then
-post this as a text post (not a link post) so the write-up is visible in-feed,
-with the repo link inline. Review/edit before posting — this is a draft, not
-something that has been posted yet.
+Draft for r/LocalLLaMA. Repo is live: post this as a text post (not a link
+post) so the write-up is visible in-feed, with the repo link inline.
+Review/edit before posting — this is a draft, not something that has been
+posted yet.
 -->
 
 # Title options (pick one)
@@ -17,7 +17,7 @@ something that has been posted yet.
 
 I've spent the last few weeks running a hobby research project on a single AMD RX 9060 XT (16GB), using `llama-server` and a few quantized models I already had around (LFM3-1.7B, Qwen3.5-4B/9B, DeepSeek-R1-Distill-Qwen-7B). The question: a model's stated confidence ("I'm 95% sure") is usually close to useless for knowing when it's actually wrong — can you fix that *without* retraining anything, just by changing what happens around the frozen model?
 
-Full write-up, all code, raw data and reproduction commands are here: **<GITHUB_REPO_URL>**
+Full write-up, all code, raw data and reproduction commands are here: **https://github.com/dreamhub-app/local-llm-calibration-experiment**
 
 A few honest disclosures up front, since this sub cares about this stuff (and so do I): this was built with heavy use of an AI coding agent (Claude Code) under my direction — I designed the experiments and called the shots, it wrote/ran the code and drafted the analysis. The report says so explicitly. I'm not a professional ML researcher; benchmarks here are 20-240 questions, so treat effect sizes as pilot results, not proven numbers — the limitations section is long and not decorative.
 
