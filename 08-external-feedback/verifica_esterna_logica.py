@@ -1,31 +1,34 @@
 #!/usr/bin/env python3
-"""Estende la verifica esterna del punto 3 (vedi verifica_esterna.py) alla
-categoria LOGICA, lasciata fuori dal primo giro perché non ha un'espressione
-aritmetica da ricalcolare. Stesso principio: verificare la COERENZA INTERNA
-di una struttura che il modello dichiara esplicitamente, non risolvere il
-problema da zero noi stessi (quello renderebbe il modello superfluo e non
-direbbe nulla sulla sua metacognizione — vedi il README per la discussione).
+"""Extends roadmap point 3's external verification (see
+verifica_esterna.py) to the LOGICA category, left out of the first
+pass because it has no arithmetic expression to recompute. Same
+principle: verify the INTERNAL COHERENCE of a structure the model
+explicitly declares, not solve the problem from scratch ourselves
+(that would make the model superfluous and say nothing about its
+metacognition — see the README for the discussion).
 
-Due sottotipi, distinti dal testo della domanda (vedi tipo_domanda()):
+Two subtypes, distinguished by the question's text (see
+tipo_domanda()):
 
-- "giorni" (progressione di giorni della settimana): si chiede al modello
-  "giorno_base" e "passi_avanti" oltre al risultato — l'analogo
-  dell'espressione aritmetica. calcola_giorno() ricalcola GIORNI[base+avanti
-  mod 7] e lo confronta col risultato dichiarato: cattura errori di
-  CONTEGGIO (aritmetica modulare sui giorni), non di scelta del giorno di
-  partenza.
+- "giorni" (weekday progression): the model is asked for "giorno_base"
+  and "passi_avanti" besides the result — the analogue of the
+  arithmetic expression. calcola_giorno() recomputes GIORNI[base+avanti
+  mod 7] and compares it with the declared result: catches COUNTING
+  errors (modular arithmetic on days), not errors in choosing the
+  starting day.
 
-- "catena" (modus ponens concatenato, risposte sì/no): si chiede al modello
-  "fatto" (l'affermazione è vera o falsa, IGNORANDO un'eventuale negazione
-  nella domanda) e "nega" (la domanda di quel passo chiede la negazione).
-  La coerenza è una tavola di verità elementare (XOR): risultato atteso =
-  "sì" se fatto e nega sono discordanti, "no" se concordano. Cattura errori
-  di NEGAZIONE (il modello giudica bene il fatto ma applica male il "non è
-  il caso che" nella domanda), non errori nel giudicare il fatto stesso
-  (che richiederebbe seguire la catena di 2 implicazioni, il vero "passo di
-  ragionamento" che qui NON si verifica esternamente — esattamente come
-  verifica_esterna.py non verifica se l'APPROCCIO del modello all'aritmetica
-  è giusto, solo se l'esecuzione lo è)."""
+- "catena" (chained modus ponens, yes/no answers): the model is asked
+  for "fatto" (is the statement true or false, IGNORING any negation
+  in the question) and "nega" (does that step's question ask for the
+  negation). Coherence is an elementary truth table (XOR): expected
+  result = "yes" if fatto and nega disagree, "no" if they agree.
+  Catches NEGATION errors (the model judges the fact correctly but
+  misapplies "it's not the case that" in the question), not errors in
+  judging the fact itself (which would require following the chain of
+  2 implications, the real "reasoning step" that is NOT verified
+  externally here — exactly as verifica_esterna.py doesn't verify
+  whether the model's APPROACH to the arithmetic is right, only
+  whether the execution is)."""
 import argparse
 import csv
 import json
@@ -52,12 +55,13 @@ SYSTEM_GIORNI = (
     "Nessun testo prima o dopo il JSON."
 )
 
-# Variante sperimentale: stesso schema, ma chiarisce esplicitamente che "passi_avanti"
-# del passo 2 è la distanza SOLO da "giorno_base" di quel passo, non il totale di giorni
-# dall'inizio del problema — ipotesi sul bug "venerdì" (vedi README): il modello sembra
-# confondere il numero citato nella domanda (es. "dopodomani" -> 2) col numero di giorni
-# che separa il passo 2 dal SUO giorno_base, anche quando quest'ultimo è già il risultato
-# (corretto) del passo 1.
+# Experimental variant: same schema, but explicitly clarifies that step 2's
+# "passi_avanti" is the distance ONLY from that step's "giorno_base", not the
+# total number of days from the start of the problem — a hypothesis on the
+# "venerdì" bug (see README): the model seems to confuse the number mentioned
+# in the question (e.g. "dopodomani" -> 2) with the number of days separating
+# step 2 from ITS giorno_base, even when the latter is already step 1's
+# (correct) result.
 SYSTEM_GIORNI_CHIARO = (
     "Risolvi il problema sui giorni della settimana ESATTAMENTE nei due passi indicati, nell'ordine dato. "
     "Per ciascuno dei due passi dichiara: il giorno di partenza che usi per il calcolo di quel passo "
@@ -103,18 +107,19 @@ PASSO_PAROLA_OFFSET = {"domani": 1, "dopodomani": 2}
 
 
 def ancora_giorni(domanda):
-    """Giorno "oggi" e, nell'ordine in cui compaiono nel testo, l'offset in giorni
-    implicito da ciascuna parola "domani"/"dopodomani" nella domanda stessa —
-    un controllo TOTALMENTE indipendente dalla scomposizione che il modello
-    dichiara (giorno_base/passi_avanti). Serve per il bug "venerdì" (vedi
-    README): lì il modello dichiara una scomposizione interna incoerente
-    (passi_avanti del passo 2 conta dall'inizio, non da giorno_base) ma arriva
-    comunque, per un'altra via, al risultato giusto — fidarsi solo della
-    scomposizione dichiarata sovrascriveva una risposta corretta con una
-    sbagliata. Specifico al vocabolario fisso di domanda_giorni() in
-    genera_benchmark.py (solo "domani"/"dopodomani", mai altre formulazioni):
-    se il generatore cambiasse frase, questa funzione andrebbe rivista, come
-    già per l'analogo "forzato:vero" della catena."""
+    """The "today" day and, in the order they appear in the text, the
+    day offset implied by each "domani"/"dopodomani" word in the
+    question itself — a check TOTALLY independent of the breakdown the
+    model declares (giorno_base/passi_avanti). Used for the "venerdì"
+    bug (see README): there the model declares an incoherent internal
+    breakdown (step 2's passi_avanti counts from the start, not from
+    giorno_base) but still reaches the right result via another route
+    — trusting only the declared breakdown was overwriting a correct
+    answer with a wrong one. Specific to the fixed vocabulary of
+    domanda_giorni() in genera_benchmark.py (only "domani"/
+    "dopodomani", never other phrasings): if the generator's wording
+    changed, this function would need revisiting, like the analogous
+    "forzato:vero" for catena."""
     m = re.search(r"[Oo]ggi è (\w+)", domanda)
     if not m:
         return None, []
@@ -216,15 +221,16 @@ def chiedi_granulare_catena(porta, domanda, n_passi=2, temperature=0.0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark",
                      default=str(QUESTO_DIR.parent / "06-granular-introspection" / "benchmark_passi.json"))
     ap.add_argument("--output", default=None)
     ap.add_argument("--prompt-chiaro", action="store_true",
-                     help="Usa SYSTEM_GIORNI_CHIARO (chiarisce che passi_avanti è incrementale, non cumulativo "
-                          "dall'inizio) invece del prompt originale — test del bug \"venerdì\" (vedi README).")
+                     help="Uses SYSTEM_GIORNI_CHIARO (clarifies that passi_avanti is incremental, not "
+                          "cumulative from the start) instead of the original prompt — test of the "
+                          "\"venerdì\" bug (see README).")
     args = ap.parse_args()
 
     tutte = json.loads(Path(args.benchmark).read_text(encoding="utf-8"))
@@ -232,9 +238,9 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_logica_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_logica_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. Verifica esterna su {len(domande)} domande di Logica.\n")
+    print(f"Server ready. External verification on {len(domande)} Logica questions.\n")
 
     conteggio_tipi = {"giorni": 0, "catena": 0}
     righe = []
@@ -253,12 +259,12 @@ def main():
                 else:
                     passi = chiedi_granulare_catena(args.porta, domanda, n_passi=n_passi)
             except requests.RequestException as e:
-                print(f"    ! errore di rete, salto questa domanda: {e}")
+                print(f"    ! network error, skipping this question: {e}")
                 continue
 
             riga = {"id": item["id"], "categoria": item["categoria"], "domanda": domanda, "modello": args.etichetta}
             if passi is None:
-                print("    ! parsing fallito, riga vuota")
+                print("    ! parsing failed, empty row")
                 for n in range(1, n_passi + 1):
                     for suffisso in ("risultato", "espressione", "valore_calcolato", "coerente",
                                      "greedy_corretto", "controllo_corretto"):
@@ -272,13 +278,13 @@ def main():
                 idx = n - 1
                 if tipo == "giorni":
                     risultato, base, avanti, _conf = dati
-                    # Propagazione: se il modello usa come base per QUESTO passo lo stesso
-                    # giorno che aveva dichiarato (sbagliando) al passo precedente, e quel
-                    # passo è stato corretto, si verifica sulla base CORRETTA, non su quella
-                    # dichiarata — altrimenti un errore già risolto al passo precedente
-                    # ritorna identico (mai una regressione nuova: si attiva solo quando la
-                    # base dichiarata coincide col valore dichiarato — non quello corretto —
-                    # del passo precedente, un caso in cui oggi non si correggeva nulla).
+                    # Propagation: if the model uses as THIS step's base the same day it had
+                    # declared (wrongly) at the previous step, and that step was corrected,
+                    # verification uses the CORRECTED base, not the declared one — otherwise
+                    # an error already resolved at the previous step comes back identical
+                    # (never a new regression: it only triggers when the declared base
+                    # matches the declared value -- not the corrected one -- of the previous
+                    # step, a case where nothing used to get corrected).
                     base_effettiva, propagato = base, False
                     if (risultato_prec_dichiarato is not None and base is not None
                             and risposta_corretta(base, [risultato_prec_dichiarato])
@@ -289,18 +295,19 @@ def main():
                     traccia = f"{base}+{avanti}" + (f" [propagato:{base_effettiva}]" if propagato else "")
                 else:
                     risultato, fatto, nega, _conf = dati
-                    # "fatto" al passo 1 di una catena è vero SEMPRE per costruzione di
-                    # questo benchmark (genera_benchmark.py genera solo catene con
-                    # l'antecedente affermato vero, mai negato — vedi il suo commento):
-                    # un solo salto di modus ponens applicato a una premessa data per vera.
-                    # Non è un dettaglio di esecuzione su cui il modello possa variare
-                    # legittimamente: chiederlo al modello si è rivelato dannoso (73,3%→40%,
-                    # 5 regressioni), perché un auto-report sbagliato di un fatto quasi-
-                    # costante propaga la sua stessa confusione invece di aggiungere
-                    # informazione. Qui si usa il valore noto invece di quello dichiarato.
-                    # Dal passo 2 in poi (un secondo salto, dove il modello si confonde
-                    # davvero e il segnale si è mostrato utile: 46,7%→86,7%, 6 correzioni,
-                    # 0 regressioni) si continua a fidarsi dell'auto-report.
+                    # "fatto" at step 1 of a chain is ALWAYS true by construction of
+                    # this benchmark (genera_benchmark.py only generates chains with
+                    # the antecedent asserted true, never negated — see its comment):
+                    # a single modus-ponens hop applied to a premise given as true.
+                    # It isn't an execution detail the model could legitimately vary
+                    # on: asking the model turned out to be harmful (73.3%→40%,
+                    # 5 regressions), because a wrong self-report of an almost-
+                    # constant fact propagates its own confusion instead of adding
+                    # information. Here the known value is used instead of the
+                    # declared one. From step 2 onward (a second hop, where the
+                    # model really does get confused and the signal proved useful:
+                    # 46.7%→86.7%, 6 corrections, 0 regressions) self-report is
+                    # still trusted.
                     fatto_effettivo = "vero" if idx == 0 else fatto
                     atteso = risultato_atteso_catena(fatto_effettivo, nega)
                     traccia = f"fatto={fatto}" + (" [forzato:vero]" if idx == 0 else "") + f";nega={nega}"
@@ -312,10 +319,10 @@ def main():
                     atteso_ancora = GIORNI[(idx0_ancora + offset_ancora[idx]) % 7]
                 if not coerente and atteso_ancora is not None and risultato is not None \
                         and risposta_corretta(risultato, [atteso_ancora]):
-                    # Il risultato dichiarato combacia con l'ancora esterna (oggi + offset
-                    # letto dalla domanda) anche se la scomposizione base/avanti è
-                    # incoerente: è la scomposizione a essere sbagliata, non il risultato,
-                    # quindi non sovrascrivere (il bug "venerdì").
+                    # The declared result matches the external anchor (today + offset
+                    # read from the question) even though the base/avanti breakdown
+                    # is incoherent: it's the breakdown that's wrong, not the result,
+                    # so don't overwrite it (the "venerdì" bug).
                     risultato_finale = risultato
                 elif not coerente and atteso is not None:
                     risultato_finale = atteso
@@ -329,20 +336,20 @@ def main():
                 riga[f"passo{n}_coerente"] = int(coerente)
                 riga[f"passo{n}_greedy_corretto"] = int(corretto_greedy)
                 riga[f"passo{n}_controllo_corretto"] = int(corretto_controllo)
-                print(f"    passo {n} ({tipo}): risultato='{risultato}' traccia='{traccia}' -> atteso={atteso} "
-                      f"coerente={coerente} | greedy_corretto={int(corretto_greedy)} "
-                      f"controllo_corretto={int(corretto_controllo)}")
+                print(f"    step {n} ({tipo}): result='{risultato}' trace='{traccia}' -> expected={atteso} "
+                      f"coherent={coerente} | greedy_correct={int(corretto_greedy)} "
+                      f"control_correct={int(corretto_controllo)}")
                 if tipo == "giorni":
                     risultato_prec_dichiarato, risultato_prec_finale = risultato, risultato_finale
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
-    print(f"\nTipi incontrati: {conteggio_tipi}")
+    print(f"\nTypes encountered: {conteggio_tipi}")
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     n_passi_max = max(len(item["passi_attesi"]) for item in domande)
@@ -354,7 +361,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":
