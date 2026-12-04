@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Analizza risultati_combinata_<etichetta>.csv: la combinazione
-(verifica esterna sugli incoerenti, resampling SOLO sui coerenti) recupera
-una parte dei "sbagliati ma coerenti" che verifica_esterna.py da sola
-lasciava scoperti, e a che costo (chiamate di resampling) rispetto a farlo
-su TUTTI i passi come in 07-control-loop/?
+"""Analyzes risultati_combinata_<etichetta>.csv: does the combination
+(external verification on incoherent steps, resampling ONLY on coherent
+ones) recover part of the "wrong but coherent" cases that
+verifica_esterna.py alone left uncovered, and at what cost (resampling
+calls) compared to doing it on ALL steps as in 07-control-loop/?
 """
 import csv
 import sys
@@ -13,7 +13,7 @@ from pathlib import Path
 
 def main():
     if len(sys.argv) != 2:
-        print("uso: python3 analizza_combinata.py risultati_combinata_<etichetta>.csv")
+        print("usage: python3 analizza_combinata.py risultati_combinata_<etichetta>.csv")
         sys.exit(1)
     path = Path(sys.argv[1])
     with open(path, encoding="utf-8") as f:
@@ -23,7 +23,7 @@ def main():
     while f"passo{n_passi + 1}_risultato" in righe[0]:
         n_passi += 1
 
-    print(f"{len(righe)} domande, {n_passi} passi ciascuna.\n")
+    print(f"{len(righe)} questions, {n_passi} steps each.\n")
 
     for n in range(1, n_passi + 1):
         tot = greedy_ok = finale_ok = 0
@@ -49,12 +49,12 @@ def main():
                 if not f_ok:
                     coerenti_sbagliati_rimasti += 1
 
-        print(f"--- Passo {n} ({tot} valide) ---")
-        print(f"  accuratezza greedy:  {greedy_ok}/{tot} = {greedy_ok/tot:.1%}")
-        print(f"  accuratezza finale:  {finale_ok}/{tot} = {finale_ok/tot:.1%}")
-        print(f"  correzioni: {correzioni}  |  regressioni: {regressioni}")
-        print(f"  azioni: {dict(azioni)}")
-        print(f"  passi coerenti rimasti sbagliati (il residuo che il resampling NON ha risolto): "
+        print(f"--- Step {n} ({tot} valid) ---")
+        print(f"  greedy accuracy: {greedy_ok}/{tot} = {greedy_ok/tot:.1%}")
+        print(f"  final accuracy:  {finale_ok}/{tot} = {finale_ok/tot:.1%}")
+        print(f"  corrections: {correzioni}  |  regressions: {regressioni}")
+        print(f"  actions: {dict(azioni)}")
+        print(f"  coherent steps left wrong (the residual resampling did NOT resolve): "
               f"{coerenti_sbagliati_rimasti}/{n_coerenti}\n")
 
 

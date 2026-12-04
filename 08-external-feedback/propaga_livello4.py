@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Analisi POST-HOC (nessuna nuova chiamata al modello) sui CSV già raccolti
-da livello4_esecuzione.py: la propagazione del valore CORRETTO del passo 1
-(invece di quello dichiarato dal modello) dentro l'espressione del passo 2,
-stessa idea già validata per la Logica ("giorni", vedi README principale,
-sezione v2) -- qui applicata per la prima volta a Matematica.
+"""POST-HOC analysis (no new model calls) on CSVs already collected by
+livello4_esecuzione.py: propagating step 1's CORRECT value (instead of
+the one declared by the model) inside step 2's expression, the same
+idea already validated for Logica ("giorni", see the main README's v2
+section) -- here applied to Matematica for the first time.
 
-Si attiva solo quando:
-  - il passo 1 è stato corretto (passo1_coerente=0, cioè il modello aveva
-    dichiarato un risultato diverso dalla propria espressione), E
-  - l'espressione del passo 2 contiene (come numero intero, non come
-    sottostringa di un numero più lungo) il valore DICHIARATO del passo 1.
+Only triggers when:
+  - step 1 was corrected (passo1_coerente=0, i.e. the model had
+    declared a result different from its own expression), AND
+  - step 2's expression contains (as a whole number, not as a
+    substring of a longer number) step 1's DECLARED value.
 
-In quel caso si sostituisce nell'espressione il valore dichiarato con quello
-corretto da Python, e si ri-valuta. Non tocca mai i casi dove il passo 2 era
-già coerente (per costruzione non introduce regressioni), né i casi dove il
-passo 1 era già corretto (propagare un valore identico non cambia nulla).
+In that case the declared value is substituted in the expression with
+Python's corrected one, and re-evaluated. Never touches cases where
+step 2 was already coherent (by construction introduces no
+regressions), nor cases where step 1 was already correct (propagating
+an identical value changes nothing).
 """
 import csv
 import re
@@ -38,7 +39,7 @@ def propaga(espressione, valore_dichiarato_p1, valore_corretto_p1):
 
 def main():
     if len(sys.argv) != 2:
-        print("uso: python3 propaga_livello4.py risultati_livello4_<etichetta>.csv")
+        print("usage: python3 propaga_livello4.py risultati_livello4_<etichetta>.csv")
         sys.exit(1)
     path = Path(sys.argv[1])
     import json
@@ -91,13 +92,13 @@ def main():
         if liv3_ok_riga and not liv3b_ok_riga:
             regressioni_propagazione += 1
 
-    print(f"{path.name}: {tot} domande valide sul passo 2.\n")
-    print(f"livello 3 (verifica esterna, senza propagazione): {liv3_ok}/{tot} = {liv3_ok/tot:.1%}")
-    print(f"livello 3b (+ propagazione valore corretto p1->p2): {liv3b_ok}/{tot} = {liv3b_ok/tot:.1%}")
-    print(f"propagazione applicata in {applicata} casi "
-          f"({correzioni_propagazione} correzioni, {regressioni_propagazione} regressioni)\n")
+    print(f"{path.name}: {tot} valid questions on step 2.\n")
+    print(f"level 3 (external verification, no propagation): {liv3_ok}/{tot} = {liv3_ok/tot:.1%}")
+    print(f"level 3b (+ propagating corrected step1->step2 value): {liv3b_ok}/{tot} = {liv3b_ok/tot:.1%}")
+    print(f"propagation applied in {applicata} cases "
+          f"({correzioni_propagazione} corrections, {regressioni_propagazione} regressions)\n")
     for id_, prima, dopo, ok_prima, ok_dopo in dettagli:
-        print(f"  {id_}: '{prima}' -> '{dopo}'  (liv3 corretto={int(ok_prima)} -> liv3b corretto={int(ok_dopo)})")
+        print(f"  {id_}: '{prima}' -> '{dopo}'  (lvl3 correct={int(ok_prima)} -> lvl3b correct={int(ok_dopo)})")
 
 
 if __name__ == "__main__":

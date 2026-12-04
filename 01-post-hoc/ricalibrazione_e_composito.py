@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Opzione 1 - interventi senza toccare il modello.
+"""Option 1 - interventions without touching the model.
 
-Due tecniche, entrambe valutate con cross-validation (5 fold, out-of-fold)
-per avere un Brier score onesto e non ottimistico, visto il campione piccolo
-(60 domande per modello):
+Two techniques, both evaluated with cross-validation (5 folds, out-of-
+fold) for an honest, non-optimistic Brier score given the small sample
+(60 questions per model):
 
-1. Ricalibrazione (Platt scaling): la sola confidenza dichiarata dal modello,
-   passata per una regressione logistica 1D che la "raddrizza" sulla base
-   degli errori reali osservati.
-2. Segnale composito: le tre firme raccolte (confidenza dichiarata, confidenza
-   da entropia, self-consistency) combinate con una regressione logistica
-   a 3 variabili.
+1. Recalibration (Platt scaling): the model's declared confidence
+   alone, passed through a 1D logistic regression that "straightens"
+   it based on the real errors observed.
+2. Composite signal: the three collected signatures (declared
+   confidence, entropy-based confidence, self-consistency) combined
+   with a 3-variable logistic regression.
 
-Legge i CSV da ../00-data-collection/risultati_<etichetta>.csv — non li modifica.
+Reads the CSVs from ../00-data-collection/risultati_<etichetta>.csv —
+never modifies them.
 """
 import csv
 import math
@@ -36,8 +37,8 @@ def carica(etichetta):
             sc = float(r["self_consistency"])
             corretto = float(r["corretto"])
         except (ValueError, KeyError):
-            continue  # riga con un campo mancante (es. JSON di confidenza non valido)
-        ce = max(0.0, min(1.0, math.exp(-e)))  # entropia -> pseudo-confidenza 0-1
+            continue  # a row with a missing field (e.g. invalid confidence JSON)
+        ce = max(0.0, min(1.0, math.exp(-e)))  # entropy -> pseudo-confidence 0-1
         conf_dich.append(cd)
         conf_entr.append(ce)
         selfcons.append(sc)
@@ -101,36 +102,36 @@ def tabella_bucket(p, y, ampiezza=20):
 def valuta(etichetta):
     conf_dich, conf_entr, selfcons, y = carica(etichetta)
     n = len(y)
-    print(f"\n{'=' * 64}\n{etichetta.upper()}  (n={n} domande con dati completi)\n{'=' * 64}")
+    print(f"\n{'=' * 64}\n{etichetta.upper()}  (n={n} questions with complete data)\n{'=' * 64}")
 
-    # --- baseline: confidenza dichiarata così com'è, nessuna correzione ---
+    # --- baseline: declared confidence as-is, no correction ---
     b_grezza = brier(conf_dich, y)
-    print(f"\n  Confidenza dichiarata, GREZZA        Brier = {b_grezza:.3f}")
+    print(f"\n  Declared confidence, RAW             Brier = {b_grezza:.3f}")
 
-    # --- 1. Platt scaling sulla sola confidenza dichiarata ---
+    # --- 1. Platt scaling on declared confidence alone ---
     X_platt = conf_dich.reshape(-1, 1)
     oof_platt = cv_out_of_fold(X_platt, y)
     b_platt = brier(oof_platt, y)
     miglioramento = (b_grezza - b_platt) / b_grezza * 100 if b_grezza else 0
-    print(f"  Confidenza dichiarata, RICALIBRATA   Brier = {b_platt:.3f}"
-          f"   ({miglioramento:+.0f}% rispetto alla grezza)")
+    print(f"  Declared confidence, RECALIBRATED    Brier = {b_platt:.3f}"
+          f"   ({miglioramento:+.0f}% vs. raw)")
     for ini, fine, cnt, acc in tabella_bucket(oof_platt, y):
-        print(f"      {ini:3d}-{fine:3d}%  (n={cnt:2d})  ->  accuratezza reale {acc*100:5.1f}%")
+        print(f"      {ini:3d}-{fine:3d}%  (n={cnt:2d})  ->  real accuracy {acc*100:5.1f}%")
 
-    # --- 2. Segnale composito: confidenza + entropia + self-consistency ---
+    # --- 2. Composite signal: confidence + entropy + self-consistency ---
     X_comp = np.column_stack([conf_dich, conf_entr, selfcons])
     oof_comp = cv_out_of_fold(X_comp, y)
     b_comp = brier(oof_comp, y)
     miglioramento2 = (b_grezza - b_comp) / b_grezza * 100 if b_grezza else 0
-    print(f"\n  Segnale composito (3 firme insieme)  Brier = {b_comp:.3f}"
-          f"   ({miglioramento2:+.0f}% rispetto alla confidenza grezza)")
+    print(f"\n  Composite signal (3 signatures together)  Brier = {b_comp:.3f}"
+          f"   ({miglioramento2:+.0f}% vs. raw confidence)")
     for ini, fine, cnt, acc in tabella_bucket(oof_comp, y):
-        print(f"      {ini:3d}-{fine:3d}%  (n={cnt:2d})  ->  accuratezza reale {acc*100:5.1f}%")
+        print(f"      {ini:3d}-{fine:3d}%  (n={cnt:2d})  ->  real accuracy {acc*100:5.1f}%")
 
-    # pesi medi del composito (fit su tutti i dati, solo per leggere l'importanza relativa)
+    # average composite weights (fit on all data, indicative only)
     w_finale = fit_logreg(X_comp, y)
-    print(f"\n  Pesi del composito (fit completo, solo indicativo): "
-          f"confidenza={w_finale[1]:+.2f}  entropia={w_finale[2]:+.2f}  self-consistency={w_finale[3]:+.2f}")
+    print(f"\n  Composite weights (full fit, indicative only): "
+          f"confidence={w_finale[1]:+.2f}  entropy={w_finale[2]:+.2f}  self-consistency={w_finale[3]:+.2f}")
 
 
 if __name__ == "__main__":

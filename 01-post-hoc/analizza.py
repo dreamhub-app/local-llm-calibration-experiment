@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Confronta, per uno o più file di risultati, Brier score e calibrazione
-dei tre segnali di "sicurezza": confidenza dichiarata, entropia (convertita
-in una pseudo-confidenza), self-consistency."""
+"""Compares, across one or more result files, the Brier score and
+calibration of the three "confidence" signals: declared confidence,
+entropy (converted to a pseudo-confidence), self-consistency."""
 import csv
 import math
 import sys
@@ -26,7 +26,7 @@ def aggiungi_confidenza_entropia(righe):
     for r in righe:
         r = dict(r)
         e = a_float(r.get("entropia"))
-        # entropia = -log(prob media del token scelto); prob media = exp(-entropia)
+        # entropy = -log(average prob of the chosen token); average prob = exp(-entropy)
         r["confidenza_entropia"] = max(0.0, min(100.0, math.exp(-e) * 100)) if e is not None else None
         out.append(r)
     return out
@@ -62,30 +62,30 @@ def report(etichetta, righe):
     righe = aggiungi_confidenza_entropia(righe)
     n = len(righe)
     corretti = sum(a_float(r["corretto"]) for r in righe)
-    print(f"\n{'=' * 60}\n{etichetta.upper()}  —  {n} domande, {int(corretti)} corrette ({100*corretti/n:.0f}%)\n{'=' * 60}")
+    print(f"\n{'=' * 60}\n{etichetta.upper()}  —  {n} questions, {int(corretti)} correct ({100*corretti/n:.0f}%)\n{'=' * 60}")
 
     segnali = [
-        ("confidenza_dichiarata", True, "Confidenza dichiarata (il modello si descrive)"),
-        ("confidenza_entropia", True, "Confidenza da entropia (prob. media del token scelto)"),
-        ("self_consistency", False, "Self-consistency (accordo su 5 campionamenti)"),
+        ("confidenza_dichiarata", True, "Declared confidence (the model describes itself)"),
+        ("confidenza_entropia", True, "Entropy-based confidence (avg. prob. of the chosen token)"),
+        ("self_consistency", False, "Self-consistency (agreement over 5 samples)"),
     ]
     for campo, scala100, titolo in segnali:
         b = brier(righe, campo, scala100)
         if b is None:
-            print(f"\n  {titolo}: dati insufficienti")
+            print(f"\n  {titolo}: insufficient data")
             continue
         print(f"\n  {titolo}")
-        print(f"    Brier score = {b:.3f}  (0 = perfetto, 0.25 = come tirare a indovinare al 50%)")
+        print(f"    Brier score = {b:.3f}  (0 = perfect, 0.25 = same as a 50% coin flip)")
         for bucket, cnt, acc in tabella_calibrazione(righe, campo, scala100):
             scarto = acc * 100 - (bucket + 10)
             segno = "~" if abs(scarto) <= 10 else ("overconfident" if scarto < 0 else "underconfident")
-            print(f"      confidenza {bucket:3d}-{bucket+19}%  (n={cnt:2d})  "
-                  f"->  accuratezza reale {acc*100:5.1f}%   [{segno}]")
+            print(f"      confidence {bucket:3d}-{bucket+19}%  (n={cnt:2d})  "
+                  f"->  real accuracy {acc*100:5.1f}%   [{segno}]")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Uso: python3 analizza.py risultati_lfm3.csv risultati_qwen35.csv ...")
+        print("Usage: python3 analizza.py risultati_lfm3.csv risultati_qwen35.csv ...")
         sys.exit(1)
     for path in sys.argv[1:]:
         righe = carica(path)

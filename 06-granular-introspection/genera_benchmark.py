@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Genera benchmark_passi.json: problemi a ESATTAMENTE 2 passi fissi, con la
-verità di base per ENTRAMBI i passi (non solo la risposta finale) calcolata
-qui in Python — mai scritta a mano — così è garantita corretta per
-costruzione. Scopo: punto 1 della roadmap "metacognizione umana" (vedi
-memoria calibrazione-llm-metacognizione-umana), introspezione granulare per
-singolo passo di ragionamento invece che per intera risposta.
+"""Generates benchmark_passi.json: problems with EXACTLY 2 fixed steps,
+with the ground truth for BOTH steps (not just the final answer)
+computed here in Python — never written by hand — so it's guaranteed
+correct by construction. Purpose: roadmap point 1, "human
+metacognition" (see the calibrazione-llm-metacognizione-umana memory),
+granular introspection for a single reasoning step instead of for the
+whole answer.
 
-Due famiglie di problemi, entrambe a 2 passi:
-- Matematica: problemi aritmetici in due fasi (acquisto, velocità/distanza,
-  sconto percentuale), parametri scelti per dare sempre risultati interi.
-- Logica: catene di due deduzioni (modus ponens concatenato: "se piove,
-  Marco porta l'ombrello; se porta l'ombrello, non si bagna" ecc.), risposte
-  sì/no, e progressione di giorni della settimana.
+Two problem families, both 2-step:
+- Matematica: two-stage arithmetic problems (purchase, speed/distance,
+  percentage discount), parameters chosen to always give integer
+  results.
+- Logica: chains of two deductions (chained modus ponens: "if it
+  rains, Marco brings an umbrella; if he brings an umbrella, he
+  doesn't get wet" etc.), yes/no answers, and weekday progression.
 """
 import json
 import random
@@ -57,7 +59,7 @@ def domanda_sconto(rng):
     s = rng.choice([10, 20, 25, 50])
     p = rng.choice([20, 40, 60, 80, 100, 120])
     scontato = p * (100 - s) // 100
-    assert scontato * 100 == p * (100 - s), "parametri scelti male: risultato non intero"
+    assert scontato * 100 == p * (100 - s), "badly chosen parameters: non-integer result"
     risparmio = p - scontato
     domanda = (
         f"Un oggetto costa {p}€ ed è in sconto del {s}%. "
@@ -79,10 +81,11 @@ def domanda_giorni(rng):
 
 
 def domanda_catena_logica(rng):
-    """Modus ponens concatenato con l'antecedente sempre affermato vero:
-    l'unica forma di questa catena logicamente valida senza ambiguità
-    (negare l'antecedente non permetterebbe di concludere nulla di certo
-    sul resto della catena, quindi quel caso non va generato)."""
+    """Chained modus ponens with the antecedent always asserted true:
+    the only form of this chain that's logically valid without
+    ambiguity (negating the antecedent wouldn't let us conclude
+    anything certain about the rest of the chain, so that case must
+    not be generated)."""
     soggetti = ["Marco", "Giulia", "Luca", "Sara", "Elena", "Paolo"]
     nome = rng.choice(soggetti)
     scenari = [
@@ -97,9 +100,10 @@ def domanda_catena_logica(rng):
     cond2_t = cond2.format(n=nome)
 
     def formula_domanda_e_verita(affermazione):
-        # Entrambe (antecedente_t -> cond1_t -> cond2_t) sono vere per
-        # costruzione: chiedere la negazione dà "no" senza fallacie, perché
-        # la negazione di una proposizione vera è falsa, punto logico solido.
+        # Both (antecedente_t -> cond1_t -> cond2_t) are true by
+        # construction: asking for the negation gives "no" with no
+        # fallacy, since the negation of a true proposition is false,
+        # solid logic.
         if rng.choice([True, False]):
             return f"è vero che {affermazione}?", "sì"
         return f"è vero che NON è il caso che {affermazione}?", "no"
@@ -141,7 +145,7 @@ def main():
     domande = genera()
     out = QUESTO_DIR / "benchmark_passi.json"
     out.write_text(json.dumps(domande, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Generate {len(domande)} domande a 2 passi -> {out}")
+    print(f"Generated {len(domande)} 2-step questions -> {out}")
 
 
 if __name__ == "__main__":

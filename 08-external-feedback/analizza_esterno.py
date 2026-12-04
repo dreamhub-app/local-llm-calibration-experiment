@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Analizza i risultati di verifica_esterna.py: la verifica esterna
-(Python che ricalcola l'espressione dichiarata dal modello) aiuta,
-e quanto costa rispetto al resampling di 07-control-loop/?
+"""Analyzes verifica_esterna.py's results: does external verification
+(Python recomputing the expression declared by the model) help, and
+how much does it cost compared to 07-control-loop/'s resampling?
 
-Metriche:
-- accuratezza greedy vs accuratezza dopo la correzione esterna (per passo).
-- della flag "incoerente" (python disaccorda col numero dichiarato dal
-  modello): precisione (quanti passi flaggati erano davvero sbagliati) e
-  richiamo (quanti passi davvero sbagliati sono stati flaggati).
-- correzioni nette (greedy sbagliato -> controllo corretto) vs regressioni
-  (greedy corretto -> controllo sbagliato, che non dovrebbe mai succedere
-  per costruzione: si corregge solo quando incoerente, e un passo coerente
-  con un'espressione sbagliata non viene mai toccato).
+Metrics:
+- greedy accuracy vs. accuracy after external correction (per step).
+- of the "incoherent" flag (Python disagrees with the number declared by
+  the model): precision (how many flagged steps were really wrong) and
+  recall (how many really-wrong steps were flagged).
+- net corrections (greedy wrong -> control correct) vs. regressions
+  (greedy correct -> control wrong, which should never happen by
+  construction: correction only happens when incoherent, and a coherent
+  step with a wrong expression is never touched).
 """
 import csv
 import sys
@@ -20,7 +20,7 @@ from pathlib import Path
 
 def main():
     if len(sys.argv) != 2:
-        print("uso: python3 analizza_esterno.py risultati_<etichetta>.csv")
+        print("usage: python3 analizza_esterno.py risultati_<etichetta>.csv")
         sys.exit(1)
     path = Path(sys.argv[1])
     with open(path, encoding="utf-8") as f:
@@ -30,7 +30,7 @@ def main():
     while f"passo{n_passi + 1}_risultato" in righe[0]:
         n_passi += 1
 
-    print(f"{len(righe)} domande, {n_passi} passi ciascuna.\n")
+    print(f"{len(righe)} questions, {n_passi} steps each.\n")
 
     for n in range(1, n_passi + 1):
         tot = flag_veri = flag_falsi = non_flag_sbagliati = 0
@@ -47,11 +47,11 @@ def main():
             controllo_corretti += c_ok
             flaggato = not coerente
             if flaggato and not g_ok:
-                flag_veri += 1          # flaggato ED era davvero sbagliato
+                flag_veri += 1          # flagged AND was really wrong
             if flaggato and g_ok:
-                flag_falsi += 1         # flaggato ma era giusto (falso allarme)
+                flag_falsi += 1         # flagged but was right (false alarm)
             if not flaggato and not g_ok:
-                non_flag_sbagliati += 1  # sbagliato ma NON flaggato (mancato)
+                non_flag_sbagliati += 1  # wrong but NOT flagged (missed)
             if not g_ok and c_ok:
                 correzioni += 1
             if g_ok and not c_ok:
@@ -61,14 +61,14 @@ def main():
         precisione = flag_veri / (flag_veri + flag_falsi) if (flag_veri + flag_falsi) else float("nan")
         richiamo = flag_veri / n_sbagliati_greedy if n_sbagliati_greedy else float("nan")
 
-        print(f"--- Passo {n} ({tot} valide) ---")
-        print(f"  accuratezza greedy:    {greedy_corretti}/{tot} = {greedy_corretti/tot:.1%}")
-        print(f"  accuratezza controllo: {controllo_corretti}/{tot} = {controllo_corretti/tot:.1%}")
-        print(f"  passi sbagliati (greedy): {n_sbagliati_greedy}")
-        print(f"  flag 'incoerente': {flag_veri} veri, {flag_falsi} falsi allarmi, "
-              f"{non_flag_sbagliati} sbagliati non flaggati")
-        print(f"  precisione flag: {precisione:.1%}  |  richiamo flag: {richiamo:.1%}")
-        print(f"  correzioni (sbagliato->giusto): {correzioni}  |  regressioni (giusto->sbagliato): {regressioni}\n")
+        print(f"--- Step {n} ({tot} valid) ---")
+        print(f"  greedy accuracy:  {greedy_corretti}/{tot} = {greedy_corretti/tot:.1%}")
+        print(f"  control accuracy: {controllo_corretti}/{tot} = {controllo_corretti/tot:.1%}")
+        print(f"  wrong steps (greedy): {n_sbagliati_greedy}")
+        print(f"  'incoherent' flag: {flag_veri} true, {flag_falsi} false alarms, "
+              f"{non_flag_sbagliati} wrong and unflagged")
+        print(f"  flag precision: {precisione:.1%}  |  flag recall: {richiamo:.1%}")
+        print(f"  corrections (wrong->right): {correzioni}  |  regressions (right->wrong): {regressioni}\n")
 
 
 if __name__ == "__main__":

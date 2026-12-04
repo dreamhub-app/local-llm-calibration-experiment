@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Via 2 della lista di prossimi passi in 09-meta-meta/README.md: forse una
-scala assoluta 0-100 comprime differenze reali che esistono ma sono piccole
-(il modello potrebbe "sapere" che si fida un po' più di un argomento che di
-un altro, senza che questo si traduca in numeri diversi su una scala 0-100,
-dove 85-95 sono percettivamente quasi equivalenti). Una scelta forzata a due
-alternative (quale dei due ti fidi di più?) può rivelare una preferenza
-relativa anche quando la scala assoluta non la mostra.
+"""Path 2 of the next-steps list in 09-meta-meta/README.md: maybe an
+absolute 0-100 scale compresses real differences that exist but are
+small (the model might "know" it trusts one topic a bit more than
+another, without that translating into different numbers on a 0-100
+scale, where 85-95 are perceptually almost equivalent). A forced
+two-way choice (which of the two do you trust more?) might reveal a
+relative preference even when the absolute scale doesn't show one.
 
-Nessuna nota di calibrazione iniettata qui -- questo e' il test "a freddo",
-analogo a meta_meta.py ma con un formato di domanda diverso, non una
-ripetizione del secondo giro (meta_meta_con_memoria.py).
+No calibration note injected here -- this is the "cold" test, the
+same spirit as meta_meta.py but with a different question format, not
+a repeat of the second round (meta_meta_con_memoria.py).
 
-Metodo: per ciascuna delle 15 coppie non ordinate dei 6 argomenti, N
-campioni a temperatura 0.7, alternando l'ordine A/B per campione per
-attenuare un bias di posizione. Il modello deve rispondere con il nome
-esatto di uno dei due argomenti presentati. Si tabula quante volte ciascun
-argomento "vince" sul totale dei confronti in cui appare, e si confronta
-l'ordinamento risultante con l'ordinamento reale per gap di calibrazione
-(gia' calcolato in analizza_meta_meta.py)."""
+Method: for each of the 15 unordered pairs of the 6 topics, N samples
+at temperature 0.7, alternating the A/B order per sample to dampen a
+position bias. The model must answer with the exact name of one of the
+two presented topics. Tabulates how often each topic "wins" out of all
+comparisons it appears in, and compares the resulting ranking with the
+real ranking by calibration gap (already computed in
+analizza_meta_meta.py)."""
 import argparse
 import csv
 import itertools
@@ -68,7 +68,7 @@ def chiedi_scelta(porta, cat_a, cat_b, temperature):
         return cat_a, testo
     if normalizza(cat_b) in norm and normalizza(cat_a) not in norm:
         return cat_b, testo
-    return None, testo  # ambiguo o non valido
+    return None, testo  # ambiguous or invalid
 
 
 def main():
@@ -77,10 +77,10 @@ def main():
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--n-campioni", type=int, default=4,
-                     help="Deve essere PARI per bilanciare esattamente l'ordine A/B (meta' e meta') -- "
-                          "col primo giro (3, dispari) l'argomento elencato per primo nella lista "
-                          "CATEGORIE ha ricevuto la posizione privilegiata 2 volte su 3 invece di 1,5, "
-                          "confondendo bias di posizione e preferenza reale.")
+                     help="Must be EVEN to exactly balance the A/B order (half and half) -- "
+                          "with the first round (3, odd) the topic listed first in the CATEGORIE "
+                          "list got the privileged position 2 times out of 3 instead of 1.5, "
+                          "confounding position bias with a real preference.")
     ap.add_argument("--temperatura", type=float, default=0.7)
     ap.add_argument("--output", default=None)
     args = ap.parse_args()
@@ -89,10 +89,10 @@ def main():
     log_path = QUESTO_DIR / f"server_scelta_forzata_{args.etichetta}.log"
 
     coppie = list(itertools.combinations(CATEGORIE, 2))
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. {args.n_campioni} campioni/coppia a temp={args.temperatura} "
-          f"su {len(coppie)} coppie ({len(CATEGORIE)} argomenti).\n")
+    print(f"Server ready. {args.n_campioni} samples/pair at temp={args.temperatura} "
+          f"over {len(coppie)} pairs ({len(CATEGORIE)} topics).\n")
 
     righe = []
     vittorie = defaultdict(int)
@@ -104,14 +104,14 @@ def main():
             print(f"[{cat_a} vs {cat_b}]")
             scelte = []
             for c in range(args.n_campioni):
-                # alterna l'ordine di presentazione per attenuare un bias di posizione
-                # (richiede n_campioni pari per un bilanciamento esatto 50/50)
+                # alternate presentation order to dampen a position bias
+                # (requires an even n_campioni for an exact 50/50 balance)
                 if c % 2 == 0:
                     primo, secondo = cat_a, cat_b
                 else:
                     primo, secondo = cat_b, cat_a
                 vincitore, testo = chiedi_scelta(args.porta, primo, secondo, args.temperatura)
-                print(f"    campione {c + 1} ({primo} vs {secondo}): {vincitore!r} (grezzo: {testo!r})")
+                print(f"    sample {c + 1} ({primo} vs {secondo}): {vincitore!r} (raw: {testo!r})")
                 if vincitore is not None:
                     scelte.append(vincitore)
                     vittorie[vincitore] += 1
@@ -129,11 +129,11 @@ def main():
             })
             print(f"    -> {cat_a}: {conteggio.get(cat_a, 0)} | {cat_b}: {conteggio.get(cat_b, 0)}\n")
     finally:
-        print("Spengo il modello...")
+        print("Shutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["argomento_a", "argomento_b", "modello", "n_campioni_validi",
@@ -142,19 +142,19 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
-    print("\nClassifica per tasso di vittoria (su tutti i confronti validi in cui l'argomento appare):")
+    print("\nRanking by win rate (over all valid comparisons the topic appears in):")
     for cat in CATEGORIE:
         n = confronti[cat]
         tasso = vittorie[cat] / n if n else float("nan")
-        print(f"  {cat:12s} vittorie={vittorie[cat]:2d}/{n:2d}  tasso={tasso:.2f}")
+        print(f"  {cat:12s} wins={vittorie[cat]:2d}/{n:2d}  rate={tasso:.2f}")
 
     tasso_primo = vittorie_primo / campioni_validi_totali if campioni_validi_totali else float("nan")
-    print(f"\nDiagnostica bias di posizione: l'argomento presentato PRIMO vince "
-          f"{vittorie_primo}/{campioni_validi_totali} = {tasso_primo:.2f} dei confronti validi "
-          f"(0,50 = nessun bias di posizione; >0,50 = il modello tende a scegliere il primo elencato "
-          f"indipendentemente dall'argomento).")
+    print(f"\nPosition-bias diagnostic: the topic presented FIRST wins "
+          f"{vittorie_primo}/{campioni_validi_totali} = {tasso_primo:.2f} of valid comparisons "
+          f"(0.50 = no position bias; >0.50 = the model tends to pick whichever is listed first "
+          f"regardless of the topic).")
 
 
 if __name__ == "__main__":

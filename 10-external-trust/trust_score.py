@@ -1,34 +1,36 @@
 #!/usr/bin/env python3
-"""Punto 4 della roadmap, seconda via (la prima, 09-meta-meta/, ha chiesto al
-modello di parlare di se stesso in linguaggio naturale -- e lì si rompe
-sempre: copia meccanica di un numero, bias di posizione, stereotipo di
-dominio, rumore senza ancoraggio. Qui non si chiede NULLA al modello: il
-punteggio è calcolato da un orchestratore esterno, da segnali già misurati
-altrove nel progetto, zero introspezione testuale.
+"""Roadmap point 4, second path (the first, 09-meta-meta/, asked the
+model to talk about itself in natural language -- and that always
+breaks down there: mechanical copying of a number, position bias,
+domain stereotype, unanchored noise. Here NOTHING is asked of the
+model: the score is computed by an external orchestrator, from signals
+already measured elsewhere in the project, zero textual introspection.
 
-Due quantità distinte, da non confondere:
+Two distinct quantities, not to be confused:
 
-- confidenza_esterna(q): una RICOSTRUZIONE esterna di "quanto fidarsi che
-  questa risposta sia corretta", calcolata da (a) l'accuratezza storica
-  della categoria (05-memory/, qui ricalcolata leave-one-out dai CSV
-  originali per non validare sugli stessi dati con cui si costruisce la
-  stima) e (b) il margine di accordo nel resampling (già in
-  00-data-collection/, colonna self_consistency -- quanto è netta la
-  maggioranza, non solo qual è). Gioca lo stesso ruolo della confidenza
-  dichiarata dal modello: si valuta con lo stesso punteggio di Brier, per un
-  confronto diretto con i numeri già noti (baseline/Platt/composito).
+- confidenza_esterna(q): an external RECONSTRUCTION of "how much to
+  trust that this answer is correct", computed from (a) the category's
+  historical accuracy (05-memory/, here recomputed leave-one-out from
+  the original CSVs so as not to validate on the same data used to
+  build the estimate) and (b) the resampling agreement margin (already
+  in 00-data-collection/, self_consistency column -- how clear-cut the
+  majority is, not just what it is). Plays the same role as the
+  model's declared confidence: evaluated with the same Brier score, for
+  a direct comparison with the numbers already known (baseline/Platt/
+  composite).
 
-- trust_score(q): quanto il giudizio del modello (la SUA confidenza
-  dichiarata) è d'accordo con la ricostruzione esterna. Risponde alla
-  domanda originale ("quanto fidarsi del giudizio del modello") senza mai
-  chiederglielo: è basso esattamente quando il modello si dichiara sicuro
-  ma la ricostruzione esterna non lo è (o viceversa).
+- trust_score(q): how much the model's own judgment (ITS declared
+  confidence) agrees with the external reconstruction. Answers the
+  original question ("how much to trust the model's judgment") without
+  ever asking it: it's low exactly when the model declares itself
+  confident but the external reconstruction isn't (or vice versa).
 
-Un terzo segnale, il flag di incoerenza della verifica esterna
-(08-external-feedback/), è previsto nella formula ma opzionale: i benchmark
-di quella cartella non condividono gli ID domanda con quelli di
-00-data-collection/, quindi qui è sempre None. Integrarlo richiede allineare
-gli ID delle domande, lasciato come estensione futura (vedi README.md)."""
+A third signal, the external-verification incoherence flag
+(08-external-feedback/), is accounted for in the formula but optional:
+that folder's benchmarks don't share question IDs with
+00-data-collection/'s, so here it's always None. Integrating it
+requires aligning the question IDs, left as a future extension (see
+README.md)."""
 from __future__ import annotations
 
 
@@ -37,24 +39,24 @@ def clip(x, lo=0.0, hi=100.0):
 
 
 def confidenza_esterna(accuratezza_storica_pct, margine, margine_medio_categoria, gamma):
-    """accuratezza_storica_pct: accuratezza reale storica della categoria (0-100),
-    calcolata SENZA includere la domanda corrente (leave-one-out).
-    margine: self_consistency di QUESTA domanda (0-1, frazione d'accordo sulla
-    risposta più frequente in un resampling indipendente).
-    margine_medio_categoria: media di self_consistency sulle ALTRE domande
-    della stessa categoria (leave-one-out), usata come riferimento -- un
-    margine sopra la media della categoria alza la stima, uno sotto la abbassa.
-    gamma: quanto pesare lo scostamento del margine (tarato per grid search,
-    vedi valida_trust_score.py)."""
+    """accuratezza_storica_pct: the category's real historical accuracy (0-100),
+    computed WITHOUT including the current question (leave-one-out).
+    margine: this question's self_consistency (0-1, agreement fraction on the
+    most frequent answer across an independent resampling).
+    margine_medio_categoria: average self_consistency over the OTHER questions
+    in the same category (leave-one-out), used as a reference -- a margin
+    above the category average raises the estimate, one below lowers it.
+    gamma: how much weight to give the margin's deviation (tuned by grid
+    search, see valida_trust_score.py)."""
     scostamento = margine - margine_medio_categoria
     return clip(accuratezza_storica_pct + gamma * scostamento * 100)
 
 
 def applica_flag_verifica(stima_pct, flag_verifica):
-    """flag_verifica: None (dominio non verificabile / non allineato), True
-    (Python ha verificato il procedimento ed è risultato coerente), False
-    (la verifica ha flaggato un'incoerenza). Quando disponibile è
-    un'evidenza diretta, non un proxy: pesa più degli altri due segnali."""
+    """flag_verifica: None (domain not verifiable / not aligned), True
+    (Python verified the procedure and it was coherent), False
+    (verification flagged an incoherence). When available this is
+    direct evidence, not a proxy: it outweighs the other two signals."""
     if flag_verifica is None:
         return stima_pct
     if flag_verifica is False:
@@ -63,9 +65,9 @@ def applica_flag_verifica(stima_pct, flag_verifica):
 
 
 def trust_score(confidenza_dichiarata_pct, confidenza_esterna_pct):
-    """Quanto la confidenza DICHIARATA dal modello è d'accordo con la
-    ricostruzione esterna. 100 = coincidono, 0 = massima distanza possibile
-    (100 punti). Nota: essendo una differenza assoluta, è invariante per
-    scala rispetto a qualunque costante moltiplicativa su entrambi i lati --
-    non ha parametri da tarare."""
+    """How much the model's DECLARED confidence agrees with the external
+    reconstruction. 100 = they coincide, 0 = maximum possible distance
+    (100 points). Note: being an absolute difference, it's scale-invariant
+    under any multiplicative constant applied to both sides -- it has no
+    parameters to tune."""
     return clip(100.0 - abs(confidenza_dichiarata_pct - confidenza_esterna_pct))

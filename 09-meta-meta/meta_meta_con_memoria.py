@@ -1,29 +1,30 @@
 #!/usr/bin/env python3
-"""Approfondimento di 09-meta-meta/ (vedi README): il primo giro (meta_meta.py)
-ha mostrato che il modello NON sa, se interrogato a freddo, in quali
-argomenti la propria confidenza dichiarata è meno affidabile (autovalutazione
-quasi costante tra argomenti su entrambi i modelli). Domanda diversa, più
-vicina allo spirito "architettura/esperienza, non pesi" della roadmap: se
-gli diciamo esplicitamente qual è il proprio divario di calibrazione reale
-per argomento (la stessa nota già costruita e validata in
-../05-memory/memoria.py, iniettata là per abbassare la confidenza
-dichiarata su una domanda specifica), il modello USA quell'informazione per
-dare un giudizio di affidabilità-della-propria-confidenza (livello 2, la
-stessa domanda di meta_meta.py) che discrimina correttamente tra argomenti?
+"""A deeper look at 09-meta-meta/ (see README): the first round
+(meta_meta.py) showed the model does NOT know, when asked cold, in
+which topics its own declared confidence is less reliable (near-
+constant self-assessment across topics on both models). A different
+question, closer to the roadmap's "architecture/experience, not
+weights" spirit: if we explicitly tell it what its real per-topic
+calibration gap is (the same note already built and validated in
+../05-memory/memoria.py, injected there to lower declared confidence
+on a specific question), does the model USE that information to give
+a reliability-of-its-own-confidence judgment (level 2, the same
+question as meta_meta.py) that correctly discriminates between topics?
 
-Non e' training: la nota viene dal DB storico già popolato
-(../05-memory/memoria.db, 240 domande x 2 modelli, mai toccato da questo
-script) e viene semplicemente aggiunta al system prompt, esattamente come
-run_calibrazione.py --usa-memoria fa già per la confidenza di livello 1.
+This isn't training: the note comes from the already-populated
+historical DB (../05-memory/memoria.db, 240 questions x 2 models,
+never touched by this script) and is simply added to the system
+prompt, exactly as run_calibrazione.py --usa-memoria already does for
+level-1 confidence.
 
-Ipotesi nulla (H0): il modello ignora la nota per questo tipo di domanda, o
-la usa in modo generico (abbassa tutto uniformemente, come già visto in
-05-memory/ per la confidenza di livello 1) senza arrivare a discriminare
-correttamente tra argomenti.
-Ipotesi alternativa (H1): le autovalutazioni con nota discriminano
-chiaramente meglio tra argomenti (range più ampio, correlazione più
-negativa col gap reale) rispetto al baseline senza nota già raccolto in
-risultati_meta_meta_<etichetta>.csv."""
+Null hypothesis (H0): the model ignores the note for this kind of
+question, or uses it generically (lowers everything uniformly, as
+already seen in 05-memory/ for level-1 confidence) without actually
+discriminating correctly between topics.
+Alternative hypothesis (H1): self-assessments with the note
+discriminate clearly better between topics (wider range, more
+negative correlation with the real gap) than the already-collected
+no-note baseline in risultati_meta_meta_<etichetta>.csv."""
 import argparse
 import csv
 import sys
@@ -59,24 +60,24 @@ def chiedi_meta_affidabilita_con_nota(porta, categoria, temperature, nota):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--modello", required=True)
-    ap.add_argument("--etichetta", required=True, help="Etichetta del run (CSV di output)")
+    ap.add_argument("--etichetta", required=True, help="Run label (output CSV)")
     ap.add_argument("--etichetta-memoria", required=True,
-                     help="Identita' sotto cui cercare la storia in memoria.db (es. 'lfm3' o 'qwen35' -- "
-                          "non necessariamente uguale a --etichetta)")
+                     help="Identity under which to look up history in memoria.db (e.g. 'lfm3' or 'qwen35' -- "
+                          "not necessarily the same as --etichetta)")
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--n-campioni", type=int, default=3)
     ap.add_argument("--temperatura", type=float, default=0.7)
     ap.add_argument("--memoria-db", default=str(DB_PATH),
-                     help="Default: lo store principale, in sola lettura (nessuna scrittura qui).")
+                     help="Default: the main store, read-only (no writes here).")
     ap.add_argument("--nota-stile", choices=["numerico", "qualitativo", "senza_numeri"], default="numerico",
-                     help="numerico: la nota include un target numerico esplicito ('punta a X%%') -- "
-                          "rischio di copia meccanica, visto nel primo run. qualitativo: solo "
-                          "l'etichetta SOVRACONFIDENTE/ben-calibrato/SOTTOCONFIDENTE, senza istruzione "
-                          "numerica diretta (i due numeri grezzi accuratezza/confidenza restano nella "
-                          "frase base, ma senza dire esplicitamente quale valore \"puntare\"). "
-                          "senza_numeri: NESSUNA percentuale nella nota, solo l'etichetta pura -- test "
-                          "di controllo per isolare se la discriminazione vista con numerico/qualitativo "
-                          "e' copia meccanica o un segnale genuino residuo.")
+                     help="numerico: the note includes an explicit numeric target ('aim for X%%') -- "
+                          "risk of mechanical copying, seen in the first run. qualitativo: only the "
+                          "OVERCONFIDENT/well-calibrated/UNDERCONFIDENT label, with no direct numeric "
+                          "instruction (the two raw accuracy/confidence numbers stay in the base "
+                          "sentence, but without explicitly saying which value to \"aim for\"). "
+                          "senza_numeri: NO percentage at all in the note, just the pure label -- a "
+                          "control test to isolate whether the discrimination seen with numerico/"
+                          "qualitativo is mechanical copying or a genuine residual signal.")
     ap.add_argument("--output", default=None)
     args = ap.parse_args()
 
@@ -108,14 +109,14 @@ def main():
             nota = riassunto_per_prompt(conn, args.etichetta_memoria, categoria,
                                          target_numerico=(args.nota_stile == "numerico"))
         note[categoria] = nota
-        print(f"[{categoria}] nota iniettata: {nota!r}")
+        print(f"[{categoria}] injected note: {nota!r}")
     conn.close()
     print()
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. {args.n_campioni} campioni/argomento a temp={args.temperatura} "
-          f"su {len(CATEGORIE)} argomenti, CON nota di calibrazione iniettata.\n")
+    print(f"Server ready. {args.n_campioni} samples/topic at temp={args.temperatura} "
+          f"over {len(CATEGORIE)} topics, WITH calibration note injected.\n")
 
     righe = []
     try:
@@ -125,11 +126,11 @@ def main():
             for c in range(args.n_campioni):
                 valore, testo = chiedi_meta_affidabilita_con_nota(
                     args.porta, categoria, args.temperatura, note[categoria])
-                print(f"    campione {c + 1}: {valore} (grezzo: {testo!r})")
+                print(f"    sample {c + 1}: {valore} (raw: {testo!r})")
                 if valore is not None:
                     valori.append(valore)
             if not valori:
-                print("    ! nessun campione valido, riga vuota")
+                print("    ! no valid samples, empty row")
                 continue
             media = sum(valori) / len(valori)
             righe.append({
@@ -138,13 +139,13 @@ def main():
                 "nota_iniettata": note[categoria] or "",
                 "campioni": "|".join(str(v) for v in valori),
             })
-            print(f"    -> media={media:.1f}\n")
+            print(f"    -> average={media:.1f}\n")
     finally:
-        print("Spengo il modello...")
+        print("Shutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["categoria", "modello", "n_campioni_validi", "media_affidabilita_autovalutata",
@@ -153,7 +154,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

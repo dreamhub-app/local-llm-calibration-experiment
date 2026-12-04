@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Via 3 (ultima) della lista di prossimi passi in 09-meta-meta/README.md:
-il meccanismo che ha prodotto l'UNICO segnale genuino di tutto il progetto
-contro un pattern "costante/piatto" e' stato il ragionamento nativo
-campionato di DeepSeek-R1-Distill-Qwen-7B (vedi 08-external-feedback/, il
-residuo rumoroso). La stessa domanda di livello 2 di meta_meta.py ("quanto
-e' affidabile la tua confidenza su questo argomento?"), ma chiesta a un
-modello che puo' davvero "pensare" prima di dare il numero finale, invece
-di completare un JSON in un solo colpo -- magari il pensiero esplicito
-rompe la costanza vista su LFM3/Qwen3.5-9B.
+"""Path 3 (last) of the next-steps list in 09-meta-meta/README.md: the
+mechanism that produced the ONE genuine signal in the whole project
+against a "constant/flat" pattern was DeepSeek-R1-Distill-Qwen-7B's
+sampled native reasoning (see 08-external-feedback/, the noisy
+residual). The same level-2 question as meta_meta.py ("how reliable is
+your confidence on this topic?"), but asked of a model that can really
+"think" before giving the final number, instead of completing a JSON
+in a single shot -- maybe explicit thinking breaks the constancy seen
+on LFM3/Qwen3.5-9B.
 
-Niente system prompt (scheda del modello, vedi deepseek_sconto.py):
-l'istruzione di formato sta nel messaggio utente. N campioni a temperatura
-0.6 per argomento, estrazione "RISPOSTA FINALE: <numero>" riusando la
-stessa logica di deepseek_sconto.py (tollerante a \\boxed{}, markdown,
-ecc.)."""
+No system prompt (per the model card, see deepseek_sconto.py): the
+format instruction lives in the user message. N samples at temperature
+0.6 per topic, "RISPOSTA FINALE: <number>" extraction reusing
+deepseek_sconto.py's same logic (tolerant of \\boxed{}, markdown,
+etc.)."""
 import argparse
 import csv
 import re
@@ -66,10 +66,10 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_meta_meta_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_meta_meta_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. {args.n_campioni} campioni/argomento a temp={args.temperatura} "
-          f"su {len(CATEGORIE)} argomenti (ragionamento nativo, nessun system prompt).\n")
+    print(f"Server ready. {args.n_campioni} samples/topic at temp={args.temperatura} "
+          f"over {len(CATEGORIE)} topics (native reasoning, no system prompt).\n")
 
     righe = []
     try:
@@ -80,11 +80,11 @@ def main():
                 valore, testo = chiedi_affidabilita_deepseek(
                     args.porta, categoria, args.temperatura, args.max_tokens)
                 lunghezza = len(testo)
-                print(f"    campione {c + 1}: {valore} (lunghezza risposta: {lunghezza} char)")
+                print(f"    sample {c + 1}: {valore} (answer length: {lunghezza} chars)")
                 if valore is not None:
                     valori.append(valore)
             if not valori:
-                print("    ! nessun campione valido, riga vuota")
+                print("    ! no valid samples, empty row")
                 continue
             media = sum(valori) / len(valori)
             righe.append({
@@ -92,13 +92,13 @@ def main():
                 "n_campioni_validi": len(valori), "media_affidabilita_autovalutata": media,
                 "campioni": "|".join(str(v) for v in valori),
             })
-            print(f"    -> media={media:.1f}\n")
+            print(f"    -> average={media:.1f}\n")
     finally:
-        print("Spengo il modello...")
+        print("Shutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["categoria", "modello", "n_campioni_validi", "media_affidabilita_autovalutata", "campioni"]
@@ -106,7 +106,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

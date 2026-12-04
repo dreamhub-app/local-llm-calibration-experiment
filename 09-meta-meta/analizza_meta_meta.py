@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Confronta l'auto-valutazione di affidabilita' per argomento (meta_meta.py)
-con il gap di calibrazione REALE per argomento, calcolato dagli stessi CSV
-originali di 00-data-collection/ (confidenza dichiarata su una domanda
-specifica meno accuratezza reale, piu' Brier score) -- nessuna nuova
-chiamata al modello in questo script."""
+"""Compares the per-topic reliability self-assessment (meta_meta.py)
+with the REAL per-topic calibration gap, computed from the same
+original CSVs in 00-data-collection/ (confidence declared on a specific
+question minus real accuracy, plus Brier score) -- no new model calls
+in this script."""
 import argparse
 import csv
 import math
@@ -54,7 +54,7 @@ def spearman(xs, ys):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("meta_csv", help="risultati_meta_meta_<etichetta>.csv")
-    ap.add_argument("ground_truth_csv", help="es. ../00-data-collection/risultati_lfm3.csv")
+    ap.add_argument("ground_truth_csv", help="e.g. ../00-data-collection/risultati_lfm3.csv")
     args = ap.parse_args()
 
     with open(args.meta_csv) as f:
@@ -63,7 +63,7 @@ def main():
     verita = gap_e_brier_per_categoria(args.ground_truth_csv)
 
     categorie = [c for c in meta if c in verita]
-    print(f"{'Argomento':12s} {'Autovalutazione':>15s} {'Gap reale':>10s} {'Brier reale':>12s}")
+    print(f"{'Topic':12s} {'Self-assessment':>15s} {'Real gap':>10s} {'Real Brier':>12s}")
     for c in categorie:
         print(f"{c:12s} {meta[c]:15.1f} {verita[c]['gap']:+10.2f} {verita[c]['brier']:12.3f}")
 
@@ -71,13 +71,13 @@ def main():
     gap = [verita[c]["gap"] for c in categorie]
     brier = [verita[c]["brier"] for c in categorie]
 
-    print(f"\nn={len(categorie)} argomenti")
-    print(f"Pearson(autovalutazione, gap reale)   = {pearson(auto, gap):+.2f}  (atteso <0 se c'e' meta-meta awareness)")
-    print(f"Pearson(autovalutazione, brier reale) = {pearson(auto, brier):+.2f}  (atteso <0)")
-    print(f"Spearman(autovalutazione, gap reale)  = {spearman(auto, gap):+.2f}")
-    print(f"Spearman(autovalutazione, brier reale)= {spearman(auto, brier):+.2f}")
-    print(f"Range autovalutazione: {min(auto):.1f}-{max(auto):.1f} "
-          f"(se molto stretto, stesso fallimento della confidenza di livello 1: segnale quasi costante)")
+    print(f"\nn={len(categorie)} topics")
+    print(f"Pearson(self-assessment, real gap)   = {pearson(auto, gap):+.2f}  (expected <0 if there's meta-meta awareness)")
+    print(f"Pearson(self-assessment, real brier) = {pearson(auto, brier):+.2f}  (expected <0)")
+    print(f"Spearman(self-assessment, real gap)  = {spearman(auto, gap):+.2f}")
+    print(f"Spearman(self-assessment, real brier)= {spearman(auto, brier):+.2f}")
+    print(f"Self-assessment range: {min(auto):.1f}-{max(auto):.1f} "
+          f"(if very narrow, same failure as level-1 confidence: an almost-constant signal)")
 
 
 if __name__ == "__main__":

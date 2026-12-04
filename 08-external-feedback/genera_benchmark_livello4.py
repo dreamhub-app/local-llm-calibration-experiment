@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Benchmark "livello 4": stesso spirito di
-06-granular-introspection/genera_benchmark_difficile.py (acquisto/velocità,
-pura esecuzione aritmetica, NESSUNA trappola concettuale), ma scalato ancora:
-moltiplicazioni a 3 cifre per 2 cifre invece di 2 per 2. Motivazione (vedi
-README di 08-external-feedback/, sezione "Prossimi passi"): su 2 cifre per 2
-cifre sia LFM3 sia Qwen3.5-4B erano quasi al soffitto una volta chiesta
-l'espressione (73-100%) — qui si cerca un compito dove restino errori di
-ESECUZIONE anche su un modello medio/forte (Qwen3.5-4B, e stavolta anche
-Qwen3.5-9B come controllo "forte").
+""""Level 4" benchmark: same spirit as
+06-granular-introspection/genera_benchmark_difficile.py (purchase/speed,
+pure arithmetic execution, NO conceptual trap), but scaled up further:
+3-digit by 2-digit multiplications instead of 2 by 2. Motivation (see
+08-external-feedback/'s README, "Next steps" section): on 2-digit by 2-
+digit, both LFM3 and Qwen3.5-4B were nearly at ceiling once the
+expression was requested (73-100%) -- here the goal is a task where
+EXECUTION errors remain even for a medium/strong model (Qwen3.5-4B, and
+this time also Qwen3.5-9B as a "strong" control).
 
-Verità di base calcolata in Python, mai scritta a mano."""
+Ground truth computed in Python, never written by hand."""
 import json
 import random
 from pathlib import Path
@@ -66,7 +66,7 @@ def main():
         })
     out = QUESTO_DIR / "benchmark_livello4.json"
     out.write_text(json.dumps(domande, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Generate {len(domande)} domande (acquisto/velocità, 3x2 cifre) -> {out}")
+    print(f"Generated {len(domande)} questions (purchase/speed, 3x2 digits) -> {out}")
 
 
 if __name__ == "__main__":

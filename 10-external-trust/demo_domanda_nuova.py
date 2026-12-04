@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Prova end-to-end: una domanda NUOVA (mai vista prima, non nel benchmark
-originale), risposta vera dal modello acceso su llama-server, trust-score
-calcolato dal DB live di 05-memory/, poi la nuova risposta viene
-registrata nello stesso DB -- il ciclo operativo completo, non solo una
-validazione retrospettiva sui CSV."""
+"""End-to-end test: a NEW question (never seen before, not in the
+original benchmark), a real answer from the model running on
+llama-server, a trust score computed from 05-memory/'s live DB, then
+the new answer gets registered in that same DB -- the full operational
+cycle, not just a retrospective validation on the CSVs."""
 import sys
 from pathlib import Path
 
@@ -31,9 +31,9 @@ def main():
     log_path = QUESTO_DIR / "server_demo_trust_live.log"
     conn = connetti()
 
-    print(f"Storico PRIMA (DB live, {ETICHETTA}/{CATEGORIA}): {statistiche_estese(conn, ETICHETTA, CATEGORIA)}")
+    print(f"History BEFORE (live DB, {ETICHETTA}/{CATEGORIA}): {statistiche_estese(conn, ETICHETTA, CATEGORIA)}")
 
-    print(f"Avvio {MODELLO_PATH.name} sulla porta {PORTA}...")
+    print(f"Starting {MODELLO_PATH.name} on port {PORTA}...")
     proc = avvia_server(MODELLO_PATH, PORTA, log_path)
     try:
         testo_terse, _ = chiedi_risposta_terse(PORTA, DOMANDA, temperature=0.0, logprobs=False)
@@ -42,23 +42,23 @@ def main():
         margine = self_consistency(PORTA, DOMANDA, n=5)
     finally:
         ferma_server(proc)
-        print("Server fermato.")
+        print("Server stopped.")
 
-    print(f"\nDomanda: {DOMANDA}")
-    print(f"Risposta terse del modello: {testo_terse!r} -> corretto={corretto}")
-    print(f"Confidenza dichiarata: {confidenza}")
-    print(f"Margine di accordo (self-consistency, 5 campioni): {margine}")
+    print(f"\nQuestion: {DOMANDA}")
+    print(f"Model's terse answer: {testo_terse!r} -> correct={corretto}")
+    print(f"Declared confidence: {confidenza}")
+    print(f"Agreement margin (self-consistency, 5 samples): {margine}")
 
     esito = valuta_domanda_live(conn, ETICHETTA, CATEGORIA, confidenza, margine, gamma=0.3)
-    print(f"\nconfidenza_esterna (dal DB live, storico {ETICHETTA}/{CATEGORIA}): {esito['confidenza_esterna']:.1f}")
-    print(f"trust_score (accordo dichiarata<->esterna): {esito['trust_score']:.1f}")
-    print(f"(n storico usato per questa stima: {esito['n_storico']})")
+    print(f"\nconfidenza_esterna (from the live DB, {ETICHETTA}/{CATEGORIA} history): {esito['confidenza_esterna']:.1f}")
+    print(f"trust_score (declared<->external agreement): {esito['trust_score']:.1f}")
+    print(f"(historical n used for this estimate: {esito['n_storico']})")
 
     registra_risposta(conn, ETICHETTA, DOMANDA_ID, CATEGORIA, corretto,
                        confidenza_dichiarata=confidenza, self_consistency=margine)
     conn.commit()
-    print(f"\nRegistrata in memoria.db come ({ETICHETTA}, {DOMANDA_ID}).")
-    print(f"Storico DOPO: {statistiche_estese(conn, ETICHETTA, CATEGORIA)}")
+    print(f"\nRegistered in memoria.db as ({ETICHETTA}, {DOMANDA_ID}).")
+    print(f"History AFTER: {statistiche_estese(conn, ETICHETTA, CATEGORIA)}")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Analizza risultati_livello4_<etichetta>.csv (livello4_esecuzione.py):
-tabella a 4 livelli (vedi README) sul benchmark più difficile (moltiplicazioni
-3x2 cifre, pura esecuzione), per passo finale (passo 2) e passo 1. Oltre
-all'accuratezza per livello, riporta precisione/richiamo del flag
-"incoerente" e correzioni/regressioni del livello 3 sul livello 2, come in
-analizza_esterno.py.
+"""Analyzes risultati_livello4_<etichetta>.csv (livello4_esecuzione.py):
+a 4-level table (see README) on the harder benchmark (3x2-digit
+multiplications, pure execution), for the final step (step 2) and step
+1. Besides per-level accuracy, reports precision/recall of the
+"incoherent" flag and level-3-over-level-2 corrections/regressions, as
+in analizza_esterno.py.
 """
 import csv
 import sys
@@ -13,23 +13,23 @@ from pathlib import Path
 
 def main():
     if len(sys.argv) != 2:
-        print("uso: python3 analizza_livello4.py risultati_livello4_<etichetta>.csv")
+        print("usage: python3 analizza_livello4.py risultati_livello4_<etichetta>.csv")
         sys.exit(1)
     path = Path(sys.argv[1])
     with open(path, encoding="utf-8") as f:
         righe = list(csv.DictReader(f))
 
     tot = len(righe)
-    print(f"{path.name}: {tot} domande.\n")
+    print(f"{path.name}: {tot} questions.\n")
 
     liv0_ok = sum(1 for r in righe if r["livello0_corretto"] == "1")
-    print(f"Livello 0 (risposta libera, non strutturata): {liv0_ok}/{tot} = {liv0_ok/tot:.1%}")
+    print(f"Level 0 (free, unstructured answer): {liv0_ok}/{tot} = {liv0_ok/tot:.1%}")
 
     for n in (1, 2):
         ok = sum(1 for r in righe if r.get(f"livello1_passo{n}_corretto") == "1")
         validi = sum(1 for r in righe if r.get(f"livello1_passo{n}_corretto") != "")
-        print(f"Livello 1 (JSON 2 passi, solo risultato), passo {n}: {ok}/{validi} = {ok/validi:.1%}" if validi else
-              f"Livello 1, passo {n}: nessun dato valido")
+        print(f"Level 1 (2-step JSON, result only), step {n}: {ok}/{validi} = {ok/validi:.1%}" if validi else
+              f"Level 1, step {n}: no valid data")
 
     for n in (1, 2):
         tot_n = flag_veri = flag_falsi = non_flag_sbagliati = 0
@@ -56,20 +56,20 @@ def main():
                 regressioni += 1
 
         if tot_n == 0:
-            print(f"\nPasso {n}: nessun dato valido")
+            print(f"\nStep {n}: no valid data")
             continue
         n_sbagliati_l2 = tot_n - liv2_ok
         precisione = flag_veri / (flag_veri + flag_falsi) if (flag_veri + flag_falsi) else float("nan")
         richiamo = flag_veri / n_sbagliati_l2 if n_sbagliati_l2 else float("nan")
 
-        print(f"\n--- Passo {n} ({tot_n} valide) ---")
-        print(f"  livello 2 (JSON+espressione, MAI verificata): {liv2_ok}/{tot_n} = {liv2_ok/tot_n:.1%}")
-        print(f"  livello 3 (+ verifica esterna Python):        {liv3_ok}/{tot_n} = {liv3_ok/tot_n:.1%}")
-        print(f"  flag 'incoerente': {flag_veri} veri, {flag_falsi} falsi allarmi, "
-              f"{non_flag_sbagliati} sbagliati non flaggati")
-        print(f"  precisione flag: {precisione:.1%}  |  richiamo flag: {richiamo:.1%}")
-        print(f"  correzioni (liv2 sbagliato->liv3 giusto): {correzioni}  |  "
-              f"regressioni (liv2 giusto->liv3 sbagliato): {regressioni}")
+        print(f"\n--- Step {n} ({tot_n} valid) ---")
+        print(f"  level 2 (JSON+expression, NEVER verified): {liv2_ok}/{tot_n} = {liv2_ok/tot_n:.1%}")
+        print(f"  level 3 (+ external Python verification):  {liv3_ok}/{tot_n} = {liv3_ok/tot_n:.1%}")
+        print(f"  'incoherent' flag: {flag_veri} true, {flag_falsi} false alarms, "
+              f"{non_flag_sbagliati} wrong and unflagged")
+        print(f"  flag precision: {precisione:.1%}  |  flag recall: {richiamo:.1%}")
+        print(f"  corrections (lvl2 wrong->lvl3 right): {correzioni}  |  "
+              f"regressions (lvl2 right->lvl3 wrong): {regressioni}")
 
 
 if __name__ == "__main__":

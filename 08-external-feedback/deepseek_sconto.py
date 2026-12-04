@@ -1,37 +1,39 @@
 #!/usr/bin/env python3
-"""Continuazione della ricerca di un residuo "coerente ma sbagliato"
-RUMOROSO (vedi README, sezione "Cercare un residuo rumoroso" e "Una trappola
-diversa"): su LFM3, sia scalando i numeri di "sconto" sia cambiando trappola
-("margine") il risultato è stato o sistematico o assente, mai rumoroso.
-Ipotesi rimasta: la causa non è la trappola ma il MECCANISMO DI GENERAZIONE
--- LFM3 risponde in un solo turno JSON a temperatura 0 (per la risposta
-"terse") o 0.8 (per il resampling), senza mai esplorare davvero un
-procedimento alternativo: l'euristica sbagliata, una volta attivata, è
-sempre la stessa. Un modello con RAGIONAMENTO NATIVO (catena di pensiero
-campionata a temperatura non nulla, non solo il risultato finale) potrebbe
-invece "cambiare idea" tra un campione e l'altro -- disaccordo genuino,
-non solo rumore sulla cifra finale.
+"""Continuation of the search for a NOISY "coherent but wrong" residual
+(see README, "Hunting for a noisy residual" and "A different trap"
+sections): on LFM3, both scaling up "sconto"'s numbers and switching
+trap ("margine") gave a result that was either systematic or absent,
+never noisy. Remaining hypothesis: the cause isn't the trap but the
+GENERATION MECHANISM -- LFM3 answers in a single JSON turn at
+temperature 0 (for the "terse" answer) or 0.8 (for resampling), never
+really exploring an alternative procedure: the wrong heuristic, once
+triggered, is always the same. A model with NATIVE REASONING (a chain
+of thought sampled at non-zero temperature, not just the final result)
+might instead "change its mind" between samples -- genuine
+disagreement, not just noise on the final digit.
 
-DeepSeek-R1-Distill-Qwen-7B (vedi memoria calibrazione-llm e CLAUDE.md,
-mai integrato finora) è il candidato: la sua scheda modello richiede
-ESPLICITAMENTE di non usare un system prompt (tutto nel messaggio utente) e
-di campionare a temperatura 0.5-0.7, non 0.0 -- incompatibile con la
-pipeline a system-prompt di run_calibrazione.py/verifica_esterna.py, quindi
-serve uno script dedicato invece di adattare quelli esistenti.
+DeepSeek-R1-Distill-Qwen-7B (see the calibrazione-llm memory and
+CLAUDE.md, never integrated until now) is the candidate: its model
+card EXPLICITLY requires no system prompt (everything in the user
+message) and sampling at temperature 0.5-0.7, not 0.0 -- incompatible
+with run_calibrazione.py/verifica_esterna.py's system-prompt pipeline,
+so a dedicated script is needed instead of adapting the existing ones.
 
-Pipeline (sulla stessa trappola "sconto" a numeri grandi già usata su LFM3,
-benchmark_sconto_difficile.json, per confronto diretto):
-  - nessun system prompt: l'istruzione di formato (scrivere una riga finale
-    "RISPOSTA FINALE: <numero>", per poterla estrarre senza vincolare il
-    <think> del modello) sta nel messaggio utente, non in un system message.
-  - N campioni a temperatura 0.6 (centro della scheda 0.5-0.7), non un
-    singolo giro greedy -- qui la domanda è proprio quanto i campioni
-    concordano tra loro, non "qual è la risposta".
-  - estrazione: si cerca "RISPOSTA FINALE: <numero>"; se assente (il modello
-    non ha seguito il formato, cosa comune coi modelli a ragionamento
-    libero), si ricade su estrai_risposta_finale() di run_calibrazione.py
-    (stessa logica già usata altrove nel progetto per testo con </think>
-    non del tutto isolato dalla risposta)."""
+Pipeline (on the same big-number "sconto" trap already used on LFM3,
+benchmark_sconto_difficile.json, for a direct comparison):
+  - no system prompt: the format instruction (write a final line
+    "RISPOSTA FINALE: <number>", so it can be extracted without
+    constraining the model's <think>) lives in the user message, not
+    in a system message.
+  - N samples at temperature 0.6 (the center of the 0.5-0.7 card), not
+    a single greedy pass -- here the question is exactly how much the
+    samples agree with each other, not "what is the answer".
+  - extraction: looks for "RISPOSTA FINALE: <number>"; if absent (the
+    model didn't follow the format, common with free-reasoning
+    models), falls back to run_calibrazione.py's
+    estrai_risposta_finale() (the same logic already used elsewhere in
+    the project for text where </think> isn't fully isolated from the
+    answer)."""
 import argparse
 import csv
 import json
@@ -56,9 +58,10 @@ ISTRUZIONE_FORMATO = (
 
 
 def estrai_numero_finale(testo):
-    """Cerca "RISPOSTA FINALE" e prende il primo numero che segue, tollerando
-    il modo in cui DeepSeek spesso lo avvolge (LaTeX "\\boxed{18}", markdown
-    **18**, ecc.) invece di scriverlo nudo come richiesto."""
+    """Looks for "RISPOSTA FINALE" and takes the first number that
+    follows, tolerating the way DeepSeek often wraps it (LaTeX
+    "\\boxed{18}", markdown **18**, etc.) instead of writing it bare as
+    requested."""
     testo = (testo or "").strip()
     if "</think>" in testo:
         dopo_think = testo.rsplit("</think>", 1)[-1].strip()
@@ -84,7 +87,7 @@ def chiedi_campione(porta, domanda, temperature, max_tokens):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark",
@@ -94,16 +97,16 @@ def main():
     ap.add_argument("--temperatura", type=float, default=0.6)
     ap.add_argument("--max-tokens", type=int, default=1536)
     ap.add_argument("--limite", type=int, default=None,
-                     help="Usa solo le prime N domande del benchmark invece di tutte -- utile per "
-                          "modelli/configurazioni con ragionamento molto più lento (es. Qwen3.5 con "
-                          "--reasoning on, 40-90s/campione contro i 6-10s di DeepSeek).")
+                     help="Use only the first N benchmark questions instead of all of them -- useful "
+                          "for models/configs with much slower reasoning (e.g. Qwen3.5 with "
+                          "--reasoning on, 40-90s/sample vs. DeepSeek's 6-10s).")
     ap.add_argument("--flag-override", default=None,
-                     help="Flag espliciti per llama-server, come UNA stringa (verrà divisa con "
-                          "shlex.split -- argparse con nargs='*' non gestisce bene valori che iniziano "
-                          "con '-'), al posto della scelta automatica in base al nome del modello "
-                          "(FLAG_PER_MODELLO in run_calibrazione.py). Serve per generalizzare questo "
-                          "stesso esperimento di resampling-su-CoT ad altri modelli che di norma "
-                          "girerebbero con il pensiero nativo disattivato, es. Qwen3.5: "
+                     help="Explicit flags for llama-server, as ONE string (will be split with "
+                          "shlex.split -- argparse with nargs='*' doesn't handle values starting "
+                          "with '-' well), in place of the automatic choice based on the model's "
+                          "name (FLAG_PER_MODELLO in run_calibrazione.py). Used to generalize this "
+                          "same resampling-on-CoT experiment to other models that would normally "
+                          "run with native reasoning disabled, e.g. Qwen3.5: "
                           "--flag-override \"-ngl 99 -c 8192 -t 2 -fa on --reasoning on\"")
     args = ap.parse_args()
     flag_override = shlex.split(args.flag_override) if args.flag_override else None
@@ -114,16 +117,16 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_deepseek_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_deepseek_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path, flag_override=flag_override)
-    print(f"Server pronto. {args.n_campioni} campioni/domanda a temp={args.temperatura} "
-          f"su {len(domande)} domande.\n")
+    print(f"Server ready. {args.n_campioni} samples/question at temp={args.temperatura} "
+          f"over {len(domande)} questions.\n")
 
     righe = []
     try:
         for i, item in enumerate(domande, 1):
             domanda = item["domanda"]
-            atteso = item["passi_attesi"][-1]  # il "risparmio", la trappola
+            atteso = item["passi_attesi"][-1]  # the "savings", the trap
             print(f"[{i}/{len(domande)}] {domanda}")
             campioni_norm, campioni_corretti = [], []
             errori_rete = 0
@@ -132,18 +135,18 @@ def main():
                     numero, testo_grezzo = chiedi_campione(
                         args.porta, domanda, args.temperatura, args.max_tokens)
                 except requests.RequestException as e:
-                    print(f"    ! errore di rete campione {c + 1}: {e}")
+                    print(f"    ! network error on sample {c + 1}: {e}")
                     errori_rete += 1
                     continue
                 corretto = risposta_corretta(numero, atteso) if numero else False
                 campioni_norm.append(normalizza(numero or ""))
                 campioni_corretti.append(int(corretto))
-                troncato = "...[troncato]" if len(testo_grezzo) >= args.max_tokens * 3 else ""
-                print(f"    campione {c + 1}: '{numero}' | corretto={corretto} "
-                      f"(lunghezza risposta grezza: {len(testo_grezzo)} char{troncato})")
+                troncato = "...[truncated]" if len(testo_grezzo) >= args.max_tokens * 3 else ""
+                print(f"    sample {c + 1}: '{numero}' | correct={corretto} "
+                      f"(raw answer length: {len(testo_grezzo)} chars{troncato})")
 
             if not campioni_norm:
-                print("    ! nessun campione valido, riga vuota")
+                print("    ! no valid samples, empty row")
                 continue
 
             valore_maggioranza, freq = Counter(campioni_norm).most_common(1)[0]
@@ -157,15 +160,15 @@ def main():
                 "valore_maggioranza": valore_maggioranza, "accordo": accordo,
                 "campioni": "|".join(campioni_norm),
             }
-            print(f"    -> {n_corretti}/{len(campioni_norm)} corretti | "
-                  f"maggioranza='{valore_maggioranza}' (accordo={accordo:.2f})")
+            print(f"    -> {n_corretti}/{len(campioni_norm)} correct | "
+                  f"majority='{valore_maggioranza}' (agreement={accordo:.2f})")
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["id", "categoria", "domanda", "modello", "atteso", "n_campioni_validi",
@@ -174,7 +177,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

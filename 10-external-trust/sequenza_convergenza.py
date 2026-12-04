@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Fa girare benchmark_sequenza.json (20 domande NUOVE di Matematica, mai
-viste da LFM3) una dopo l'altra sullo stesso server acceso una sola volta,
-registrando ogni risposta nel DB live di 05-memory/ SUBITO dopo averla
-valutata (cosi' la domanda successiva vede uno storico già aggiornato).
-Serve a rispondere a due domande:
+"""Runs benchmark_sequenza.json (20 NEW Matematica questions, never seen
+by LFM3) one after another on the same server, started only once,
+registering each answer in 05-memory/'s live DB IMMEDIATELY after
+evaluating it (so the next question sees an already-updated history).
+Answers two questions:
 
-1. (questo script + analizza_convergenza.py) lo storico che si
-   auto-aggiorna fa CONVERGERE la stima di accuratezza nel tempo, o resta
-   rumorosa?
-2. (questo script + analizza_intervento.py) un trust-score basso può
-   davvero CAMBIARE il comportamento (non solo osservarlo)? Per questo
-   serve sapere non solo il margine di accordo ma anche QUALE risposta ha
-   vinto il resampling -- self_consistency() di 00-data-collection/
-   run_calibrazione.py ritorna solo il margine, qui si reimplica localmente
-   lo stesso resampling per avere anche la risposta vincente, senza
-   modificare quel file condiviso.
+1. (this script + analizza_convergenza.py) does the self-updating
+   history make the accuracy estimate CONVERGE over time, or does it
+   stay noisy?
+2. (this script + analizza_intervento.py) can a low trust score really
+   CHANGE behavior (not just observe it)? For this we need to know not
+   just the agreement margin but also WHICH answer won the resampling
+   -- self_consistency() in 00-data-collection/run_calibrazione.py only
+   returns the margin, so the same resampling is reimplemented locally
+   here to also get the winning answer, without modifying that shared
+   file.
 
-Un solo avvio di llama-server per tutte e 20 le domande (7 chiamate/
-domanda: 1 terse + 1 confidenza + 5 resampling = 140 chiamate totali)."""
+A single llama-server startup for all 20 questions (7 calls/question:
+1 terse + 1 confidence + 5 resampling = 140 total calls)."""
 import csv
 import json
 import sys
@@ -58,7 +58,7 @@ def main():
     conn = connetti()
     log_path = QUESTO_DIR / "server_sequenza_convergenza.log"
 
-    print(f"Avvio {MODELLO_PATH.name} sulla porta {PORTA} per {len(domande)} domande...")
+    print(f"Starting {MODELLO_PATH.name} on port {PORTA} for {len(domande)} questions...")
     proc = avvia_server(MODELLO_PATH, PORTA, log_path)
     righe = []
     try:
@@ -92,18 +92,18 @@ def main():
                 "confidenza_esterna": ce, "trust_score": ts,
             }
             righe.append(riga)
-            print(f"[{i:2d}/20] {q['id']}: corretto={corretto} conf={confidenza} margine={margine:.2f} "
-                  f"trust={ts if ts is None else round(ts, 1)} (storico prima: n={n_storico}, acc={acc_storica})")
+            print(f"[{i:2d}/20] {q['id']}: correct={corretto} conf={confidenza} margin={margine:.2f} "
+                  f"trust={ts if ts is None else round(ts, 1)} (history before: n={n_storico}, acc={acc_storica})")
     finally:
         ferma_server(proc)
-        print("Server fermato.")
+        print("Server stopped.")
 
     out_path = QUESTO_DIR / "risultati_sequenza_convergenza.csv"
     with open(out_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(righe[0].keys()))
         w.writeheader()
         w.writerows(righe)
-    print(f"\nSalvato: {out_path}")
+    print(f"\nSaved: {out_path}")
 
 
 if __name__ == "__main__":

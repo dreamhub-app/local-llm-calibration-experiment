@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""Analisi POST-HOC (nessuna nuova chiamata al modello) che prova un
-possibile fix per il "tipo B" del residuo isolato in propaga_livello4.py:
-casi dove il passo 2 è incoerente non perché un numero è stato ricopiato
-male (tipo A, risolto dalla propagazione), ma perché l'espressione OMETTE
-un'intera operazione -- usa una quantità grezza del problema (es. "222",
-il numero di lotti) al posto del prodotto già calcolato al passo 1 (es.
+"""POST-HOC analysis (no new model calls) trying a possible fix for
+"type B" of the residual isolated in propaga_livello4.py: cases where
+step 2 is incoherent not because a number was miscopied (type A, fixed
+by propagation), but because the expression OMITS an entire operation
+-- it uses a raw quantity from the problem (e.g. "222", the number of
+lots) in place of the product already computed in step 1 (e.g.
 "7326").
 
-Idea: se il valore CORRETTO del passo 1 non appare da nessuna parte
-nell'espressione del passo 2, e invece vi appare -- come termine isolato,
-non moltiplicato -- uno dei numeri grezzi della domanda (diverso dal valore
-del passo 1), è plausibile che quel numero sia un surrogato sbagliato del
-valore del passo 1. Si prova a sostituirlo e si ri-valuta.
+Idea: if step 1's CORRECT value doesn't appear anywhere in step 2's
+expression, and instead one of the question's raw numbers (other than
+step 1's value) appears there -- as an isolated, non-multiplied term --
+it's plausible that number is a wrong surrogate for step 1's value.
+It's substituted and re-evaluated as a trial.
 
-A differenza della propagazione (tipo A, dove si sa con certezza qual è il
-valore giusto perché è lo stesso identico numero dichiarato al passo 1,
-solo non riportato correttamente), qui si EURISTICA: si assume che il
-modello intendesse usare il risultato del passo 1 ma abbia scritto invece
-uno degli input grezzi della domanda. Va quindi testata onestamente per
-regressioni su TUTTE le domande, non solo sui casi residui già noti.
+Unlike propagation (type A, where the right value is known for certain
+because it's the exact same number declared at step 1, just not
+reported correctly), here it's a HEURISTIC: it assumes the model meant
+to use step 1's result but wrote one of the question's raw inputs
+instead. It therefore needs to be tested honestly for regressions on
+ALL questions, not just the already-known residual cases.
 """
 import ast
 import csv
@@ -40,9 +40,9 @@ def numeri_grezzi_domanda(domanda):
 
 
 def termini_additivi_isolati(espressione):
-    """I numeri che compaiono come termine autonomo (non moltiplicato) a
-    livello Add/Sub di primo livello nell'espressione -- es. in
-    "222+128*56" solo 222 (128 e 56 sono dentro una moltiplicazione)."""
+    """The numbers that appear as a standalone (non-multiplied) term at
+    the top-level Add/Sub level of the expression -- e.g. in
+    "222+128*56" only 222 (128 and 56 are inside a multiplication)."""
     try:
         albero = ast.parse(espressione, mode="eval").body
     except SyntaxError:
@@ -56,7 +56,7 @@ def termini_additivi_isolati(espressione):
             visita(nodo.right)
         elif isinstance(nodo, ast.Constant) and isinstance(nodo.value, (int, float)):
             isolati.append(nodo.value)
-        # un nodo Mult/Div a questo livello non è un termine isolato: si ignora.
+        # a Mult/Div node at this level isn't an isolated term: ignored.
 
     visita(albero)
     return isolati
@@ -67,12 +67,12 @@ def prova_ancora_quantita(espressione, risultato_dichiarato, valore_corretto_p1,
         return espressione, False
     pattern_p1 = r"(?<!\d)" + re.escape(str(valore_corretto_p1)) + r"(?!\d)"
     if re.search(pattern_p1, espressione):
-        return espressione, False  # il valore del passo 1 c'è già, non è "tipo B"
+        return espressione, False  # step 1's value is already there, not "type B"
 
     isolati = termini_additivi_isolati(espressione)
     candidati = [n for n in isolati if n in numeri_domanda and n != valore_corretto_p1]
     if len(candidati) != 1:
-        return espressione, False  # ambiguo o assente, non si tocca nulla
+        return espressione, False  # ambiguous or absent, don't touch anything
 
     candidato = candidati[0]
     pattern = r"(?<!\d)" + re.escape(str(candidato)) + r"(?!\d)"
@@ -82,7 +82,7 @@ def prova_ancora_quantita(espressione, risultato_dichiarato, valore_corretto_p1,
 
 def main():
     if len(sys.argv) != 2:
-        print("uso: python3 ancora_quantita_livello4.py risultati_livello4_<etichetta>.csv")
+        print("usage: python3 ancora_quantita_livello4.py risultati_livello4_<etichetta>.csv")
         sys.exit(1)
     path = Path(sys.argv[1])
     bench = {x["id"]: x for x in json.loads(
@@ -103,8 +103,8 @@ def main():
 
         numeri_domanda = numeri_grezzi_domanda(r["domanda"])
         valore_p1 = r["passo1_valore_calcolato"] or None
-        # passo2_espressione può già contenere l'annotazione "[propagato:...]"
-        # della propagazione (tipo A): si lavora sulla versione già propagata.
+        # passo2_espressione may already contain propagation's (type A)
+        # "[propagato:...]" annotation: work on the already-propagated version.
         espr_base = r["passo2_espressione"].split("[propagato:")[-1].rstrip("]") \
             if "[propagato:" in r["passo2_espressione"] else r["passo2_espressione"]
 
@@ -135,12 +135,12 @@ def main():
         if liv3_ok_riga and not liv3c_ok_riga:
             regressioni += 1
 
-    print(f"{path.name}: {tot} domande valide sul passo 2.\n")
-    print(f"livello 3 (verifica esterna + propagazione, se già applicata): {liv3_ok}/{tot} = {liv3_ok/tot:.1%}")
-    print(f"livello 3c (+ ancora quantità grezza): {liv3c_ok}/{tot} = {liv3c_ok/tot:.1%}")
-    print(f"euristica applicata in {applicata} casi ({correzioni} correzioni, {regressioni} regressioni)\n")
+    print(f"{path.name}: {tot} valid questions on step 2.\n")
+    print(f"level 3 (external verification + propagation, if already applied): {liv3_ok}/{tot} = {liv3_ok/tot:.1%}")
+    print(f"level 3c (+ raw-quantity anchor): {liv3c_ok}/{tot} = {liv3c_ok/tot:.1%}")
+    print(f"heuristic applied in {applicata} cases ({correzioni} corrections, {regressioni} regressions)\n")
     for id_, prima, dopo, ok_prima, ok_dopo in dettagli:
-        print(f"  {id_}: '{prima}' -> '{dopo}'  (liv3 corretto={int(ok_prima)} -> liv3c corretto={int(ok_dopo)})")
+        print(f"  {id_}: '{prima}' -> '{dopo}'  (lvl3 correct={int(ok_prima)} -> lvl3c correct={int(ok_dopo)})")
 
 
 if __name__ == "__main__":

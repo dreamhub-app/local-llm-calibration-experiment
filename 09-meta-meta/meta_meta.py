@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
-"""Primo tentativo di scoping del punto 4 della roadmap "metacognizione
-umana" -- "meta-meta awareness" (sapere i limiti della propria
-metacognizione), finora flaggato come il passo più duro e mai scoping.
+"""First attempt at scoping roadmap point 4, "human metacognition" --
+"meta-meta awareness" (knowing the limits of one's own metacognition),
+flagged so far as the hardest step and never scoped.
 
-Idea minima e falsificabile: non chiedere al modello di valutare la propria
-confidenza su UNA domanda specifica (livello 1, già fatto in
-00-data-collection/ e sistematicamente debole: confidenza quasi costante,
-sovraconfidente su LFM3), ma chiedergli di valutare l'affidabilità DELLA
-PROPRIA CONFIDENZA per un intero ARGOMENTO (livello 2) -- "quando dichiari
-sicurezza su domande di Matematica, quanto è affidabile quel numero?".
+Minimal, falsifiable idea: instead of asking the model to assess its
+own confidence on ONE specific question (level 1, already done in
+00-data-collection/ and systematically weak: near-constant,
+overconfident confidence on LFM3), ask it to assess the reliability OF
+ITS OWN CONFIDENCE for a whole TOPIC (level 2) -- "when you declare
+confidence on Matematica questions, how reliable is that number?".
 
-Questo è testabile perché abbiamo già, dagli stessi 6 argomenti del
-benchmark originale (00-data-collection/benchmark.json), il gap di
-calibrazione REALE per categoria (confidenza media dichiarata meno
-accuratezza reale, più il Brier score) sia per LFM3 che per Qwen3.5-9B --
-calcolato da analizza_meta_meta.py sui CSV già raccolti, non da nuove
-chiamate al modello.
+This is testable because we already have, from the same 6 topics of
+the original benchmark (00-data-collection/benchmark.json), the REAL
+per-category calibration gap (average declared confidence minus real
+accuracy, plus the Brier score) for both LFM3 and Qwen3.5-9B --
+computed by analizza_meta_meta.py from already-collected CSVs, not
+from new model calls.
 
-Ipotesi nulla (H0, coerente con tutto il resto del progetto): il punteggio
-di auto-valutazione è ~costante tra argomenti (stesso fallimento della
-confidenza dichiarata di livello 1) -- nessuna meta-meta awareness emerge
-dal semplice prompting.
-Ipotesi alternativa (H1): il punteggio correla (negativamente col gap/Brier
-reale) tra argomenti -- il modello "sa" in quali argomenti fidarsi meno
-della propria sicurezza dichiarata.
+Null hypothesis (H0, consistent with the rest of the project): the
+self-assessment score is ~constant across topics (the same failure as
+level-1 declared confidence) -- no meta-meta awareness emerges from
+plain prompting.
+Alternative hypothesis (H1): the score correlates (negatively with the
+real gap/Brier) across topics -- the model "knows" which topics to
+trust its own declared confidence less on.
 """
 import argparse
 import csv
@@ -81,10 +81,10 @@ def main():
     output = args.output or str(questo_dir / f"risultati_meta_meta_{args.etichetta}.csv")
     log_path = questo_dir / f"server_meta_meta_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. {args.n_campioni} campioni/argomento a temp={args.temperatura} "
-          f"su {len(CATEGORIE)} argomenti.\n")
+    print(f"Server ready. {args.n_campioni} samples/topic at temp={args.temperatura} "
+          f"over {len(CATEGORIE)} topics.\n")
 
     righe = []
     try:
@@ -93,11 +93,11 @@ def main():
             valori = []
             for c in range(args.n_campioni):
                 valore, testo = chiedi_meta_affidabilita(args.porta, categoria, args.temperatura)
-                print(f"    campione {c + 1}: {valore} (grezzo: {testo!r})")
+                print(f"    sample {c + 1}: {valore} (raw: {testo!r})")
                 if valore is not None:
                     valori.append(valore)
             if not valori:
-                print("    ! nessun campione valido, riga vuota")
+                print("    ! no valid samples, empty row")
                 continue
             media = sum(valori) / len(valori)
             righe.append({
@@ -105,13 +105,13 @@ def main():
                 "n_campioni_validi": len(valori), "media_affidabilita_autovalutata": media,
                 "campioni": "|".join(str(v) for v in valori),
             })
-            print(f"    -> media={media:.1f}\n")
+            print(f"    -> average={media:.1f}\n")
     finally:
-        print("Spengo il modello...")
+        print("Shutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["categoria", "modello", "n_campioni_validi", "media_affidabilita_autovalutata", "campioni"]
@@ -119,7 +119,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

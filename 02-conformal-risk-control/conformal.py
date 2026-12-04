@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Opzione 2 - conformal risk control (distribution-free).
+"""Option 2 - conformal risk control (distribution-free).
 
-Invece di stimare "quanto il modello si fida di sé" (opzione 1), qui si
-costruisce una SOGLIA sul segnale di confidenza con una garanzia statistica
-formale: "tra le risposte accettate (confidenza >= soglia), l'errore reale
-è al massimo alpha, con probabilità almeno 1-delta" — calcolata su un set
-di calibrazione tenuto separato dal set di verifica (niente addestramento
-del modello, è pura statistica sopra le risposte già prodotte).
+Instead of estimating "how much the model trusts itself" (option 1),
+here a THRESHOLD is built on the confidence signal with a formal
+statistical guarantee: "among accepted answers (confidence >=
+threshold), the real error rate is at most alpha, with probability at
+least 1-delta" — computed on a calibration set kept separate from the
+test set (no model training, it's pure statistics over answers already
+produced).
 
-Metodo: per ogni soglia candidata, calcola il limite superiore esatto
-(Clopper-Pearson) sul tasso di errore tra i punti di calibrazione accettati;
-sceglie la soglia più permissiva per cui quel limite superiore, reso
-monotono, resta sotto alpha. Ripete su molti split casuali calibrazione/
-verifica (il campione è piccolo, 60 domande per modello: un solo split
-sarebbe fuorviante) per vedere quanto la garanzia regge davvero.
+Method: for each candidate threshold, computes the exact upper bound
+(Clopper-Pearson) on the error rate among accepted calibration points;
+picks the most permissive threshold for which that upper bound, made
+monotonic, stays below alpha. Repeats over many random calibration/test
+splits (the sample is small, 60 questions per model: a single split
+would be misleading) to see how well the guarantee really holds.
 
-Legge i CSV da ../00-data-collection/risultati_<etichetta>.csv — non li modifica.
+Reads the CSVs from ../00-data-collection/risultati_<etichetta>.csv —
+never modifies them.
 """
 import argparse
 import csv
@@ -39,7 +41,7 @@ def carica(etichetta, campo_punteggio):
             corretto = float(r["corretto"])
             if campo_punteggio == "entropia":
                 e = float(r["entropia"])
-                p = max(0.0, min(1.0, math.exp(-e)))  # entropia -> pseudo-confidenza 0-1
+                p = max(0.0, min(1.0, math.exp(-e)))  # entropy -> pseudo-confidence 0-1
             else:
                 p = float(r[campo_punteggio])
         except (ValueError, KeyError):
@@ -50,35 +52,36 @@ def carica(etichetta, campo_punteggio):
 
 
 def clopper_pearson_upper(sbagliati, n, delta):
-    """Limite superiore esatto (1-delta) sul tasso di errore, su n osservazioni
-    con `sbagliati` errori. Nessuna approssimazione asintotica."""
+    """Exact (1-delta) upper bound on the error rate, over n
+    observations with `sbagliati` errors. No asymptotic approximation."""
     if n == 0:
-        return 1.0  # nessuna osservazione: nessuna garanzia possibile
+        return 1.0  # no observations: no guarantee possible
     if sbagliati == n:
         return 1.0
     return float(betaincinv(sbagliati + 1, n - sbagliati, 1 - delta))
 
 
 def scegli_soglia(punteggio_cal, y_cal, alpha, delta):
-    """La soglia più permissiva (più bassa) per cui il rischio tra i punti
-    accettati, nel caso peggiore statisticamente plausibile, resta <= alpha.
+    """The most permissive (lowest) threshold for which the risk among
+    accepted points, in the statistically worst plausible case, stays
+    <= alpha.
 
-    Corretto con Bonferroni sul numero di soglie candidate: si stanno testando
-    m soglie diverse sugli stessi dati di calibrazione, quindi senza questa
-    correzione la garanzia 1-delta varrebbe per UNA soglia scelta in anticipo,
-    non per "la migliore trovata cercando" — con la correzione vale
-    simultaneamente per tutte le soglie della griglia, qualunque sia quella
-    poi selezionata."""
+    Corrected with Bonferroni over the number of candidate thresholds:
+    m different thresholds are being tested on the same calibration
+    data, so without this correction the 1-delta guarantee would hold
+    for ONE threshold chosen in advance, not for "the best one found
+    by searching" — with the correction it holds simultaneously for
+    every threshold in the grid, whichever one is then selected."""
     candidati = np.unique(punteggio_cal)
     delta_corretto = delta / len(candidati)
-    for lam in candidati:  # dal più permissivo (accetta tutti) al più severo
+    for lam in candidati:  # from the most permissive (accepts everyone) to the strictest
         accettati = punteggio_cal >= lam
         n_acc = int(accettati.sum())
         sbagliati = n_acc - int(y_cal[accettati].sum())
         upper = clopper_pearson_upper(sbagliati, n_acc, delta_corretto)
         if upper <= alpha:
             return float(lam)
-    return None  # nessuna soglia raggiunge la garanzia richiesta su questo set di calibrazione
+    return None  # no threshold reaches the required guarantee on this calibration set
 
 
 def valuta_alpha(punteggio, y, alpha, delta, ripetizioni, seed):
@@ -120,23 +123,23 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--campo", default="entropia",
                      choices=["entropia", "self_consistency", "confidenza_dichiarata"],
-                     help="Quale segnale usare come punteggio di confidenza (default: entropia)")
-    ap.add_argument("--delta", type=float, default=0.1, help="1-delta è la confidenza statistica della garanzia")
+                     help="Which signal to use as the confidence score (default: entropia)")
+    ap.add_argument("--delta", type=float, default=0.1, help="1-delta is the guarantee's statistical confidence")
     ap.add_argument("--ripetizioni", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
     for etichetta in ("lfm3", "qwen35"):
         punteggio, y = carica(etichetta, args.campo)
-        print(f"\n{'=' * 72}\n{etichetta.upper()}  —  segnale: {args.campo}  "
-              f"(n={len(y)}, garanzia al {100*(1-args.delta):.0f}%)\n{'=' * 72}")
-        print(f"{'alpha (errore max tollerato)':<30}{'copertura media':<18}"
-              f"{'errore reale medio':<20}{'violazioni su ' + str(args.ripetizioni) + ' split'}")
+        print(f"\n{'=' * 72}\n{etichetta.upper()}  —  signal: {args.campo}  "
+              f"(n={len(y)}, {100*(1-args.delta):.0f}% guarantee)\n{'=' * 72}")
+        print(f"{'alpha (max tolerated error)':<30}{'average coverage':<18}"
+              f"{'average real error':<20}{'violations out of ' + str(args.ripetizioni) + ' splits'}")
         for alpha in (0.05, 0.10, 0.20, 0.30):
             r = valuta_alpha(punteggio, y, alpha, args.delta, args.ripetizioni, args.seed)
-            copertura = f"{r['copertura_media']*100:5.1f}%" if r["copertura_media"] is not None else "n/d"
-            errore = f"{r['errore_reale_medio']*100:5.1f}%" if r["errore_reale_medio"] is not None else "n/d"
-            nota = f"  ({r['nessuna_soglia_pct']:.1f}% split senza soglia valida)" if r["nessuna_soglia_pct"] > 0 else ""
+            copertura = f"{r['copertura_media']*100:5.1f}%" if r["copertura_media"] is not None else "n/a"
+            errore = f"{r['errore_reale_medio']*100:5.1f}%" if r["errore_reale_medio"] is not None else "n/a"
+            nota = f"  ({r['nessuna_soglia_pct']:.1f}% splits with no valid threshold)" if r["nessuna_soglia_pct"] > 0 else ""
             print(f"{alpha:<30.2f}{copertura:<18}{errore:<20}{r['violazioni_pct']:.1f}%{nota}")
 
 

@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Variante "difficile" di genera_benchmark.py, SOLO categoria Matematica.
+"""A "harder" variant of genera_benchmark.py, Matematica category ONLY.
 
-Perché: su benchmark_passi.json (numeri a 1-2 cifre), il residuo "coerente ma
-sbagliato" di 08-external-feedback/ su LFM3 era interamente lo stesso errore
-CONCETTUALE sistematico (confondere "scontato" con "risparmio" nel template
-sconto), ripetuto con accordo alto a ogni ricampionamento — la self-consistency
-non può flaggarlo per costruzione (vedi README). Qui si tengono gli stessi due
-template SENZA trappola concettuale (acquisto, velocità — nessuna delle due
-richiede capire "quale quantità" calcolare, solo eseguire un'aritmetica più
-grande), ma con numeri scalati a moltiplicazioni a 2 cifre per 2 cifre:
-l'ipotesi è che l'errore residuo diventi di ESECUZIONE (slittamento di cifra,
-riporto sbagliato) invece che di impostazione — più sensibile al campionamento
-(stocastico: a volte il modello la esegue bene, a volte no), quindi più
-rumoroso e potenzialmente visibile alla self-consistency. Sconto è escluso
-deliberatamente qui per isolare l'effetto "numeri più grandi" da quello
-"trappola concettuale", già misurato a parte.
+Why: on benchmark_passi.json (1-2 digit numbers), 08-external-
+feedback/'s "coherent but wrong" residual on LFM3 was entirely the
+same systematic CONCEPTUAL error (confusing "discounted price" with
+"savings" in the discount template), repeated with high agreement on
+every resample — self-consistency can't flag that by construction (see
+README). Here the same two templates WITHOUT a conceptual trap
+(purchase, speed — neither requires figuring out "which quantity" to
+compute, just executing bigger arithmetic) are kept, but with numbers
+scaled to 2-digit by 2-digit multiplications: the hypothesis is that
+the residual error becomes one of EXECUTION (a digit slip, a wrong
+carry) instead of setup — more sensitive to sampling (stochastic:
+sometimes the model executes it well, sometimes not), hence noisier
+and potentially visible to self-consistency. Discount is deliberately
+excluded here to isolate the "bigger numbers" effect from the
+"conceptual trap" one, already measured separately.
 
-Verità di base calcolata in Python, mai scritta a mano, stesso principio di
-genera_benchmark.py."""
+Ground truth computed in Python, never written by hand, same principle
+as genera_benchmark.py."""
 import json
 import random
 from pathlib import Path
@@ -61,27 +62,28 @@ GENERATORI = [domanda_acquisto_difficile, domanda_velocita_difficile]
 
 
 def domanda_sconto_difficile(rng):
-    """Stessa trappola concettuale di domanda_sconto() in genera_benchmark.py
-    (quale quantità riportare: il prezzo scontato o il risparmio), ma con
-    numeri scalati per rendere anche l'ARITMETICA non banale — l'ipotesi è che
-    su un modello a cui il template originale non basta più a produrre errori
-    (Qwen3.5-4B: 0 errori sul benchmark facile, non informativo), numeri più
-    grandi possano produrre errori residui meno sistematici del caso LFM3
-    originale (dove il modello sbagliava sempre nello stesso modo con accordo
-    alto), perché qui la difficoltà non è solo "quale formula" ma anche
-    "eseguirla con numeri grandi" — un modello a cavallo della propria
-    capacità su ENTRAMBI gli aspetti dovrebbe oscillare più spesso tra le due
-    interpretazioni a seconda del campione, invece di convergere sempre sulla
-    stessa scelta sbagliata."""
+    """The same conceptual trap as domanda_sconto() in genera_benchmark.py
+    (which quantity to report: the discounted price or the savings),
+    but with numbers scaled up to also make the ARITHMETIC non-trivial
+    — the hypothesis is that on a model the original template no longer
+    suffices to produce errors on (Qwen3.5-4B: 0 errors on the easy
+    benchmark, uninformative), bigger numbers might produce residual
+    errors less systematic than the original LFM3 case (where the
+    model always erred the same way with high agreement), because here
+    the difficulty isn't just "which formula" but also "executing it
+    with big numbers" — a model straddling its own capability on BOTH
+    aspects should oscillate more often between the two interpretations
+    depending on the sample, instead of always converging on the same
+    wrong choice."""
     percentuali = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 65, 70, 75, 80]
     for _ in range(200):
         s = rng.choice(percentuali)
-        p = rng.randint(7, 49) * 20  # multiplo di 20: con s in passi di 5 resta sempre intero
+        p = rng.randint(7, 49) * 20  # a multiple of 20: with s in steps of 5 always stays integer
         scontato = p * (100 - s) // 100
         if scontato * 100 == p * (100 - s):
             break
     else:
-        raise RuntimeError("non trovati parametri interi dopo 200 tentativi")
+        raise RuntimeError("no integer parameters found after 200 attempts")
     risparmio = p - scontato
     domanda = (
         f"Un oggetto costa {p}€ ed è in sconto del {s}%. "
@@ -92,30 +94,30 @@ def domanda_sconto_difficile(rng):
 
 
 def domanda_margine_difficile(rng):
-    """Trappola concettuale DIVERSA da "sconto" (vedi calibrazione-llm-
-    metacognizione-umana in memoria, punto 3, "cercare un residuo rumoroso"):
-    su "sconto" il residuo "coerente ma sbagliato" era sempre sistematico
-    (accordo alto anche sbagliando, la self-consistency non lo vede per
-    costruzione) -- probabile perché scontato/risparmio è un pattern
-    scolastico troppo comune, con un'euristica ben memorizzata (anche se
-    sbagliata). Qui si cambia trappola: il MARGINE di profitto. Si chiede il
-    margine percentuale calcolato sul prezzo di VENDITA (profitto/vendita),
-    non sul costo (profitto/costo, il "markup" -- la convenzione più comune
-    nei problemi scolastici italiani e quindi più probabilmente memorizzata
-    come scorciatoia stabile). L'ipotesi è che la scelta tra le due
-    convenzioni sia meno cristallizzata nei dati di addestramento di quanto
-    non sia scontato/risparmio, e quindi più sensibile al campionamento
-    (rumorosa) quando il modello sbaglia, invece di convergere sempre sulla
-    stessa interpretazione sbagliata."""
+    """A DIFFERENT conceptual trap than "sconto" (see the calibrazione-
+    llm-metacognizione-umana memory, point 3, "hunting for a noisy
+    residual"): on "sconto" the "coherent but wrong" residual was
+    always systematic (high agreement even when wrong, self-
+    consistency can't see it by construction) -- likely because
+    discounted-price/savings is too common a school pattern, with a
+    well-memorized (if wrong) heuristic. Here the trap changes: profit
+    MARGIN. Asks for the margin percentage computed on the SALE price
+    (profit/sale), not on the cost (profit/cost, the "markup" -- the
+    more common convention in Italian school problems and therefore
+    more likely memorized as a stable shortcut). The hypothesis is
+    that the choice between the two conventions is less crystallized
+    in the training data than discounted-price/savings is, and
+    therefore more sensitive to sampling (noisy) when the model errs,
+    instead of always converging on the same wrong interpretation."""
     percentuali = [5, 10, 15, 20, 25, 30, 40, 50]
     for _ in range(200):
         m = rng.choice(percentuali)
-        v = rng.randint(7, 49) * 20  # multiplo di 20, stesso trucco di domanda_sconto_difficile
+        v = rng.randint(7, 49) * 20  # a multiple of 20, same trick as domanda_sconto_difficile
         costo = v * (100 - m) // 100
         if costo * 100 == v * (100 - m):
             break
     else:
-        raise RuntimeError("non trovati parametri interi dopo 200 tentativi")
+        raise RuntimeError("no integer parameters found after 200 attempts")
     profitto = v - costo
     domanda = (
         f"Un negoziante compra un oggetto a {costo}€ e lo rivende a {v}€. "
@@ -145,17 +147,17 @@ def main():
     domande = genera(GENERATORI, 30, "d")
     out = QUESTO_DIR / "benchmark_matematica_difficile.json"
     out.write_text(json.dumps(domande, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Generate {len(domande)} domande (acquisto/velocità, numeri grandi) -> {out}")
+    print(f"Generated {len(domande)} questions (purchase/speed, big numbers) -> {out}")
 
     domande_sconto = genera([domanda_sconto_difficile], 30, "s")
     out_sconto = QUESTO_DIR / "benchmark_sconto_difficile.json"
     out_sconto.write_text(json.dumps(domande_sconto, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Generate {len(domande_sconto)} domande (sconto, numeri grandi) -> {out_sconto}")
+    print(f"Generated {len(domande_sconto)} questions (discount, big numbers) -> {out_sconto}")
 
     domande_margine = genera([domanda_margine_difficile], 30, "m")
     out_margine = QUESTO_DIR / "benchmark_margine.json"
     out_margine.write_text(json.dumps(domande_margine, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Generate {len(domande_margine)} domande (margine su vendita) -> {out_margine}")
+    print(f"Generated {len(domande_margine)} questions (margin on sale price) -> {out_margine}")
 
 
 if __name__ == "__main__":

@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Store persistente di calibrazione per categoria (punto 0 della roadmap
-"metacognizione umana": rompere la staticità, dare al modello una memoria
-esterna che sopravvive tra run e tra sessioni).
+"""Persistent per-category calibration store (roadmap point 0, "human
+metacognition": break statelessness, give the model an external memory
+that survives across runs and sessions).
 
-Non è training: è un diario esterno. Ogni risposta già vista (CSV di
-00-data-collection/ o nuove chiamate) viene registrata una volta per
-(modello, id_domanda) — un rerun della stessa domanda sovrascrive la riga
-precedente invece di farla contare due volte. Le statistiche per categoria
-(accuratezza reale vs. confidenza media dichiarata) si ricalcolano al volo
-da questa tabella con una query SQL: sono sempre aggiornate, accumulano nel
-tempo man mano che arrivano domande nuove, e non serve nessun passo di
-"addestramento" separato.
+This isn't training: it's an external diary. Every answer already seen
+(CSVs from 00-data-collection/ or new calls) is registered once per
+(model, question_id) -- rerunning the same question overwrites the
+previous row instead of counting it twice. Per-category statistics
+(real accuracy vs. average declared confidence) are recomputed on the
+fly from this table with a SQL query: always up to date, accumulating
+over time as new questions arrive, with no separate "training" step
+needed.
 """
 import sqlite3
 from pathlib import Path
@@ -51,8 +51,8 @@ def registra_risposta(conn, modello, domanda_id, categoria, corretto,
 
 
 def statistiche_categoria(conn, modello, categoria):
-    """Ritorna (n, accuratezza_reale, confidenza_media_dichiarata) per
-    (modello, categoria), oppure None se non c'è ancora storia."""
+    """Returns (n, real_accuracy, average_declared_confidence) for
+    (model, category), or None if there's no history yet."""
     row = conn.execute(
         "SELECT COUNT(*), AVG(corretto), AVG(confidenza_dichiarata) "
         "FROM risposte WHERE modello = ? AND categoria = ? "
@@ -66,17 +66,19 @@ def statistiche_categoria(conn, modello, categoria):
 
 
 def riassunto_per_prompt(conn, modello, categoria, soglia_divario=15.0, n_minimo=5, target_numerico=False):
-    """Costruisce il testo da iniettare nel system prompt prima di chiedere
-    la confidenza, basato sulla storia reale per questo modello+categoria.
-    Ritorna None se non c'è ancora abbastanza storia (n_minimo) per dire
-    qualcosa di utile, invece di inventare una statistica rumorosa.
+    """Builds the text to inject into the system prompt before asking
+    for confidence, based on the real history for this model+category.
+    Returns None if there isn't enough history yet (n_minimo) to say
+    something useful, instead of inventing a noisy statistic.
 
-    Con target_numerico=False (stile "qualitativo", testato il 01/12/2026 su
-    LFM3: Brier 0,262->0,226): dà solo un'etichetta sovra/sotto-confidente.
-    Il modello modera la confidenza ma non converge al vero tasso d'errore.
-    Con target_numerico=True (stile "numerico"): dà anche il numero esatto a
-    cui puntare, per vedere se chiude quel divario residuo — ipotesi non
-    ancora verificata al momento in cui questo commento è stato scritto."""
+    With target_numerico=False ("qualitative" style, tested on
+    2026-12-01 on LFM3: Brier 0.262->0.226): gives only an over/under-
+    confident label. The model moderates its confidence but doesn't
+    converge to the real error rate.
+    With target_numerico=True ("numeric" style): also gives the exact
+    number to aim for, to see whether it closes that residual gap --
+    a hypothesis not yet verified at the time this comment was
+    written."""
     stat = statistiche_categoria(conn, modello, categoria)
     if stat is None or stat["n"] < n_minimo or stat["confidenza_media"] is None:
         return None

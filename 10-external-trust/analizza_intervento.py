@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""La seconda domanda lasciata aperta: un trust-score basso può davvero
-CAMBIARE il comportamento, non solo osservarlo?
+"""The second open question: can a low trust score really CHANGE
+behavior, not just observe it?
 
-Prima idea provata e scartata qui sotto (vedi il controllo di coerenza):
-sovrascrivere la risposta con la maggioranza del resampling quando il
-trust-score è basso -- esattamente il meccanismo di `07-control-loop/`,
-ma innescato dal trust-score invece che da un flag di rischio per passo.
-Il controllo di coerenza mostra che qui NON scatta mai: `margine` entra sia
-nella formula del trust-score sia nella regola "vera maggioranza" richiesta
-per agire, quindi un trust basso (spesso causato da un margine basso) e una
-vera maggioranza disponibile per agire sono quasi mutuamente esclusivi per
-costruzione, su questi dati.
+First idea tried and discarded below (see the consistency check):
+overwrite the answer with the resampling majority when the trust score
+is low -- exactly `07-control-loop/`'s mechanism, but triggered by the
+trust score instead of a per-step risk flag. The consistency check
+shows this NEVER triggers here: `margine` (the margin) enters both the
+trust-score formula and the "true majority" rule required to act, so
+a low trust (often caused by a low margin) and a true majority
+available to act on are almost mutually exclusive by construction, on
+this data.
 
-Azione scelta invece, che non richiede una maggioranza su cui agire:
-ASTENERSI (segnalare la risposta come "da verificare") quando il trust-score
-è sotto soglia, invece di accettarla silenziosamente -- previsione selettiva
-("selective prediction"): si rinuncia a rispondere su una parte delle
-domande per alzare l'accuratezza su quelle restanti."""
+Action chosen instead, which doesn't need a majority to act on:
+ABSTAIN (flag the answer as "needs checking") when the trust score is
+below threshold, instead of silently accepting it -- selective
+prediction: giving up answering a fraction of the questions to raise
+accuracy on the rest."""
 import csv
 from pathlib import Path
 
@@ -32,17 +32,17 @@ def main():
         r["margine"] = float(r["margine"])
         r["corretto"] = int(r["corretto"])
 
-    # --- controllo di coerenza: la via "sovrascrivi con la maggioranza" ---
-    VERA_MAGGIORANZA = 0.6  # con 5 campioni, >50% vuol dire almeno 3/5
+    # --- consistency check: the "overwrite with the majority" path ---
+    VERA_MAGGIORANZA = 0.6  # with 5 samples, >50% means at least 3/5
     overridabili = [r for r in righe if r["trust_score"] < SOGLIA and r["margine"] >= VERA_MAGGIORANZA]
-    print(f"Domande con trust<{SOGLIA} E vera maggioranza disponibile per sovrascrivere: {len(overridabili)}/{len(righe)}")
+    print(f"Questions with trust<{SOGLIA} AND a true majority available to overwrite: {len(overridabili)}/{len(righe)}")
     bassi = [r for r in righe if r["trust_score"] < SOGLIA]
-    print(f"Margine di resampling nelle {len(bassi)} domande a trust basso: "
-          f"{sorted(r['margine'] for r in bassi)} -- per costruzione, trust basso e vera maggioranza "
-          f"quasi non coesistono mai (entrambi dipendono dallo stesso segnale di margine).")
-    print("-> azione scelta invece: ASTENERSI sotto soglia, non richiede una maggioranza su cui agire.\n")
+    print(f"Resampling margin on the {len(bassi)} low-trust questions: "
+          f"{sorted(r['margine'] for r in bassi)} -- by construction, low trust and a true majority "
+          f"almost never coexist (both depend on the same margin signal).")
+    print("-> action chosen instead: ABSTAIN below threshold, doesn't need a majority to act on.\n")
 
-    # --- astensione selettiva ---
+    # --- selective abstention ---
     accettate = [r for r in righe if r["trust_score"] >= SOGLIA]
     astenute = [r for r in righe if r["trust_score"] < SOGLIA]
 
@@ -51,22 +51,22 @@ def main():
     acc_astenute = 100 * sum(r["corretto"] for r in astenute) / len(astenute) if astenute else float("nan")
     copertura = 100 * len(accettate) / len(righe)
 
-    print(f"Soglia di astensione: trust_score < {SOGLIA}")
-    print(f"Accuratezza SENZA intervento (tutte le 20 risposte accettate): {acc_totale:.1f}%")
-    print(f"Copertura (% di domande a cui si risponde comunque): {copertura:.1f}% ({len(accettate)}/{len(righe)})")
-    print(f"Accuratezza SELETTIVA sulle {len(accettate)} domande accettate: {acc_accettate:.1f}%"
-          f"  ({'migliore' if acc_accettate > acc_totale else 'NON migliore'} della accuratezza totale)")
-    print(f"Accuratezza sulle {len(astenute)} domande astenute (quelle NON mostrate all'utente): {acc_astenute:.1f}%")
+    print(f"Abstention threshold: trust_score < {SOGLIA}")
+    print(f"Accuracy WITHOUT intervention (all 20 answers accepted): {acc_totale:.1f}%")
+    print(f"Coverage (% of questions still answered): {copertura:.1f}% ({len(accettate)}/{len(righe)})")
+    print(f"SELECTIVE accuracy on the {len(accettate)} accepted questions: {acc_accettate:.1f}%"
+          f"  ({'better' if acc_accettate > acc_totale else 'NOT better'} than overall accuracy)")
+    print(f"Accuracy on the {len(astenute)} abstained questions (the ones NOT shown to the user): {acc_astenute:.1f}%")
 
     catture_buone = sum(1 for r in astenute if r["corretto"] == 0)
     falsi_allarmi = sum(1 for r in astenute if r["corretto"] == 1)
-    print(f"\nDelle {len(astenute)} domande astenute: {catture_buone} erano REALMENTE sbagliate "
-          f"(astensione corretta) e {falsi_allarmi} erano in realtà giuste "
-          f"(falso allarme, costo d'opportunità).")
+    print(f"\nOf the {len(astenute)} abstained questions: {catture_buone} were REALLY wrong "
+          f"(correct abstention) and {falsi_allarmi} were actually right "
+          f"(false alarm, opportunity cost).")
 
-    print(f"\n{'id':8s} {'trust':>6s} {'margine':>8s} {'corretto':>9s} {'azione':>12s}")
+    print(f"\n{'id':8s} {'trust':>6s} {'margin':>8s} {'correct':>9s} {'action':>12s}")
     for r in righe:
-        azione = "ASTIENITI" if r["trust_score"] < SOGLIA else "accetta"
+        azione = "ABSTAIN" if r["trust_score"] < SOGLIA else "accept"
         print(f"{r['id']:8s} {r['trust_score']:6.1f} {r['margine']:8.2f} {r['corretto']:9d} {azione:>12s}")
 
 

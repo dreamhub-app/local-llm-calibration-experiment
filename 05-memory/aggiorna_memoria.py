@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Ingerisce uno o più CSV di 00-data-collection/ nello store persistente
-(memoria.db). Idempotente: si può rilanciare sullo stesso CSV o su CSV
-diversi quante volte si vuole, ogni (modello, id_domanda) sovrascrive solo
-se stesso.
+"""Ingests one or more CSVs from 00-data-collection/ into the persistent
+store (memoria.db). Idempotent: can be rerun on the same CSV or on
+different CSVs as many times as needed, each (model, question_id) only
+ever overwrites itself.
 """
 import argparse
 import csv
@@ -39,14 +39,14 @@ def ingerisci_csv(conn, csv_path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("csv", nargs="+", help="Uno o più file risultati_*.csv")
+    ap.add_argument("csv", nargs="+", help="One or more risultati_*.csv files")
     args = ap.parse_args()
 
     conn = connetti()
     try:
         for percorso in args.csv:
             n = ingerisci_csv(conn, percorso)
-            print(f"{percorso}: {n} righe ingerite/aggiornate")
+            print(f"{percorso}: {n} rows ingested/updated")
         conn.commit()
     finally:
         conn.close()
