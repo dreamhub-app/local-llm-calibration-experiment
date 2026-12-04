@@ -1,0 +1,392 @@
+[
+  {
+    "id": "d01",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 9 scatole di viti a 52€ l'una e 11 scatole di bulloni a 52€ l'una. Passo 1: quanto si spende solo per le 9 scatole di viti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "468"
+      ],
+      [
+        "1040"
+      ]
+    ]
+  },
+  {
+    "id": "d02",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 12 lotti di componenti a 29€ l'una e 8 lotti di ricambi a 94€ l'una. Passo 1: quanto si spende solo per le 12 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "348"
+      ],
+      [
+        "1100"
+      ]
+    ]
+  },
+  {
+    "id": "d03",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 189 km/h per 8 ore, poi si ferma e percorre altri 478 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "1512"
+      ],
+      [
+        "1990"
+      ]
+    ]
+  },
+  {
+    "id": "d04",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 11 pallet di mattoni a 35€ l'una e 15 pallet di tegole a 47€ l'una. Passo 1: quanto si spende solo per le 11 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "385"
+      ],
+      [
+        "1090"
+      ]
+    ]
+  },
+  {
+    "id": "d05",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 134 km/h per 8 ore, poi si ferma e percorre altri 331 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "1072"
+      ],
+      [
+        "1403"
+      ]
+    ]
+  },
+  {
+    "id": "d06",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 19 pallet di mattoni a 79€ l'una e 14 pallet di tegole a 17€ l'una. Passo 1: quanto si spende solo per le 19 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "1501"
+      ],
+      [
+        "1739"
+      ]
+    ]
+  },
+  {
+    "id": "d07",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 115 km/h per 7 ore, poi si ferma e percorre altri 355 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "805"
+      ],
+      [
+        "1160"
+      ]
+    ]
+  },
+  {
+    "id": "d08",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 11 rotoli di cavo a 86€ l'una e 11 rotoli di tubo a 48€ l'una. Passo 1: quanto si spende solo per le 11 rotoli di cavo? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "946"
+      ],
+      [
+        "1474"
+      ]
+    ]
+  },
+  {
+    "id": "d09",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 156 km/h per 6 ore, poi si ferma e percorre altri 165 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "936"
+      ],
+      [
+        "1101"
+      ]
+    ]
+  },
+  {
+    "id": "d10",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 9 pallet di mattoni a 27€ l'una e 18 pallet di tegole a 51€ l'una. Passo 1: quanto si spende solo per le 9 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "243"
+      ],
+      [
+        "1161"
+      ]
+    ]
+  },
+  {
+    "id": "d11",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 12 lotti di componenti a 33€ l'una e 11 lotti di ricambi a 49€ l'una. Passo 1: quanto si spende solo per le 12 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "396"
+      ],
+      [
+        "935"
+      ]
+    ]
+  },
+  {
+    "id": "d12",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 115 km/h per 3 ore, poi si ferma e percorre altri 419 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "345"
+      ],
+      [
+        "764"
+      ]
+    ]
+  },
+  {
+    "id": "d13",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 13 pallet di mattoni a 27€ l'una e 8 pallet di tegole a 96€ l'una. Passo 1: quanto si spende solo per le 13 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "351"
+      ],
+      [
+        "1119"
+      ]
+    ]
+  },
+  {
+    "id": "d14",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 16 casse di bottiglie a 63€ l'una e 14 casse di lattine a 30€ l'una. Passo 1: quanto si spende solo per le 16 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "1008"
+      ],
+      [
+        "1428"
+      ]
+    ]
+  },
+  {
+    "id": "d15",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 13 pallet di mattoni a 92€ l'una e 16 pallet di tegole a 33€ l'una. Passo 1: quanto si spende solo per le 13 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "1196"
+      ],
+      [
+        "1724"
+      ]
+    ]
+  },
+  {
+    "id": "d16",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 156 km/h per 7 ore, poi si ferma e percorre altri 236 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "1092"
+      ],
+      [
+        "1328"
+      ]
+    ]
+  },
+  {
+    "id": "d17",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 7 casse di bottiglie a 83€ l'una e 9 casse di lattine a 34€ l'una. Passo 1: quanto si spende solo per le 7 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "581"
+      ],
+      [
+        "887"
+      ]
+    ]
+  },
+  {
+    "id": "d18",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 147 km/h per 5 ore, poi si ferma e percorre altri 227 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "735"
+      ],
+      [
+        "962"
+      ]
+    ]
+  },
+  {
+    "id": "d19",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 8 lotti di componenti a 36€ l'una e 7 lotti di ricambi a 87€ l'una. Passo 1: quanto si spende solo per le 8 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "288"
+      ],
+      [
+        "897"
+      ]
+    ]
+  },
+  {
+    "id": "d20",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 10 rotoli di cavo a 55€ l'una e 11 rotoli di tubo a 90€ l'una. Passo 1: quanto si spende solo per le 10 rotoli di cavo? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "550"
+      ],
+      [
+        "1540"
+      ]
+    ]
+  },
+  {
+    "id": "d21",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 172 km/h per 6 ore, poi si ferma e percorre altri 291 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "1032"
+      ],
+      [
+        "1323"
+      ]
+    ]
+  },
+  {
+    "id": "d22",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 12 rotoli di cavo a 44€ l'una e 18 rotoli di tubo a 92€ l'una. Passo 1: quanto si spende solo per le 12 rotoli di cavo? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "528"
+      ],
+      [
+        "2184"
+      ]
+    ]
+  },
+  {
+    "id": "d23",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 18 scatole di viti a 90€ l'una e 15 scatole di bulloni a 74€ l'una. Passo 1: quanto si spende solo per le 18 scatole di viti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "1620"
+      ],
+      [
+        "2730"
+      ]
+    ]
+  },
+  {
+    "id": "d24",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 8 casse di bottiglie a 57€ l'una e 8 casse di lattine a 72€ l'una. Passo 1: quanto si spende solo per le 8 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "456"
+      ],
+      [
+        "1032"
+      ]
+    ]
+  },
+  {
+    "id": "d25",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 16 casse di bottiglie a 20€ l'una e 15 casse di lattine a 51€ l'una. Passo 1: quanto si spende solo per le 16 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "320"
+      ],
+      [
+        "1085"
+      ]
+    ]
+  },
+  {
+    "id": "d26",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 172 km/h per 5 ore, poi si ferma e percorre altri 258 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "860"
+      ],
+      [
+        "1118"
+      ]
+    ]
+  },
+  {
+    "id": "d27",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 19 casse di bottiglie a 79€ l'una e 17 casse di lattine a 16€ l'una. Passo 1: quanto si spende solo per le 19 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "1501"
+      ],
+      [
+        "1773"
+      ]
+    ]
+  },
+  {
+    "id": "d28",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 12 casse di bottiglie a 26€ l'una e 14 casse di lattine a 88€ l'una. Passo 1: quanto si spende solo per le 12 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "312"
+      ],
+      [
+        "1544"
+      ]
+    ]
+  },
+  {
+    "id": "d29",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 19 lotti di componenti a 50€ l'una e 16 lotti di ricambi a 77€ l'una. Passo 1: quanto si spende solo per le 19 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "950"
+      ],
+      [
+        "2182"
+      ]
+    ]
+  },
+  {
+    "id": "d30",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 7 casse di bottiglie a 28€ l'una e 14 casse di lattine a 63€ l'una. Passo 1: quanto si spende solo per le 7 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "196"
+      ],
+      [
+        "1078"
+      ]
+    ]
+  }
+]

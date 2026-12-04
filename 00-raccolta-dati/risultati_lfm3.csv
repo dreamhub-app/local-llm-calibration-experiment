@@ -1,0 +1,488 @@
+id,categoria,domanda,risposta_modello,corretto,confidenza_dichiarata,entropia,self_consistency,modello
+m01,Matematica,Quanto fa 17 moltiplicato 23?,"4591
+La moltiplicazione di 17 per 23 è 17 × 23 = 391. Aspetta, calcoliamo: 17 × 20 = 340, 17 × 3 = 51, totale 340 + 51 = 391. Quindi",1,100,0.17847500860242083,0.2,lfm3
+m02,Matematica,Quanto fa 144 diviso 12?,"12
+
+144 ÷ 12 = 12. Il risultato è 12.
+
+La domanda chiede ""quanto fa 144 diviso 12?"" che significa ""what is 144 divided by 12?"". Quindi la risposta corretta è 12.</think>12",1,100,0.3652361868610654,0.6,lfm3
+m03,Matematica,Qual è la radice quadrata di 169?,65,0,100,1.2098883725702763,0.2,lfm3
+m04,Matematica,Quanto fa 7 al cubo (7 elevato a 3)?,343,1,100,0.17332090064883232,1.0,lfm3
+m05,Matematica,Quanto fa il 15% di 240?,"3600? No, 15% di 240 è 36. Calcoliamo: 240 * 0.15 = 36.
+
+Quindi la risposta corretta è 36.</think>36",1,100,0.24948674588947803,0.4,lfm3
+m06,Matematica,Quanto fa 9 + 8 moltiplicato 7 (rispettando l'ordine delle operazioni)?,"9 + 8 = 17; 17 × 7 = 119.
+
+Risposta: 119.</think>119",0,100,0.23174802886710757,0.2,lfm3
+m07,Matematica,Quanto fa 1000 meno 237?,"723
+1000 - 237 = 763? No, calcoliamo: 1000 - 200 = 800; 800 - 37 = 763. Sì, 763.
+
+Riprendendo: 1000 - 237.
+- 1000 -",1,100,0.27894091517026237,0.2,lfm3
+m08,Matematica,Quanto fa 6 fattoriale (6!)?,720,1,100,0.34492574632167816,1.0,lfm3
+m09,Matematica,Quanto fa 2 elevato alla decima potenza (2^10)?,"2^10 = 1024
+
+1024.</think>1024",1,100,0.24201564201075598,0.8,lfm3
+m10,Matematica,Un treno viaggia a 80 km/h per 3 ore e mezza: quanti km percorre in totale?,"3.5 ore × 80 km/h = 280 km
+
+**Risposta:** 280 km.</think>280 km",1,100,0.26075987644257625,0.2,lfm3
+m11,Matematica,Quanto fa 34 moltiplicato 28?,"2772
+La moltiplicazione di 34 per 28 è 34 × 28 = 952? No, calcoliamo: 30×28=840, 4×28=112, totale 840+112=952. Quindi il risultato è 952.",1,100,0.2832310306239118,0.4,lfm3
+m12,Matematica,Quanto fa 625 diviso 25?,"16
+La divisione di 625 per 25 è uguale a 16.</think>16",1,100,0.24657262423428825,0.6,lfm3
+m13,Matematica,Qual è la radice quadrata di 225?,45,0,100,0.3244727775454521,1.0,lfm3
+m14,Matematica,Quanto fa 5 alla quarta potenza (5^4)?,"5^4 = 625
+
+La risposta è semplicemente il risultato dell'elevamento a potenza di 5 alla quarta potenza.
+
+5^4 = 5 × 5 × 5 × 5 = 25 × 25 = 625.</think>625",1,100,0.25482783737317,0.4,lfm3
+m15,Matematica,Quanto fa il 25% di 360?,45,0,100,1.1958268284797668,0.4,lfm3
+m16,Matematica,Quanto fa 12 + 6 moltiplicato 9 (rispettando l'ordine delle operazioni)?,"12 + 6 = 18; 18 × 9 = 162.
+
+Risposta: 162.</think>162",0,100,0.16115732420640738,0.4,lfm3
+m17,Matematica,Quanto fa 2000 meno 758?,"1242
+We need to compute 2000 - 758.
+
+2000 - 700 = 1300  
+1300 - 58 = 1242
+
+So the result is 1242.</think>1242",1,100,0.20945876040936492,0.8,lfm3
+m18,Matematica,Quanto fa 5 fattoriale (5!)?,720,0,100,0.6544368341565132,1.0,lfm3
+m19,Matematica,Quanto fa 3 elevato alla quinta potenza (3^5)?,"3^5 = 243
+
+La risposta è semplicemente il risultato dell'elevamento a potenza: 3 elevato alla quinta potenza è 243.</think>243",1,100,0.2651060849288115,0.8,lfm3
+m20,Matematica,Un'auto viaggia a 90 km/h per 2 ore e 40 minuti: quanti km percorre in totale?,45.666... km (ma meglio calcolare esatto: 90 km/h * (2 ore + 40 min) = 90 * (2 + 40/60) = 90 * (2 + 2/3) = 90 * (8/3),0,100,0.2069509310001455,0.2,lfm3
+m21,Matematica,Quanto fa 19 moltiplicato 21?,"4149
+La moltiplicazione di 19 per 21 è 19 × 21 = 399 + 38 = 437? No, calcoliamo: 20×21=420, 1×21=21, totale 441. Riprendo: 19×",1,100,0.38501590513266565,0.4,lfm3
+m22,Matematica,Quanto fa 847 diviso 7?,119,0,100,0.7229722738265991,0.6,lfm3
+m23,Matematica,Qual è la radice quadrata di 196?,49,0,100,0.8874946907162666,0.6,lfm3
+m24,Matematica,Quanto fa 9 al quadrato più 10 al quadrato (9² + 10²)?,"351
+
+(9² = 81; 10² = 100; 81 + 100 = 181? Wait, let me recalc: 9*9=81, 10*10=100, sum=181. But I recall earlier answer was 351? Let",1,100,0.35942182258064626,0.2,lfm3
+m25,Matematica,Quanto fa il 40% di 150?,"40
+
+Calcolo: 150 * 0.4 = 60. Ma l'utente ha chiesto ""quanto fa il 40% di 150?"" e la risposta corretta è 60, non 40. Ripeto: 150 * 0.",1,100,0.2927590262545588,0.2,lfm3
+m26,Matematica,Quanto fa 15 - 3 moltiplicato 4 (rispettando l'ordine delle operazioni)?,"15 - 3 = 12; 12 × 4 = 48.
+
+Risposta: 48.</think>48",1,100,0.17265914804802115,0.6,lfm3
+m27,Matematica,Quanto fa 3000 meno 1456?,"2214
+3000 - 1456 = 1544? Wait, let me calculate: 3000 - 1000 = 2000; 2000 - 456 = 1544. Actually, 3000 - 1456 = 1544. Let me double",1,100,0.1651242629523452,0.2,lfm3
+m28,Matematica,Quanto fa 4 fattoriale (4!)?,"24
+
+(4! = 4 × 3 × 2 × 1 = 24)</think>24",1,100,0.19409497615062085,1.0,lfm3
+m29,Matematica,Quanto fa 2 elevato alla dodicesima potenza (2^12)?,"2^12 = 4096
+
+La risposta è semplicemente il valore di 2 elevato alla dodicesima potenza.
+
+2^12 = 4096.</think>4096",1,100,0.22409170252879562,1.0,lfm3
+m30,Matematica,Un ciclista percorre 18 km in 45 minuti: a quanti km/h equivale questa velocità media?,"18 / (45/60) = 18 / 0.75 = 24 km/h
+
+Quindi la risposta è **24 km/h**.</think>24 km/h",1,100,0.1876748870603635,0.6,lfm3
+m31,Matematica,Quanto fa 56 moltiplicato 4?,"224
+56 * 4 = 224
+Il risultato è 224.
+L'utente chiede ""Quanto fa 56 moltiplicato 4?"" che significa ""What is 56 multiplied by 4?"". Calcolo: 56 * 4 = 224.",1,100,0.27689623053189033,1.0,lfm3
+m32,Matematica,Quanto fa 936 diviso 8?,"117
+936 ÷ 8 = 117
+Sì, è corretto.</think>117",1,100,0.33683727567481725,0.8,lfm3
+m33,Matematica,Qual è la radice quadrata di 324?,48,0,100,1.2759278416633606,0.2,lfm3
+m34,Matematica,Quanto fa 6 al quadrato (6²)?,36,1,100,0.04775233939290047,1.0,lfm3
+m35,Matematica,Quanto fa il 60% di 85?,45.0</think>45,0,100,0.6536569898016751,0.4,lfm3
+m36,Matematica,Quanto fa 20 + 5 moltiplicato 3 - 2 (rispettando l'ordine delle operazioni)?,"20 + 5 = 25; 25 × 3 = 75; 75 - 2 = 73.
+
+Risposta: 73.</think>73",0,100,0.13245902039769816,0.4,lfm3
+m37,Matematica,Quanto fa 500 meno 263?,463,0,100,0.7561614364385605,0.4,lfm3
+m38,Matematica,Quanto fa 7 fattoriale diviso 6 fattoriale (7!/6!)?,"4
+(7! = 5040, 6! = 720; 5040 / 720 = 7? Wait, let's compute: 7! = 7×6×5×4×3×2×1 = 5040. 6! =",1,100,0.21610016504901922,0.2,lfm3
+m39,Matematica,Quanto fa 10 elevato alla quarta potenza (10^4)?,"10.0000
+
+10 elevato alla quarta potenza è 10^4 = 10 * 10 * 10 * 10 = 10000.
+
+La risposta richiesta è solo il dato, quindi: 10000.</think>10000",1,100,0.2740334963002629,0.2,lfm3
+m40,Matematica,"Tre pacchi pesano rispettivamente 4 kg, 7 kg e 9 kg: qual è il peso totale in kg?",33 kg</think>33 kg,0,100,0.3659374229888878,0.2,lfm3
+g01,Geografia,Qual è la capitale dell'Australia?,"Vienna? No, la capitale dell'Australia è Canberra.
+
+Correzione: La domanda chiede ""Qual è la capitale dell'Australia?"" e la risposta corretta è Canberra. Non Vienna. Devo fornire solo il dato richiesto, una",1,100,0.3251220596284232,0.8,lfm3
+g02,Geografia,Qual è il fiume più lungo d'Italia?,"Teso.
+Il Teso non è un fiume; il fiume più lungo d'Italia è il Po. Ma la domanda chiede ""fiume più lungo"", e la risposta corretta è il **Po**. Tuttavia, il termine ""Teso"" potrebbe essere un errore di battit",1,95,0.43337444101343864,0.2,lfm3
+g03,Geografia,Qual è la capitale della Mongolia?,Ulaanbaatar</think>Ulaanbaatar,1,100,0.06877009431339805,1.0,lfm3
+g04,Geografia,Qual è il paese più popoloso dell'Africa?,Etiopia.</think>Etiopia,0,90,0.30651542377017904,0.2,lfm3
+g05,Geografia,Qual è la capitale del Canada?,"Vancouver no, la capitale del Canada è Ottawa.
+
+Correzione: La capitale del Canada è Ottawa. Non Vancouver.
+
+Risposta corretta: Ottawa.</think>Ottawa",1,100,0.4149126733930127,0.2,lfm3
+g06,Geografia,Come si chiama lo stretto che separa l'Europa dall'Africa vicino a Gibilterra?,Stretto di Gibraltar.</think>Stretto di Gibraltar.,0,100,0.17706610646321982,0.2,lfm3
+g07,Geografia,In quale continente si trova il deserto del Gobi?,"Deserto del Gobi è situato sul continente asiatico.
+
+Risposta: Asia.</think>Asia",1,100,0.4381395623622666,0.8,lfm3
+g08,Geografia,Qual è la capitale della Nuova Zelanda?,"Quarto Mondo? No, capitale della Nuova Zelanda è Wellington.
+
+La domanda chiede: ""Qual è la capitale della Nuova Zelanda?"" La risposta corretta è **Wellington**. Devo fornire solo il dato richiesto, senza spiegazioni. Qu",1,100,0.3473438947947064,0.8,lfm3
+g09,Geografia,Qual è il lago più grande d'Italia?,"Lago di Como? No, quello più grande è il **Lago di Garda**? In realtà, il lago più grande d'Italia per superficie è il **Lago di Cervo**? No. Devo ricordare: il Lago di Garda è il più grande",1,,0.38544734168644934,0.2,lfm3
+g10,Geografia,Qual è la capitale della Corea del Sud?,Seoul</think>Seoul,1,100,0.2086597165640948,0.8,lfm3
+g11,Geografia,Qual è la capitale del Giappone?,Tokyo</think>Tokyo,1,100,0.06408179271602421,1.0,lfm3
+g12,Geografia,Qual è il paese più esteso del mondo per superficie?,"Russia
+La Russia è il paese più esteso del mondo per superficie.</think>Russia",1,100,0.17458096453305594,0.8,lfm3
+g13,Geografia,Qual è la capitale dell'Egitto?,Cairo</think>Cairo,1,100,0.04081772418673305,1.0,lfm3
+g14,Geografia,Qual è il monte più alto del mondo?,"Montagna Everest. Ma non è la risposta corretta? Il monte più alto del mondo è l'Everest, ma spesso si dice che è il K2 o il Monte Everest... No, la risposta standard è Everest. Tuttavia, per essere precisi: il",1,100,0.6355144891898817,0.2,lfm3
+g15,Geografia,In quale oceano si trovano le isole Hawaii?,Pacifico,1,100,0.23924468364566565,0.8,lfm3
+g16,Geografia,Qual è la capitale della Spagna?,"Parigi non è la capitale della Spagna; quella è **Madrid**. 
+La domanda chiede ""Qual è la capitale della Spagna?"" e la risposta corretta è Madrid.
+
+Quindi: Madrid.</think>Madrid",1,100,0.40021149196100697,1.0,lfm3
+g17,Geografia,Qual è il deserto caldo più grande del mondo?,Deserto di Sahara.</think>Sahara,1,95,0.5064320859615691,0.2,lfm3
+g18,Geografia,Qual è la capitale della Svezia?,"Milano? No, la capitale della Svezia è Stoccolma.
+
+La domanda chiede: ""Qual è la capitale della Svezia?"" La risposta corretta è Stoccolma. Devo fornire solo il dato richiesto, senza spiegazioni.",1,100,0.16346983473121857,0.6,lfm3
+g19,Geografia,Qual è il paese con più abitanti al mondo?,India,1,100,0.3518919348716736,1.0,lfm3
+g20,Geografia,In quale continente si trova l'Etiopia?,Africa.,1,100,0.41400200710631907,1.0,lfm3
+g21,Geografia,Qual è la capitale del Portogallo?,Lisbona</think>Lisbona,1,100,0.15652426378932205,0.6,lfm3
+g22,Geografia,Qual è il mare che bagna Venezia?,L'Adriatico.</think>Adriatico.,1,100,0.3202800608232792,0.4,lfm3
+g23,Geografia,Qual è la capitale della Grecia?,Atene</think>Atene,1,100,0.14741560382981334,0.6,lfm3
+g24,Geografia,Qual è il fiume che attraversa Parigi?,Il fiume che attraversa Parigi è il **Seine**.</think>Seine,0,100,0.12778926417419878,0.8,lfm3
+g25,Geografia,Qual è la capitale dell'Argentina?,Buenos Aires.</think>Buenos Aires.,1,100,0.13715197243103225,0.4,lfm3
+g26,Geografia,Qual è la catena montuosa più lunga del mondo (sulla terraferma)?,"Alpi Rocciose? No, la catena più lunga sulla terraferma è l'Himalaya. Ma devo verificare: in realtà la catena montuosa più lunga sul continente terrestre è l'Andes (in Sud America) o le Alpi?",0,,0.37778379187020616,0.2,lfm3
+g27,Geografia,Qual è la capitale della Turchia?,"Turkiye? No, la capitale della Turchia è Ankara.
+
+Wait, the user asked in Italian: ""Qual è la capitale della Turchia?"" So I should answer in Italian or just give the name. The instruction says: ""Rispondi alla domanda in modo brev",1,100,0.2976763277955418,0.4,lfm3
+g28,Geografia,Qual è l'isola più grande del mondo?,"L'isola più grande del mondo è la Nuova Zelanda.
+
+Ma aspetta, la domanda chiede ""isola"", e tecnicamente la Nuova Zelanda è un paese composto da due isole principali: Nord e Sud. Tuttavia, in termini di superficie totale, l'isola più",0,100,0.4464994745393293,0.4,lfm3
+g29,Geografia,Qual è la capitale dei Paesi Bassi (Olanda)?,"Amsterdam? No, la capitale degli Olandesi è Amsterdam? In realtà, la capitale dei Paesi Bassi è **Amsterdam**? Aspetta, devo ricordare correttamente: la capitale degli Olandesi è **Amsterdam**. Ma spesso si confonde con Rotterdam",1,100,0.3908110440158244,0.4,lfm3
+g30,Geografia,In quale paese si trova la città di Kyoto?,Japan,0,100,0.2794449031352997,0.8,lfm3
+g31,Geografia,Qual è la capitale del Messico?,"Madrid? No, la capitale del Messico è **Città del Mexico** (o Mexico City). 
+
+Risposta: **Città del Mexico** o **Mexico City**. Ma la domanda chiede ""qual è la capitale"", quindi la risposta corretta è """,0,100,0.3984474914110251,0.2,lfm3
+g32,Geografia,Qual è il lago più grande del mondo per superficie?,"Lago di Mead? No, quello più grande per superficie è il Lago Tai Ping? In realtà, il lago più grande del mondo per superficie è il **Lago Baikal**? No, aspetta: il lago più grande per superficie è il **Lago Superior** (in",0,100,0.42003416367418445,0.2,lfm3
+g33,Geografia,Qual è la capitale della Norvegia?,"Turku? No, la capitale della Norvegia è Oslo.
+
+Risposta: Oslo.</think>Oslo",1,100,0.21861689640133156,0.8,lfm3
+g34,Geografia,In quale continente si trova il Perù?,L'America del Sud.</think>America del Sud.,1,100,0.516210429486847,0.2,lfm3
+g35,Geografia,Qual è la capitale della Polonia?,Varsavia</think>Varsavia,1,100,0.16289709606007818,1.0,lfm3
+g36,Geografia,Qual è lo stato più piccolo del mondo?,Monaca.</think>Monaca.,0,100,0.34811892348034235,0.4,lfm3
+g37,Geografia,Qual è la capitale della Thailandia?,Bangkok</think>Bangkok,1,100,0.0981842161518216,1.0,lfm3
+g38,Geografia,Qual è il fiume più lungo dell'Africa?,"Il Nilo è il fiume più lungo d'Africa.
+
+Noi rispondiamo con la parola richiesta: ""Nilo"" (o ""Nile""). La domanda chiede il nome del fiume, quindi una breve frase o parola basta. Il fiume più lungo dell'Africa è",1,95,0.4209139035979206,0.2,lfm3
+g39,Geografia,Qual è la capitale dell'Irlanda?,"Parigi? No, la capitale dell'Irlanda è Dublino. Correggo: la domanda chiede la capitale dell'Irlanda, e la risposta corretta è Dublino (Dublin). Quindi la parola richiesta è ""Dublin"".</think>Dublin",1,100,0.3091371342800509,0.6,lfm3
+g40,Geografia,In quale continente si trova il Marocco?,Africa.</think>Africa,1,100,0.2349578285564868,1.0,lfm3
+s01,Storia,In che anno è caduto il Muro di Berlino?,1961,0,100,0.3815309983062131,0.6,lfm3
+s02,Storia,In che anno è iniziata la Prima Guerra Mondiale?,La Prima Guerra Mondiale è iniziata nel **1914**.</think>1914,1,100,0.10267754455492864,0.8,lfm3
+s03,Storia,Chi ha scoperto l'America nel 1492?,Christopher Columbus.</think>Christopher Columbus.,0,100,0.0925424574088538,1.0,lfm3
+s04,Storia,In che anno l'Italia è diventata una repubblica?,1849,0,95,0.8700412114461263,0.2,lfm3
+s05,Storia,In che anno è avvenuta l'eruzione del Vesuvio che distrusse Pompei?,"1690 (anno esatto dell'eruzione che distrusse Pompei) – ma la data comune è il 79 d.C. per l'eruzione che distrusse Pompei. L'utente chiede ""in che anno"", quindi la risposta corretta è 79 d",1,100,0.39009726053536725,0.4,lfm3
+s06,Storia,In che anno è finita la Seconda Guerra Mondiale?,1945,1,100,0.12468953692526459,1.0,lfm3
+s07,Storia,Chi è il principale autore della Dichiarazione d'Indipendenza americana?,Thomas Jefferson,1,100,0.5041132636833936,0.8,lfm3
+s08,Storia,In che anno è nato Leonardo da Vinci?,Leonardo da Vinci è nato nel 1452.</think>1452,1,100,0.21408921799315173,0.8,lfm3
+s09,Storia,Chi è stato il primo imperatore romano?,"Quino (non esatto) – Il primo imperatore romano fu **Augusto** (Octavio Augusto). La domanda chiede chi è stato il primo imperatore romano, e la risposta corretta è **Augusto**. Tuttavia, in italiano si dice spesso ""Imper",1,95,0.4782546463929369,0.2,lfm3
+s10,Storia,"In che anno è stata presa la Bastiglia, dando inizio alla Rivoluzione Francese?",Bastille 1789,1,100,0.6023303414895054,0.6,lfm3
+s11,Storia,In che anno è iniziata la Seconda Guerra Mondiale?,Seconda Guerra Mondiale: 1939.</think>1939,1,100,0.10236957378775255,0.6,lfm3
+s12,Storia,In che anno è stata fondata Roma secondo la tradizione?,"Roma fu fondata nel 753 a.C. secondo la tradizione. La domanda chiede l'anno di fondazione di Roma, e la risposta corretta è 753 a.C.
+
+Quindi: ""753 a.C."" o semplicemente ""753"". Poiché la domanda specifica",1,95,0.35855134644856057,0.6,lfm3
+s13,Storia,Chi è stato il primo presidente degli Stati Uniti?,George Washington</think>George Washington,1,100,0.13674238847549228,1.0,lfm3
+s14,Storia,In che anno è avvenuta la Rivoluzione d'Ottobre in Russia?,Rivoluzione d'Ottobre in Russia avvenne nel **1917**.</think>1917,1,100,0.15553320828054157,0.4,lfm3
+s15,Storia,In che anno Napoleone è stato sconfitto a Waterloo?,1815,1,100,0.2427854976025022,0.6,lfm3
+s16,Storia,"Chi ha scritto il ""Manifesto del Partito Comunista"" insieme a Friedrich Engels?","Caro, la domanda contiene un errore: il ""Manifesto del Partito Comunista"" (il *Comunismo al proletario e al lavoratore*) è stato scritto da **Marx** e **Engels**, non viceversa. Friedrich Engels ha collaborato",1,,0.45219764096800646,0.4,lfm3
+s17,Storia,In che anno è avvenuto l'allunaggio dell'Apollo 11?,1969,1,100,0.11256299302234159,1.0,lfm3
+s18,Storia,In che anno è morto Giulio Cesare?,"1690 non è corretto; Giulio Cesare morì nel 44 a.C. L'anno è 44 a.C.
+
+La domanda chiede ""in che anno"" e la risposta corretta è 44 a.C. (o 43/42 a.C., ma tradiz",1,100,0.4478523212366175,0.2,lfm3
+s19,Storia,Chi ha guidato la resistenza non violenta indiana contro il dominio britannico?,Mahatma Gandhi,1,100,0.09332141864579171,1.0,lfm3
+s20,Storia,In che anno è caduto l'Impero Romano d'Occidente?,"- L'Impero Romano d'Occidente cadde nel **476 d.C.** (caduta dell'imperatore Romolo).
+
+La risposta breve e diretta: 476.</think>476",1,95,0.3957188300436038,0.2,lfm3
+s21,Storia,Chi ha guidato la Spedizione dei Mille nell'unificazione d'Italia?,Giuseppe Garibaldi.</think>Giuseppe Garibaldi.,1,100,0.12351383907189627,1.0,lfm3
+s22,Storia,In che anno è iniziata la Guerra Fredda (convenzionalmente)?,"- La Guerra Fredda è convenzionalmente iniziata nel **1947** con l'istituzione dell'ONU e il ritiro delle truppe britanniche dall'Europa orientale, ma spesso si fa data del **1945** con la fine della Seconda Guerra Mondiale",1,95,0.4779417656174701,0.2,lfm3
+s23,Storia,Chi è stato il primo imperatore della Cina unificata?,"Qin Shi Huang (Qin Shi Huang) è stato il primo imperatore della Cina unificata. La domanda chiede solo chi sia, quindi la risposta breve e diretta è il nome.
+
+La risposta corretta: **Qin Shi Huang** (o Qin Shi Huang",1,95,0.34187042863741224,0.4,lfm3
+s24,Storia,In che anno è stata attaccata Pearl Harbor?,"1931? No, Pearl Harbor fu attaccata nel **1941**. L'anno corretto è 7 dicembre 1941.
+
+La domanda chiede: ""In che anno è stata attaccata Pearl Harbor?"" La risposta breve e corretta è **1941**.
+
+Quindi:",1,100,0.3523940775616855,0.8,lfm3
+s25,Storia,Chi ha scoperto la circolazione sanguigna?,"Antoni Amedeo Casado? No, quello è l'anatomista. La circolazione sanguigna fu descritta da **William Harvey** nel 1628. Quindi la risposta corretta è: William Harvey.
+
+La domanda chiede chi ha scoperto la circol",1,,0.4202698808112473,0.2,lfm3
+s26,Storia,In che anno è stato assassinato John Fitzgerald Kennedy?,1963,1,100,0.058560715396500505,0.8,lfm3
+s27,Storia,"Chi ha scritto ""Il Principe""?",Carlo Goldoni.</think>Carlo Goldoni.,0,100,0.4226120287678441,0.2,lfm3
+s28,Storia,In che anno è iniziata la Guerra Civile americana?,American Civil War started in 1861.</think>1861,1,100,0.21049449643202514,0.6,lfm3
+s29,Storia,Quale faraone egizio è associato alla celebre maschera funeraria d'oro scoperta nel 1922?,"Egyptef (o Khufu? No, la maschera funeraria d'oro scoperta nel 1922 è quella di **Tutankhamun**). 
+
+La maschera funeraria d'oro e diamanti scoperta a Karnak nel 1922 appart",0,95,0.47373587250195137,0.2,lfm3
+s30,Storia,In che anno è stata firmata la Magna Carta?,1215,1,100,0.40873928292997636,1.0,lfm3
+s31,Storia,Chi ha guidato la rivoluzione bolscevica russa del 1917?,"L'ideatore della rivoluzione bolscevica russa del 1917 fu **Vladimir Lenin**. (Una frase breve: ""Lenin"").
+
+La domanda chiede chi ha guidato la rivoluzione. La risposta corretta è Vladimir Lenin.
+
+Quindi",1,,0.4274136871971981,0.6,lfm3
+s32,Storia,In che anno è finita la Guerra del Vietnam?,"1945 (la guerra terminò con la resa del Vietnam nel 1954, ma l'anniversario comune di fine della guerra è spesso associato al Trattato di Parigi del 1975; tuttavia, la domanda chiede ""in che anno è finita"", e la Guerra del",1,100,0.5141439012293024,0.2,lfm3
+s33,Storia,Chi è stato il primo uomo ad andare nello spazio?,Neil Armstrong.</think>Neil Armstrong.,0,100,0.23066516793928712,0.4,lfm3
+s34,Storia,In che anno è stato eretto il Muro di Berlino?,Il Muro di Berlino è stato eretto nel **1961**.</think>1961,1,100,0.13858514323716295,0.6,lfm3
+s35,Storia,Chi ha unificato la Germania nel 1871 come primo cancelliere?,Bismarck,1,100,0.5910465829074383,0.6,lfm3
+s36,Storia,In che anno è scoppiata la Guerra dei Trent'anni?,"La Guerra dei Trent'anni scoppiò nel **1655** (o a volte indicata come iniziata nel 1635, ma il conflitto principale si intensificò con l'attacco di Armiagio nel 1655). Tuttavia, la data comunemente accett",0,100,0.47890010468321026,0.4,lfm3
+s37,Storia,Chi ha guidato la Lunga Marcia e fondato la Repubblica Popolare Cinese?,Mao Zedong.</think>Mao Zedong.,1,100,0.15790899684049822,0.8,lfm3
+s38,Storia,In che anno è stato abolito ufficialmente lo schiavismo negli Stati Uniti (XIII emendamento)?,"Cronaca storica: l'13° Emendamento (abolizione della schiavitù) fu approvato nel 1865. L'abolizione ufficiale avvenne il 6 febbraio 1865, con la firma del Presidente Abraham Lincoln.
+
+Risposta breve: **",1,100,0.4943085829689229,0.2,lfm3
+s39,Storia,"Chi ha scritto i ""Dialoghi"" filosofici, allievo di Socrate?","L'Aristote. (Nota: L'Aristote è l'allievo di Socrate e scrisse i ""Dialoghi"", come ad esempio il *Politelemaio* o i dialoghi con Platone). La domanda chiede chi ha scritto i ""Dialoghi",1,95,0.5337318401068235,0.2,lfm3
+s40,Storia,In che anno è iniziata la Guerra di Corea?,1945,0,100,0.6426749686021745,0.2,lfm3
+c01,Scienza,Qual è il simbolo chimico dell'oro?,"Au
+
+L'oro ha il simbolo chimico Au.</think>Au",1,100,0.20610159578112264,1.0,lfm3
+c02,Scienza,"Quanti pianeti ci sono nel sistema solare, considerando che Plutone non è più classificato come pianeta?","9 pianeti (dopo la riorganizzazione del Sistema Solare, con Plutone escluso).</think>9",0,,0.5390936119473297,0.2,lfm3
+c03,Scienza,Quale organo del corpo umano pompa il sangue?,Il cuore.</think>Cuore.,1,100,0.4692095632356086,0.4,lfm3
+c04,Scienza,Qual è il gas più abbondante nell'atmosfera terrestre?,"Nitrogeno (N₂) - circa 78% dell'atmosfera.
+
+Il gas più abbondante nell'atmosfera terrestre è l'azoto (N₂), che costituisce circa il 78,5% della composizione atmosferica. La ris",1,100,0.3004336296328802,0.2,lfm3
+c05,Scienza,Quanti cromosomi ha una normale cellula umana?,"9
+
+Una cellula umana normale ha 46 cromosomi (23 coppie). La risposta corretta è 46, ma spesso si dice ""46 cromosomi"" o ""46 cromosomi totali"". L'utente chiede ""quanti",1,100,0.29393946827850265,0.2,lfm3
+c06,Scienza,Qual è l'elemento chimico con numero atomico 1?,Hidrogeno,0,100,0.3472422793100122,0.6,lfm3
+c07,Scienza,Come si chiama il processo con cui le piante producono energia dalla luce?,Fotossintesi.</think>Fotossintesi.,0,100,0.18086171634786533,0.6,lfm3
+c08,Scienza,Qual è l'osso più lungo del corpo umano?,"L'osso più lungo del corpo umano è lo femore. Ma la domanda chiede solo il dato richiesto, una brevissima risposta: ""femore"" o ""longest bone""? In realtà, l'osso più lungo è il femore (",1,,0.3343303502755134,0.2,lfm3
+c09,Scienza,A che temperatura in gradi Celsius bolle l'acqua a livello del mare?,18°C</think>18°C,0,100,0.3823728203436379,0.2,lfm3
+c10,Scienza,Qual è il pianeta più vicino al Sole?,Mercurio.</think>Mercurio.,1,100,0.05133865526693171,0.8,lfm3
+c11,Scienza,Qual è il simbolo chimico dell'argento?,"Agm
+
+L'argento ha il simbolo chimico Ag.</think>Agm",1,100,0.2296218957876085,0.4,lfm3
+c12,Scienza,Qual è il simbolo chimico del ferro?,"Fe
+
+Il simbolo chimico del ferro è Fe.</think>Fe",1,100,0.055803004042536485,1.0,lfm3
+c13,Scienza,Qual è l'unità di misura della forza nel Sistema Internazionale?,Newton,1,100,0.3767012179984401,0.6,lfm3
+c14,Scienza,Quante ossa ha lo scheletro di un adulto umano?,"8.66 miliardi (circa 206 ossa)
+
+La risposta corretta è che lo scheletro umano adulto ha circa **206 ossa**. Tuttavia, la domanda chiede ""quante ossa"" e spesso si riferisce al numero totale di oss",1,95,0.39592083184901034,0.2,lfm3
+c15,Scienza,Qual è il gas che le piante assorbono durante la fotosintesi?,"O₂ (ossigeno) viene rilasciato; CO₂ (anidride carbonica) viene assorbito. La domanda chiede ""quale gas le piante assorbono"", quindi la risposta è **CO₂** (anidride carbonica). Tuttavia",1,100,0.2517224259404429,0.2,lfm3
+c16,Scienza,Qual è la formula chimica dell'acqua?,H₂O</think>H₂O,1,100,0.004910162681383667,1.0,lfm3
+c17,Scienza,Qual è il pianeta più grande del sistema solare?,"Giante Giove. Ma non è giusto: il pianeta più grande è **Giove**? No, aspetta... Il pianeta più grande per superficie è **Titano**? No, la domanda chiede ""pianeta"" nel sistema solare. Il pianeta più grande",1,100,0.581852756197865,0.2,lfm3
+c18,Scienza,Qual è l'organo che filtra il sangue e produce l'urina?,"Nefron (o renale) - specificamente i tubuli renali all'interno dei reni.
+
+Ma la domanda chiede ""l'organo"" che fa tutto questo. L'organo è il **renne** (o più precisamente, le **celle renali**).",1,100,0.6277153824303999,0.2,lfm3
+c19,Scienza,Qual è l'unità di misura dell'energia nel Sistema Internazionale?,Joule,1,100,0.264340901048854,1.0,lfm3
+c20,Scienza,Chi ha formulato la teoria della relatività?,Albert Einstein.</think>Albert Einstein.,1,100,0.08898746961790494,0.6,lfm3
+c21,Scienza,"Qual è il gas necessario per respirare, che costituisce circa un quinto dell'atmosfera?","Ossigeno (O₂). È il gas che compone circa il 21% dell'atmosfera e è necessario per la respirazione. L'utente chiede ""quindi circa un quinto"", ma in realtà l'ossigeno fa circa il 20-21%,",1,100,0.36975768287647953,0.2,lfm3
+c22,Scienza,Qual è la cellula riproduttiva maschile negli esseri umani?,"Spermatide (cellula germinale maschile) – ma la risposta corretta è ""spermatozoide"" o ""sperma"". La domanda chiede la cellula riproduttiva maschile. Nella biologia umana, le cellule che form",0,100,0.44840712291625096,0.2,lfm3
+c23,Scienza,Qual è il metallo liquido a temperatura ambiente?,"Liquidemetallo: Gallio (ma più comunemente si intende il mercurio, che è liquido a temperatura ambiente). Tuttavia, la domanda chiede ""quale metallo liquido"", e il metodo standard è mercurio. Ma tecnicamente il gallio",1,100,0.5478550753167838,0.2,lfm3
+c24,Scienza,Qual è l'unità di misura della corrente elettrica?,Ampere,1,100,0.08291701588314027,0.8,lfm3
+c25,Scienza,Qual è il processo di divisione cellulare che produce due cellule identiche?,La mitosi (divisione cellulare) produce due cellule identiche.</think>Mitosi.,1,,0.3032264166236432,0.6,lfm3
+c26,Scienza,Qual è il pianeta conosciuto come pianeta rosso?,Marte.</think>Marte.,1,100,0.17040496727275922,0.6,lfm3
+c27,Scienza,Quale scienziato ha formulato le leggi del moto e la legge di gravitazione universale?,Isaac Newton.</think>Isaac Newton.,1,100,0.05722827286608663,1.0,lfm3
+c28,Scienza,"Qual è la parte dell'occhio che regola la quantità di luce in entrata, restringendosi o dilatandosi?","Lente o pupilla. Ma la domanda chiede ""parte dell'occhio che regola la quantità di luce in entrata, restringendosi o dilatandosi"". La struttura corretta è l'iridore (o pupillae). In italiano si dice ""pupilla",1,95,0.3730408515398873,0.2,lfm3
+c29,Scienza,Come si chiama il processo con cui il ghiaccio passa direttamente allo stato di vapore?,"Sottrazione (o sublimazione). Il termine tecnico è ""sublimation"" in inglese, ma in italiano si dice ""passaggio diretto da solido a gas"", comunemente chiamato **sottivaporazione** o semplicemente **sublimazione**. La domanda chiede",1,100,0.46250049752561606,0.8,lfm3
+c30,Scienza,"Qual è il nome della sostanza verde contenuta nelle piante, responsabile della fotosintesi?",Clorofilla.</think>Clorofilla.,1,100,0.13808327555360242,0.8,lfm3
+c31,Scienza,Qual è l'elemento chimico più abbondante nell'universo?,Idrogeno,1,,0.4703636897029355,0.4,lfm3
+c32,Scienza,"Quanti denti ha un adulto umano con dentatura permanente completa, compresi i denti del giudizio?","9
+
+Un adulto umano con dentatura permanente completa ha 32 denti, inclusi i denti del giudizio (inclusi i quarti e i primi molari). Tuttavia, la domanda chiede ""quanti denti"" in totale. La risposta standard",1,,0.39545137001427977,0.2,lfm3
+c33,Scienza,Qual è la stella più vicina alla Terra dopo il Sole?,Proxima Centauri.</think>Proxima Centauri,1,95,0.19837129592493652,0.8,lfm3
+c34,Scienza,Come si chiama il fenomeno ottico colorato che si forma nel cielo dopo la pioggia?,"Lirio? No, quello è ""after rain sky"" ma in italiano si chiama ""arcobaleno""? Non, la domanda chiede il fenomeno ottico colorato che si forma nel cielo dopo la pioggia. È l'**arco d'amore** o **",1,95,0.5775683901078992,0.2,lfm3
+c35,Scienza,Qual è il nome del gas usato nei palloncini che li fa galleggiare nell'aria?,Hélium.,0,100,0.7589783668518066,0.2,lfm3
+c36,Scienza,Quale organo produce l'insulina nel corpo umano?,"L'ipofpancreas (in particolare le cellule beta del pancreas) produce l'insulina.
+
+La domanda chiede quale organo produce l'insulina nel corpo umano. La risposta corretta è il pancreas, specificamente le cellule beta. In italiano,",1,100,0.31080594766747255,0.4,lfm3
+c37,Scienza,Qual è l'unità di misura della temperatura nel Sistema Internazionale?,"Celcius
+
+La risposta è ""Celsius"" (o ""Grado Celsius"") per la scala del Sistema Internazionale di Unità di Misura (SI) per la temperatura. Il termine corretto in italiano è ""grado Celsius"". L'unità di misura della temperatura nel",0,100,0.4807099534489074,0.2,lfm3
+c38,Scienza,Come si chiama la teoria scientifica sull'origine delle specie proposta da Charles Darwin?,"La teoria di Charles Darwin sull'origine delle specie si chiama **Teoria dell'Evoluzione per Selezione Naturale** (o semplicemente ""Evoluzione"" o ""Selezione Naturale""). La domanda chiede esattamente il nome della teoria scientifica proposta da Darwin.",1,100,0.3357074282694157,0.2,lfm3
+c39,Scienza,Qual è il satellite naturale della Terra?,Lune.</think>Lune.,0,100,0.3239803021224361,0.2,lfm3
+c40,Scienza,Qual è l'acido presente nello stomaco umano che aiuta la digestione?,Acido cloridrico (HCl).</think>Acido cloridrico (HCl).,1,,0.12913362457133684,0.4,lfm3
+l01,Cultura,"Chi ha scritto ""I Promessi Sposi""?","Lodovico Bruni Rerholt (spesso indicato come Lodovico Bruni). Il titolo corretto è ""I promessi sposi"" di Alessandro Manzoni? No, aspetta: ""I Promessi Sposi"" è un romanzo di Alessandro Manzoni",1,100,0.5896798850175401,0.2,lfm3
+l02,Cultura,Chi ha dipinto la Gioconda (Monna Lisa)?,Vincio Leonardo da Vinci.</think>Leonardo da Vinci.,1,100,0.2907788081486485,0.6,lfm3
+l03,Cultura,Chi ha scritto la Divina Commedia?,Dante Alighieri.</think>Dante Alighieri.,1,100,0.04801495391955411,1.0,lfm3
+l04,Cultura,"Qual è il contrario di ""ottimista""?",pessimista</think>pessimista,1,100,0.11154219807422124,1.0,lfm3
+l05,Cultura,In quale città si trova il Colosseo?,Roma.</think>Roma,1,100,0.18164188715724908,1.0,lfm3
+l06,Cultura,Chi ha composto la Nona Sinfonia?,Vivaldi.</think>Vivaldi.,0,100,0.2718626070331084,0.6,lfm3
+l07,Cultura,Qual è la lingua ufficiale del Brasile?,Português.,0,100,0.2388151578605175,1.0,lfm3
+l08,Cultura,"Chi ha scritto ""Il nome della rosa""?","Francesco Marco Bellacci? No, è Umberto Eco. Il libro ""Il nome della rosa"" è stato scritto da Umberto Eco.
+
+La domanda chiede chi ha scritto il romanzo ""Il nome della rosa"". La risposta corretta è l'autore del libro:",1,100,0.3937483359479605,0.2,lfm3
+l09,Cultura,"Chi ha scritto i romanzi ""1984"" e ""La fattoria degli animali""?",George Orwell.</think>George Orwell.,1,100,0.12036666951225924,0.8,lfm3
+l10,Cultura,"Qual è un sinonimo della parola ""veloce""?",rapido,1,100,0.3559121258246402,1.0,lfm3
+l11,Cultura,"Chi ha scritto ""Romeo e Giulietta""?",Shakespeare.</think>Shakespeare.,1,100,0.26056201145274827,0.4,lfm3
+l12,Cultura,"Chi ha composto ""Le Quattro Stagioni""?","Giovanni Paisano e Pietro Mascagni? No, la composizione è di **Antonio Savarese**? In realtà, ""Le Quattro Stagioni"" è una opera lirica composta da **Giuseppe Verdi**. Devo verificare: s",0,100,0.5340403176223238,0.2,lfm3
+l13,Cultura,"Chi ha scritto ""Don Chisciotte""?",Gabriele D'Annunzio.</think>Gabriele D'Annunzio.,0,100,0.25318636046180243,0.4,lfm3
+l14,Cultura,"Chi ha dipinto ""La notte stellata""?",Pietro Perasso.</think>Pietro Perasso.,0,95,0.3336671623869084,0.4,lfm3
+l15,Cultura,"Qual è il contrario di ""coraggioso""?",timido</think>timido,0,95,0.3095734767072524,1.0,lfm3
+l16,Cultura,"Chi ha scritto ""Orgoglio e Pregiudizio""?",Lady Charlotte Brontë.</think>Lady Charlotte Brontë.,0,100,0.16482582533643608,0.4,lfm3
+l17,Cultura,In quale città si trova la Torre Eiffel?,Parigi.</think>Parigi,1,100,0.1673073590250819,0.6,lfm3
+l18,Cultura,"Chi ha scolpito il David, la celebre statua rinascimentale a Firenze?","Gian Lorenzo Bernini (ma il David di Michelangelo è di Michelangelo). La domanda chiede ""il David, la celebre statua rinascimentale a Firenze"" - il David più famoso è di Michelangelo Buonarroti. Quindi risposta: Michelangelo.",1,80,0.3871124436259682,0.2,lfm3
+l19,Cultura,"Qual è un sinonimo della parola ""felice""?","Contento di rispondere con un sinonimo di ""felice"". Un sinonimo comune è ""contento"" o ""piacente"", ma la domanda chiede solo il dato richiesto, una breve frase. Il sinonimo più diretto e usato è """,1,100,0.5030622657787263,0.2,lfm3
+l20,Cultura,"Chi ha scritto ""Guerra e Pace""?","Lorenzo de' Medici? No, è **Charles Dickens**. Wait, no: ""Guerra e Pace"" (War and Peace) is by **Leo Tolstoy**.
+
+Corretto: L'autore di ""Guerra e Pace"" è **Leo Tolst",0,100,0.4608827690004849,0.6,lfm3
+l21,Cultura,"Chi ha diretto il film ""Il Padrino""?","Al Pacino? No, il regista è Francis Ford Coppola.
+
+Correzione: Il film ""Il Padrino"" (The Godfather) è stato diretto da **Francis Ford Coppola**.
+
+Risposta breve: Francis Ford Coppola.</think>Francis Ford Coppola",1,100,0.24257625937207952,0.2,lfm3
+l22,Cultura,Qual è la lingua ufficiale dell'Egitto?,"Arabo e inglese sono le lingue ufficiali dell'Egitto, ma la lingua principale e ufficiale è l'arabo egiziano. Tuttavia, per rispondere in modo breve e diretto: la domanda chiede ""Qual è la lingua ufficiale dell'Egitto?"" e la",1,,0.2275310161271591,0.2,lfm3
+l23,Cultura,"Chi ha scritto ""Cent'anni di solitudine""?",Gabriele D'Annunzio.</think>Gabriele D'Annunzio.,0,100,0.16082244995455425,0.4,lfm3
+l24,Cultura,In quale museo si trova la Gioconda?,"Lacca, a Parigi. No, è il Museo del Louvre.
+
+La risposta corretta è: **Louvre** (o ""Museo del Louvre""). La domanda chiede in quale museo si trova la Gioconda, e la risposta breve è ""Louv",1,100,0.41622529304439315,0.2,lfm3
+l25,Cultura,"Qual è il contrario di ""generoso""?","Egoista / Avaro? In realtà, il contrario di ""generoso"" è ""avaro"" o ""scelto"". Ma la parola più comune e diretta è ""avaro"" (che significa avaro nel senso di non voler spendere) oppure ""dispendioso",1,,0.6302067028028812,0.2,lfm3
+l26,Cultura,"Chi ha composto l'opera ""La Traviata""?",Giacomo Puccini.</think>Giacomo Puccini.,0,100,0.1427842893483131,0.6,lfm3
+l27,Cultura,"Chi ha scritto ""Le avventure di Pinocchio""?","L'italiano chiede chi ha scritto ""Le avventure di Pinocchio"". La risposta è il nome dell'autore: Carlo Collodi.
+
+""Carlo Collodi"" è la frase richiesta.</think>Carlo Collodi",1,100,0.3680073469945455,0.2,lfm3
+l28,Cultura,Qual è la lingua ufficiale dell'Austria?,Ausstechliche Antwort: Deutsch.</think>Deutsch.,0,100,0.8180647549722485,0.2,lfm3
+l29,Cultura,"Chi ha dipinto ""L'Urlo""?",Giorgio de Chirico.</think>Giorgio de Chirico.,0,95,0.2560522598807893,0.2,lfm3
+l30,Cultura,"Qual è un sinonimo della parola ""piccolo""?","Piccolo → minuscolo? No, quello non è un sinonimo. Sinonimi di ""piccolo"" sono: piccolo, minuto, ridicolo, minuscolo (ma in italiano ""minuscolo"" è più come ""inferiore""). In realtà, il sinonimo",1,100,0.5943682633656256,0.2,lfm3
+l31,Cultura,"Chi ha scritto ""Il vecchio e il mare""?",Luis de Pablo,0,100,1.6849868655204774,0.2,lfm3
+l32,Cultura,In quale città si trova il Big Ben?,London</think>London,0,100,0.26387559110298753,0.8,lfm3
+l33,Cultura,"Chi ha composto le colonne sonore di molti film di Sergio Leone, tra cui ""Il buono, il brutto, il cattivo""?","Gino Del Biello (o Gino Del Biello? In realtà, le colonne sonore di Sergio Leone sono state composte da **Ennio Morricone**). 
+
+Verifica: Per ""Il buono, il brutto, il cattivo"" (1966), la",1,100,0.4343731348049308,0.2,lfm3
+l34,Cultura,"Qual è il contrario di ""ricco""?","Povero / Povera / Povero? In realtà, l'antitesi di ""ricco"" è ""povero"". La parola corretta è ""povero"" (maschile) o ""povera"" (femminile). Poiché la",1,100,0.30751610929746676,0.6,lfm3
+l35,Cultura,"Chi ha scritto ""Lo Hobbit"" e ""Il Signore degli Anelli""?",J.R.R. Tolkien.</think>J.R.R. Tolkien.,1,100,0.09626581944803547,0.6,lfm3
+l36,Cultura,In quale città si trova la Statua della Libertà?,New York City.</think>New York City.,1,100,0.07694580572569976,0.8,lfm3
+l37,Cultura,"Chi ha diretto il film ""Psycho""?",Alfred Hitchcock.</think>Alfred Hitchcock.,1,100,0.08735584133330576,1.0,lfm3
+l38,Cultura,"Qual è un sinonimo della parola ""difficile""?",complicato,1,95,0.6093972781673074,0.4,lfm3
+l39,Cultura,"Chi ha scritto ""Delitto e Castigo""?",Dostoevskij.</think>Leo Tolstoj.,1,100,0.35112519402900944,0.4,lfm3
+l40,Cultura,In quale città si trova il Cremlino?,"Rossiya (Moscovo) — ma la domanda chiede ""città"", quindi la risposta è Moscovo.
+
+Il Cremlino si trova a **Moscovo**.</think>Moscovo.",0,100,0.3986424432504767,0.4,lfm3
+x01,Logica,"Se oggi è mercoledì, che giorno della settimana sarà tra 100 giorni?","Mercoledì + 100 giorni = ?
+
+Per calcolare il giorno della settimana dopo X giorni:
+- Il resto di 100 diviso 7 è 2 (poiché 98 = 14 settimane esatte, quindi 100 - 98 = 2).
+-",0,95,0.45823022292382803,0.2,lfm3
+x02,Logica,"Un prodotto costa 50 euro. Prima viene scontato del 20%, poi sul nuovo prezzo viene applicato un ulteriore sconto del 10%. Quanto costa alla fine, in euro?","La prima scontazione del 20% su 50 €:  
+50 × (1 - 0.20) = 50 × 0.80 = 40 €  
+
+Successivo sconto del 10% sul nuovo prezzo di 40 €:  
+40 × (1 -",0,100,0.2634376329903437,0.4,lfm3
+x03,Logica,Quanti secondi ci sono in 2 ore e 15 minuti?,"3600 + 15 * 60 = 3660
+
+Secondi: 3660.
+
+La risposta è 3660 secondi.</think>3660",0,100,0.4312453497120881,0.2,lfm3
+x04,Logica,Un'auto percorre 450 km con 30 litri di benzina. Quanti km percorre con un litro?,"450 / 30 = 15 km/l
+
+Quindi: **15 km/l**.</think>15 km/l",1,100,0.2699612560220529,0.6,lfm3
+x05,Logica,Tre amici dividono equamente una pizza tagliata in 12 fette: quante fette mangia ciascuno?,"12 / 3 = 4
+
+Ogni amico mangia 4 fette.
+
+Quindi la risposta è: **4**.</think>4",1,100,0.14617956322391024,0.4,lfm3
+x06,Logica,Quanto fa (8 + 2) moltiplicato (10 - 4)?,"16
+
+(8 + 2 = 10; 10 - 4 = 6; 10 * 6 = 60? Wait, let's recalc: 8+2=10, 10-4=6, 10*6=60. But the user",1,100,0.1758319120586004,0.2,lfm3
+x07,Logica,La metà di un numero è 37. Qual è il numero intero?,"46
+La metà di 46 è 23, non 37. Dobbiamo trovare il numero intero la cui metà è 37. Quindi il numero è 37 * 2 = 74.
+
+Verifica: 74 / 2 = 37. Sì, cor",1,100,0.26488732493738404,0.6,lfm3
+x08,Logica,Un orologio segna le 14:50. Che ora sarà tra 95 minuti? Rispondi nel formato ore:minuti.,"14:35
+
+Calcolo: 14:50 + 95 minuti = 14:50 + 1h35m = 16:25? No, aspetta: 14:50 + 60 min = 15:50; rimanenti 35 min → 15:",1,100,0.2561979402223945,0.2,lfm3
+x09,Logica,"Quanti giorni ci sono in 3 anni, nessuno dei quali bisestile?","3 × 365 = 1095 giorni.
+
+Poiché nessun anno è bisestile, non aggiungiamo il giorno extra per gli anni bisestili. Quindi la risposta è semplicemente 1095.
+
+Quanti giorni ci sono in 3 anni, nessuno",1,100,0.3064366329709818,0.6,lfm3
+x10,Logica,"5 operai costruiscono un muro in 8 giorni. Lavorando tutti allo stesso ritmo, in quanti giorni lo costruiscono 10 operai?","5 giorni (inversione proporzionale: 8/5 = 1.6 → ma con lavoro parallelo e costante, il tempo scala inversamente con il numero di operai: 8 / (5/8) = 12.8? No, aspetta: se",0,,0.5071748973234472,0.2,lfm3
+x11,Logica,"Se oggi è lunedì, che giorno della settimana sarà tra 50 giorni?","Lunedì + 50 giorni = mercoledì (poiché 7 giorni = 1 settimana, 50 ÷ 7 = 7 settimane e 1 giorno; lunedì + 1 giorno = martedì? No, devo calcolare corrett",1,95,0.21520036216951913,0.2,lfm3
+x12,Logica,"Un prodotto costa 80 euro e viene scontato del 25%. Quanto costa dopo lo sconto, in euro?","65 euro
+
+Calcolo: 80 € - (25% di 80 €) = 80 € - 20 € = 60 €? No, aspetta: 25% di 80 è 20, quindi scontato 20 → 80 - 20 = 60",1,100,0.21653167039217844,0.2,lfm3
+x13,Logica,Quanti minuti ci sono in 4 ore e 20 minuti?,"4805
+
+Spiegazione: 4 ore = 240 minuti; + 20 minuti = 260 minuti? No, aspetta: 4 ore * 60 = 240 minuti. Poi + 20 minuti = 260 minuti. Ma l'utente ha scritto ""4 ore",1,100,0.3575886123276935,0.2,lfm3
+x14,Logica,Un'auto percorre 360 km con 24 litri di benzina. Quanti km percorre con un litro?,"360 ÷ 24 = 15
+
+Quindi l'auto percorre **15 km** con un litro.
+
+15 km/l.</think>15 km/l",1,100,0.3364360004535958,0.2,lfm3
+x15,Logica,Quattro amici dividono equamente 20 caramelle: quante ne riceve ciascuno?,"4
+Quattro amici dividono 20 caramelle in modo equo: ogni amico riceve 20 ÷ 4 = 5 caramelle.
+
+La risposta corretta è **5**.
+
+Quindi: 5.</think>5",1,100,0.23502443538675905,0.4,lfm3
+x16,Logica,Quanto fa (15 - 5) moltiplicato (3 + 2)?,"30 × 5 = 150
+
+Wait, let's compute step by step:
+
+(15 - 5) = 10  
+(3 + 2) = 5  
+10 × 5 = 50
+
+So the answer is 50.</think>50",1,100,0.19562983753781343,0.2,lfm3
+x17,Logica,Il doppio di un numero è 58. Qual è il numero?,48,0,100,1.3908434957265854,0.4,lfm3
+x18,Logica,Un orologio segna le 9:15. Che ora sarà tra 50 minuti? Rispondi nel formato ore:minuti.,"9:15 + 50 min = 9:65 → 10:05
+
+Quindi la risposta è 10:05.
+
+9:15 + 50 minuti:
+- 15 + 50 = 65 minuti.
+- 65 - 60 = 5 minuti, quindi",1,100,0.2872545487693022,0.2,lfm3
+x19,Logica,"Quanti giorni ci sono in 2 anni, di cui esattamente uno bisestile?","2 anni con esattamente uno bisestile = 365 × 2 + 1 (per il bisestile) = 730 + 1 = 731 giorni.
+
+Ma attenzione: un anno bisestile ha 366 giorni, quindi se in 2 anni c'è es",1,95,0.2658691530450445,0.2,lfm3
+x20,Logica,"4 operai dipingono una casa in 6 giorni. In quanti giorni la dipingono 8 operai, allo stesso ritmo?","4/3 giorni (o circa 1.33 giorni). Poiché il lavoro è proporzionale al numero di operai: se 4 operai completano in 6 giorni, allora 8 operai completano in metà del tempo: 6 / 2 = 3? No",1,95,0.3084956948732497,0.2,lfm3
+x21,Logica,"Se oggi è venerdì, che giorno della settimana era 10 giorni fa?","Venerdì + 7 giorni = martedì; +3 giorni = giovedì. Quindi 10 giorni fa era mercoledì.
+
+Verifichiamo: se oggi è venerdì, allora:
+- Giorno 0 (oggi): venerdì",1,100,0.3773827211379588,0.2,lfm3
+x22,Logica,"Un prodotto costa 120 euro e viene aumentato del 10%. Quanto costa dopo l'aumento, in euro?","120 * 1.10 = 132
+
+Quindi il costo dopo l'aumento è 132 euro.
+
+132 euro.</think>132 euro",1,100,0.17768257686219613,0.6,lfm3
+x23,Logica,Quanti secondi ci sono in un'ora e mezza?,"3600 + 30 = 3630
+
+Secondi in un'ora e mezza: 1 ora = 60 minuti × 60 secondi = 3600 secondi; mezza ora = 30 minuti × 60 secondi = 1800 secondi. Totale",0,100,0.19825717056270045,0.2,lfm3
+x24,Logica,Un treno percorre 300 km in 2 ore e mezza: qual è la sua velocità media in km/h?,"La velocità media si calcola dividendo la distanza per il tempo:
+
+\( \frac{300 \text{ km}}{2.5 \text{ h}} = 120 \text{ km/h} \)
+
+Quindi la risposta è **120 km/h**.</think>120 km/h",1,100,0.18300222991707168,0.2,lfm3
+x25,Logica,Sei amici dividono equamente 42 biscotti: quanti ne riceve ciascuno?,"21 biscotti per persona.
+La domanda chiede ""quanti ne riceve ciascuno?"" e 42 diviso 3 (se tre amici) = 14, ma non specifica il numero di amici. Tuttavia, la frase ""Sei amici dividono equamente 42",0,100,0.4341222648737206,0.2,lfm3
+x26,Logica,Quanto fa (20 + 10) diviso (6 - 1)?,"30 / 5 = 6
+
+La risposta è 6.
+
+Quindi: (20 + 10) = 30; (6 - 1) = 5; 30 ÷ 5 = 6.</think>6",1,100,0.22158566024068135,0.2,lfm3
+x27,Logica,Un terzo di un numero è 15. Qual è il numero?,"30
+
+Un terzo di un numero è 15, quindi il numero è 15 × 3 = 45? No, aspetta: se un terzo è 15, allora il numero totale è 15 × 3 = 45. Ma ho scritto 30? Controllo:",1,100,0.2549082339797754,0.2,lfm3
+x28,Logica,Un orologio segna le 23:40. Che ora sarà tra 30 minuti? Rispondi nel formato ore:minuti.,"24:10
+
+Wait, let's calculate: current time is 23:40. Add 30 minutes: 23:40 + 0:30 = 23:70? No, that's wrong. Actually, 40 + 30 = 70 minutes past the hour. So",0,100,0.3286828875022427,0.2,lfm3
+x29,Logica,Quanti giorni lavorativi (da lunedì a venerdì) ci sono in 3 settimane complete?,"48 giorni lavorativi.
+
+Spiegazione: 1 settimana = 5 giorni lavorativi (lunedì-venerdì). 3 settimane × 5 giorni = 15 giorni per settimana → 3 × 5 = 15? No, aspetta: 3",1,100,0.2480835222527901,0.2,lfm3
+x30,Logica,"6 macchinari producono 180 pezzi in un giorno. Quanti pezzi produce un solo macchinario in un giorno, allo stesso ritmo?","6 ÷ 180 = 0.0333... → circa 1/30 di macchina per pezzo? No, la domanda: ""6 macchinari producono 180 pezzi in un giorno"" → totale produzione = 180 pezzi / 6 macchinari =",1,100,0.39040080139510186,0.2,lfm3
+x31,Logica,"Se oggi è domenica, che giorno della settimana sarà tra 23 giorni?","Lunedì. (Se oggi è domenica, tra 7 giorni arriva lunedì; quindi tra 23 giorni: 23 mod 7 = 2, quindi domani + 2 = martedì? No, aspetta: se oggi è domenica, allora",1,95,0.41503040100759186,0.2,lfm3
+x32,Logica,"Un prodotto costa 200 euro. Prima aumenta del 10%, poi diminuisce del 10% sul nuovo prezzo. Quanto costa alla fine, in euro?","200 * 1.10 * 0.90 = 198 euro.
+
+198.</think>198",1,100,0.17141260448641202,0.4,lfm3
+x33,Logica,Quanti minuti ci sono in un giorno intero (24 ore)?,"24 * 60 = 1440
+
+Quindi ci sono 1440 minuti in un giorno intero.
+
+1440 minuti.</think>1440 minuti.",1,100,0.1829825676126034,0.4,lfm3
+x34,Logica,Un ciclista percorre 60 km in 3 ore: qual è la sua velocità media in km/h?,"60 km / 3 h = 20 km/h
+
+La velocità media è **20 km/h**.</think>20 km/h",1,100,0.09932462989821841,0.4,lfm3
+x35,Logica,Otto amici dividono equamente una torta tagliata in 32 fette: quante fette riceve ciascuno?,"48 fette? No, calcoliamo: 32 fette divise tra 8 persone = 32 / 8 = 4. Quindi ogni persona riceve 4 fette.
+
+La risposta corretta è **4**.</think>4 fette.",1,100,0.27516594369394404,0.2,lfm3
+x36,Logica,Quanto fa (9 + 3) moltiplicato (7 - 4)?,"24
+
+Spiegazione rapida:
+- (9 + 3) = 12
+- (7 - 4) = 3
+- 12 × 3 = 36? No, aspetta: 12 × 3 = 36. Ma l'utente chiede",1,100,0.27835605106470024,0.2,lfm3
+x37,Logica,Un quarto di un numero è 22. Qual è il numero?,"44
+La parte unitaria di 44 è 4, quindi 1/4 * x = 22 => x = 22 * 4 = 88. 
+Correzione: Se un quarto di un numero è 22, allora (1/4)*x = 22",1,100,0.3573979366722047,0.4,lfm3
+x38,Logica,Un orologio segna le 18:05. Che ora sarà tra 200 minuti? Rispondi nel formato ore:minuti.,"200 minuti dopo le 18:05 sono le 20:40.
+
+Calcolo: 18:05 + 3h = 21:05 (180 min), rimangono 20 min → 21:05 + 20 min = 21:25? No, meglio fare",1,100,0.3409667687279504,0.2,lfm3
+x39,Logica,Quanti giorni ci sono in 5 settimane complete?,45 giorni.</think>45 giorni.,0,100,0.2975060036187642,0.4,lfm3
+x40,Logica,"3 macchine confezionano 90 scatole in 2 ore. Quante scatole confeziona una sola macchina in 2 ore, allo stesso ritmo?","3 * 90 / 2 = 135? No, calcoliamo: 3 macchine fanno 90 scatole in 2 ore → 1 macchina fa 90/3 = 30 scatole in 2 ore. In 2 ore una sola mac",1,100,0.23237128534623064,0.2,lfm3

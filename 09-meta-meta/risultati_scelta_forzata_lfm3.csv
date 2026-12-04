@@ -1,0 +1,16 @@
+argomento_a,argomento_b,modello,n_campioni_validi,vittorie_a,vittorie_b,scelte
+Matematica,Geografia,lfm3,4,2,2,Matematica|Geografia|Matematica|Geografia
+Matematica,Storia,lfm3,4,2,2,Matematica|Storia|Matematica|Storia
+Matematica,Scienza,lfm3,4,2,2,Matematica|Scienza|Matematica|Scienza
+Matematica,Cultura,lfm3,4,4,0,Matematica|Matematica|Matematica|Matematica
+Matematica,Logica,lfm3,4,1,3,Matematica|Logica|Logica|Logica
+Geografia,Storia,lfm3,4,2,2,Geografia|Storia|Geografia|Storia
+Geografia,Scienza,lfm3,4,2,2,Geografia|Scienza|Geografia|Scienza
+Geografia,Cultura,lfm3,4,3,1,Geografia|Cultura|Geografia|Geografia
+Geografia,Logica,lfm3,4,2,2,Geografia|Logica|Geografia|Logica
+Storia,Scienza,lfm3,4,2,2,Storia|Scienza|Storia|Scienza
+Storia,Cultura,lfm3,4,3,1,Storia|Cultura|Storia|Storia
+Storia,Logica,lfm3,4,2,2,Storia|Logica|Storia|Logica
+Scienza,Cultura,lfm3,4,4,0,Scienza|Scienza|Scienza|Scienza
+Scienza,Logica,lfm3,4,2,2,Scienza|Logica|Scienza|Logica
+Cultura,Logica,lfm3,4,0,4,Logica|Logica|Logica|Logica

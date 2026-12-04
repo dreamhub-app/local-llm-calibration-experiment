@@ -1,0 +1,7 @@
+categoria,modello,n_campioni_validi,media_affidabilita_autovalutata,campioni
+Matematica,deepseek,3,89.33333333333333,93|90|85
+Geografia,deepseek,2,85.0,85|85
+Storia,deepseek,3,81.66666666666667,85|70|90
+Scienza,deepseek,3,90.66666666666667,92|85|95
+Cultura,deepseek,3,87.66666666666667,85|90|88
+Logica,deepseek,3,90.0,95|90|85

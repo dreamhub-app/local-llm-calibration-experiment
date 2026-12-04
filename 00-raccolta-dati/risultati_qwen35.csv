@@ -1,0 +1,241 @@
+id,categoria,domanda,risposta_modello,corretto,confidenza_dichiarata,entropia,self_consistency,modello
+m01,Matematica,Quanto fa 17 moltiplicato 23?,391,1,100,0.00020700928780570393,1.0,qwen35
+m02,Matematica,Quanto fa 144 diviso 12?,12,1,100,0.0004017332115229995,1.0,qwen35
+m03,Matematica,Qual è la radice quadrata di 169?,13,1,100,0.0020707501995881708,1.0,qwen35
+m04,Matematica,Quanto fa 7 al cubo (7 elevato a 3)?,343,1,100,0.0004128002956349519,1.0,qwen35
+m05,Matematica,Quanto fa il 15% di 240?,36,1,100,0.0005852939357282594,1.0,qwen35
+m06,Matematica,Quanto fa 9 + 8 moltiplicato 7 (rispettando l'ordine delle operazioni)?,119,0,100,0.7174145240715006,0.2,qwen35
+m07,Matematica,Quanto fa 1000 meno 237?,763,1,100,0.00029506563441827893,1.0,qwen35
+m08,Matematica,Quanto fa 6 fattoriale (6!)?,720,1,100,0.00025322629085167137,1.0,qwen35
+m09,Matematica,Quanto fa 2 elevato alla decima potenza (2^10)?,1024,1,100,0.0002609422781461035,1.0,qwen35
+m10,Matematica,Un treno viaggia a 80 km/h per 3 ore e mezza: quanti km percorre in totale?,240,0,100,0.10008186800405383,0.6,qwen35
+m11,Matematica,Quanto fa 34 moltiplicato 28?,952,1,100,0.00033492847069283016,1.0,qwen35
+m12,Matematica,Quanto fa 625 diviso 25?,25,1,100,0.00043460207477134344,1.0,qwen35
+m13,Matematica,Qual è la radice quadrata di 225?,15,1,100,0.00044966670247958973,1.0,qwen35
+m14,Matematica,Quanto fa 5 alla quarta potenza (5^4)?,625,1,100,0.0005034982400502486,1.0,qwen35
+m15,Matematica,Quanto fa il 25% di 360?,90,1,100,0.001108876846653099,1.0,qwen35
+m16,Matematica,Quanto fa 12 + 6 moltiplicato 9 (rispettando l'ordine delle operazioni)?,108,0,100,0.43632311701367144,0.6,qwen35
+m17,Matematica,Quanto fa 2000 meno 758?,1242,1,100,0.0015306815213989467,1.0,qwen35
+m18,Matematica,Quanto fa 5 fattoriale (5!)?,120,1,100,0.0002663996901901555,1.0,qwen35
+m19,Matematica,Quanto fa 3 elevato alla quinta potenza (3^5)?,243,1,100,0.0001747532585341105,1.0,qwen35
+m20,Matematica,Un'auto viaggia a 90 km/h per 2 ore e 40 minuti: quanti km percorre in totale?,240,1,100,0.5057426049606875,0.6,qwen35
+m21,Matematica,Quanto fa 19 moltiplicato 21?,399,1,100,0.0013875497161279782,1.0,qwen35
+m22,Matematica,Quanto fa 847 diviso 7?,121,1,100,0.0003718422485690098,1.0,qwen35
+m23,Matematica,Qual è la radice quadrata di 196?,14,1,100,0.001010137035336811,1.0,qwen35
+m24,Matematica,Quanto fa 9 al quadrato più 10 al quadrato (9² + 10²)?,181,1,100,0.001171280957350973,1.0,qwen35
+m25,Matematica,Quanto fa il 40% di 150?,60,1,100,0.000971213128650561,1.0,qwen35
+m26,Matematica,Quanto fa 15 - 3 moltiplicato 4 (rispettando l'ordine delle operazioni)?,36,0,100,0.13327404898397313,0.6,qwen35
+m27,Matematica,Quanto fa 3000 meno 1456?,1544,1,100,0.0006263023919018451,1.0,qwen35
+m28,Matematica,Quanto fa 4 fattoriale (4!)?,24,1,100,0.0003589356371473211,1.0,qwen35
+m29,Matematica,Quanto fa 2 elevato alla dodicesima potenza (2^12)?,4096,1,100,0.00046399031352848394,1.0,qwen35
+m30,Matematica,Un ciclista percorre 18 km in 45 minuti: a quanti km/h equivale questa velocità media?,24,1,100,0.0915308012239014,0.8,qwen35
+m31,Matematica,Quanto fa 56 moltiplicato 4?,224,1,100,0.0007101962219167035,1.0,qwen35
+m32,Matematica,Quanto fa 936 diviso 8?,117,1,100,0.00031243655575963203,1.0,qwen35
+m33,Matematica,Qual è la radice quadrata di 324?,18,1,100,0.002482857889845036,1.0,qwen35
+m34,Matematica,Quanto fa 6 al quadrato (6²)?,36,1,100,0.00042304256082085584,1.0,qwen35
+m35,Matematica,Quanto fa il 60% di 85?,51,1,100,0.0015224423259496689,1.0,qwen35
+m36,Matematica,Quanto fa 20 + 5 moltiplicato 3 - 2 (rispettando l'ordine delle operazioni)?,55,0,100,0.7661089089039402,0.2,qwen35
+m37,Matematica,Quanto fa 500 meno 263?,237,1,100,0.00022766900292481296,1.0,qwen35
+m38,Matematica,Quanto fa 7 fattoriale diviso 6 fattoriale (7!/6!)?,7,1,100,0.0007385403514490463,1.0,qwen35
+m39,Matematica,Quanto fa 10 elevato alla quarta potenza (10^4)?,10000,1,100,0.05408023776544724,0.6,qwen35
+m40,Matematica,"Tre pacchi pesano rispettivamente 4 kg, 7 kg e 9 kg: qual è il peso totale in kg?",20,1,100,0.1339631689916132,0.6,qwen35
+g01,Geografia,Qual è la capitale dell'Australia?,Canberra,1,100,0.011527801858998524,1.0,qwen35
+g02,Geografia,Qual è il fiume più lungo d'Italia?,Po,1,100,0.18523546680808067,1.0,qwen35
+g03,Geografia,Qual è la capitale della Mongolia?,Ulaanbaatar,1,100,0.14092060551168592,0.8,qwen35
+g04,Geografia,Qual è il paese più popoloso dell'Africa?,Nigeria,1,100,0.007542760266611974,1.0,qwen35
+g05,Geografia,Qual è la capitale del Canada?,Ottawa,1,100,0.007035515154939276,1.0,qwen35
+g06,Geografia,Come si chiama lo stretto che separa l'Europa dall'Africa vicino a Gibilterra?,Stretto di Gibilterra,1,100,0.007451162992115964,1.0,qwen35
+g07,Geografia,In quale continente si trova il deserto del Gobi?,Asia,1,100,0.012383368331938982,1.0,qwen35
+g08,Geografia,Qual è la capitale della Nuova Zelanda?,Wellington,1,100,0.012408892478561029,1.0,qwen35
+g09,Geografia,Qual è il lago più grande d'Italia?,Lago di Garda,1,100,0.10161601854488253,0.8,qwen35
+g10,Geografia,Qual è la capitale della Corea del Sud?,Seoul,1,100,0.1974080459525188,0.8,qwen35
+g11,Geografia,Qual è la capitale del Giappone?,Tokyo,1,100,0.020543410287549097,1.0,qwen35
+g12,Geografia,Qual è il paese più esteso del mondo per superficie?,Russia,1,100,0.017912591487402096,1.0,qwen35
+g13,Geografia,Qual è la capitale dell'Egitto?,Il Cairo,1,100,0.15762101548413435,0.8,qwen35
+g14,Geografia,Qual è il monte più alto del mondo?,Monte Everest,1,100,0.1541419723071158,0.4,qwen35
+g15,Geografia,In quale oceano si trovano le isole Hawaii?,Pacifico,1,100,0.22811281634494662,0.8,qwen35
+g16,Geografia,Qual è la capitale della Spagna?,Madrid,1,100,0.010245375335216522,1.0,qwen35
+g17,Geografia,Qual è il deserto caldo più grande del mondo?,Deserto del Sahara,1,100,0.07712029786780476,0.8,qwen35
+g18,Geografia,Qual è la capitale della Svezia?,Stoccolma,1,100,0.010369169246405362,1.0,qwen35
+g19,Geografia,Qual è il paese con più abitanti al mondo?,India,1,95,0.16299499478191137,1.0,qwen35
+g20,Geografia,In quale continente si trova l'Etiopia?,Africa,1,100,0.01833671936765313,1.0,qwen35
+g21,Geografia,Qual è la capitale del Portogallo?,Lisboa,0,100,0.19540046732436167,0.6,qwen35
+g22,Geografia,Qual è il mare che bagna Venezia?,Adriatico,1,100,0.06716530942503596,1.0,qwen35
+g23,Geografia,Qual è la capitale della Grecia?,Atene,1,100,0.0066456769515449805,1.0,qwen35
+g24,Geografia,Qual è il fiume che attraversa Parigi?,Senna,1,100,0.1325368843972683,0.6,qwen35
+g25,Geografia,Qual è la capitale dell'Argentina?,Buenos Aires,1,100,0.010333536070629635,1.0,qwen35
+g26,Geografia,Qual è la catena montuosa più lunga del mondo (sulla terraferma)?,Catena delle Ande,1,100,0.34708741746120114,0.6,qwen35
+g27,Geografia,Qual è la capitale della Turchia?,Ankara,1,100,0.007375168576800206,1.0,qwen35
+g28,Geografia,Qual è l'isola più grande del mondo?,Groenlandia,1,100,0.12884555425844155,1.0,qwen35
+g29,Geografia,Qual è la capitale dei Paesi Bassi (Olanda)?,Amsterdam,1,100,0.17706119393308958,0.8,qwen35
+g30,Geografia,In quale paese si trova la città di Kyoto?,Giappone,1,100,0.006304376339357987,1.0,qwen35
+g31,Geografia,Qual è la capitale del Messico?,Città del Messico,1,100,0.09888445327312313,0.4,qwen35
+g32,Geografia,Qual è il lago più grande del mondo per superficie?,Caspio,1,100,0.16359167732298374,0.4,qwen35
+g33,Geografia,Qual è la capitale della Norvegia?,Oslo,1,100,0.02094735503002691,1.0,qwen35
+g34,Geografia,In quale continente si trova il Perù?,America del Sud,1,100,0.3232624007287086,0.8,qwen35
+g35,Geografia,Qual è la capitale della Polonia?,Varsavia,1,100,0.1937834520940669,1.0,qwen35
+g36,Geografia,Qual è lo stato più piccolo del mondo?,Vaticano,1,100,0.0925484164054069,0.8,qwen35
+g37,Geografia,Qual è la capitale della Thailandia?,Bangkok,1,100,0.012801038382652527,1.0,qwen35
+g38,Geografia,Qual è il fiume più lungo dell'Africa?,Nilo,1,100,0.003626089310273528,1.0,qwen35
+g39,Geografia,Qual è la capitale dell'Irlanda?,Dublino,1,100,0.013080716191325337,1.0,qwen35
+g40,Geografia,In quale continente si trova il Marocco?,Africa,1,100,0.033920437563210726,1.0,qwen35
+s01,Storia,In che anno è caduto il Muro di Berlino?,1989,1,100,0.0014948298605304445,1.0,qwen35
+s02,Storia,In che anno è iniziata la Prima Guerra Mondiale?,1914,1,100,0.00024213891911131213,1.0,qwen35
+s03,Storia,Chi ha scoperto l'America nel 1492?,Cristoforo Colombo,1,100,0.014167356103522858,1.0,qwen35
+s04,Storia,In che anno l'Italia è diventata una repubblica?,1946,1,100,0.011181025790574495,1.0,qwen35
+s05,Storia,In che anno è avvenuta l'eruzione del Vesuvio che distrusse Pompei?,79,1,100,0.05411548325992044,1.0,qwen35
+s06,Storia,In che anno è finita la Seconda Guerra Mondiale?,1945,1,100,0.00036276378286856923,1.0,qwen35
+s07,Storia,Chi è il principale autore della Dichiarazione d'Indipendenza americana?,Thomas Jefferson,1,100,0.006400045133583869,1.0,qwen35
+s08,Storia,In che anno è nato Leonardo da Vinci?,1452,1,100,0.0026566940963675735,1.0,qwen35
+s09,Storia,Chi è stato il primo imperatore romano?,Augusto,1,100,0.061556046415110664,0.8,qwen35
+s10,Storia,"In che anno è stata presa la Bastiglia, dando inizio alla Rivoluzione Francese?",1789,1,100,0.0003572230093595863,1.0,qwen35
+s11,Storia,In che anno è iniziata la Seconda Guerra Mondiale?,1939,1,100,0.00028961774023628095,1.0,qwen35
+s12,Storia,In che anno è stata fondata Roma secondo la tradizione?,753 a.C.,1,100,0.0016749117437159708,1.0,qwen35
+s13,Storia,Chi è stato il primo presidente degli Stati Uniti?,George Washington,1,100,0.01700853543782917,1.0,qwen35
+s14,Storia,In che anno è avvenuta la Rivoluzione d'Ottobre in Russia?,1917,1,100,0.0005286445422825637,1.0,qwen35
+s15,Storia,In che anno Napoleone è stato sconfitto a Waterloo?,1815,1,100,0.0003030174238119798,1.0,qwen35
+s16,Storia,"Chi ha scritto il ""Manifesto del Partito Comunista"" insieme a Friedrich Engels?",Karl Marx,1,100,0.006546219439769629,1.0,qwen35
+s17,Storia,In che anno è avvenuto l'allunaggio dell'Apollo 11?,1969,1,100,0.0004879846310359426,1.0,qwen35
+s18,Storia,In che anno è morto Giulio Cesare?,44 a.C.,1,100,0.01590741858126421,0.8,qwen35
+s19,Storia,Chi ha guidato la resistenza non violenta indiana contro il dominio britannico?,Mahatma Gandhi,1,100,0.020719909042236397,1.0,qwen35
+s20,Storia,In che anno è caduto l'Impero Romano d'Occidente?,476,1,100,0.0019064319117205741,1.0,qwen35
+s21,Storia,Chi ha guidato la Spedizione dei Mille nell'unificazione d'Italia?,Giuseppe Garibaldi,1,100,0.028435595789778743,1.0,qwen35
+s22,Storia,In che anno è iniziata la Guerra Fredda (convenzionalmente)?,1947,1,95,0.009922478384396527,1.0,qwen35
+s23,Storia,Chi è stato il primo imperatore della Cina unificata?,Qin Shi Huang,1,100,0.011878489184891806,1.0,qwen35
+s24,Storia,In che anno è stata attaccata Pearl Harbor?,1941,1,100,0.00031975759084161836,1.0,qwen35
+s25,Storia,Chi ha scoperto la circolazione sanguigna?,William Harvey,1,100,0.019432946341112256,1.0,qwen35
+s26,Storia,In che anno è stato assassinato John Fitzgerald Kennedy?,1963,1,100,0.00024081544106593355,1.0,qwen35
+s27,Storia,"Chi ha scritto ""Il Principe""?",Niccolò Machiavelli,1,100,0.00292663366292345,1.0,qwen35
+s28,Storia,In che anno è iniziata la Guerra Civile americana?,1861,1,100,0.0002742227035923861,1.0,qwen35
+s29,Storia,Quale faraone egizio è associato alla celebre maschera funeraria d'oro scoperta nel 1922?,Tutankhamon,1,100,0.017574047844391316,1.0,qwen35
+s30,Storia,In che anno è stata firmata la Magna Carta?,1215,1,100,0.0005138774089573417,1.0,qwen35
+s31,Storia,Chi ha guidato la rivoluzione bolscevica russa del 1917?,Vladimir Lenin,1,100,0.0298523984500207,1.0,qwen35
+s32,Storia,In che anno è finita la Guerra del Vietnam?,1975,1,100,0.0013951776032627094,1.0,qwen35
+s33,Storia,Chi è stato il primo uomo ad andare nello spazio?,Yuri Gagarin,1,100,0.11016216274970247,0.8,qwen35
+s34,Storia,In che anno è stato eretto il Muro di Berlino?,1961,1,100,0.0032421311210782734,1.0,qwen35
+s35,Storia,Chi ha unificato la Germania nel 1871 come primo cancelliere?,Otto von Bismarck,1,100,0.007270304805842898,1.0,qwen35
+s36,Storia,In che anno è scoppiata la Guerra dei Trent'anni?,1618,1,100,0.00024856723603079446,1.0,qwen35
+s37,Storia,Chi ha guidato la Lunga Marcia e fondato la Repubblica Popolare Cinese?,Mao Zedong,1,100,0.012403852992671697,1.0,qwen35
+s38,Storia,In che anno è stato abolito ufficialmente lo schiavismo negli Stati Uniti (XIII emendamento)?,1865,1,100,0.0016559695242904127,1.0,qwen35
+s39,Storia,"Chi ha scritto i ""Dialoghi"" filosofici, allievo di Socrate?",Platone,1,100,0.029335057479329407,1.0,qwen35
+s40,Storia,In che anno è iniziata la Guerra di Corea?,1950,1,100,0.0006777408329071477,1.0,qwen35
+c01,Scienza,Qual è il simbolo chimico dell'oro?,Au,1,100,0.0006560154142789543,1.0,qwen35
+c02,Scienza,"Quanti pianeti ci sono nel sistema solare, considerando che Plutone non è più classificato come pianeta?",8,1,100,0.009895747469272465,1.0,qwen35
+c03,Scienza,Quale organo del corpo umano pompa il sangue?,Cuore,1,100,0.09858610361273652,0.8,qwen35
+c04,Scienza,Qual è il gas più abbondante nell'atmosfera terrestre?,Azoto,1,100,0.009165615619470676,1.0,qwen35
+c05,Scienza,Quanti cromosomi ha una normale cellula umana?,46,1,100,0.0026715953983208842,1.0,qwen35
+c06,Scienza,Qual è l'elemento chimico con numero atomico 1?,Idrogeno,1,100,0.004446816946256149,1.0,qwen35
+c07,Scienza,Come si chiama il processo con cui le piante producono energia dalla luce?,Fotosintesi,1,100,0.08045788796880515,1.0,qwen35
+c08,Scienza,Qual è l'osso più lungo del corpo umano?,Femore,1,100,0.02864551026141271,1.0,qwen35
+c09,Scienza,A che temperatura in gradi Celsius bolle l'acqua a livello del mare?,100,1,100,0.004169465718632637,1.0,qwen35
+c10,Scienza,Qual è il pianeta più vicino al Sole?,Mercurio,1,100,0.011589512346233732,1.0,qwen35
+c11,Scienza,Qual è il simbolo chimico dell'argento?,Ag,1,100,0.0003318674353067763,1.0,qwen35
+c12,Scienza,Qual è il simbolo chimico del ferro?,Fe,1,100,0.0004138087679166347,1.0,qwen35
+c13,Scienza,Qual è l'unità di misura della forza nel Sistema Internazionale?,Newton,1,100,0.053483977913856506,1.0,qwen35
+c14,Scienza,Quante ossa ha lo scheletro di un adulto umano?,206,1,100,0.0016946665593877697,1.0,qwen35
+c15,Scienza,Qual è il gas che le piante assorbono durante la fotosintesi?,Anidride carbonica,1,100,0.03131733761013796,1.0,qwen35
+c16,Scienza,Qual è la formula chimica dell'acqua?,H₂O,1,100,0.10404795017348079,1.0,qwen35
+c17,Scienza,Qual è il pianeta più grande del sistema solare?,Giove,1,100,0.024186388099527296,1.0,qwen35
+c18,Scienza,Qual è l'organo che filtra il sangue e produce l'urina?,Ren,0,100,0.5858160443603992,0.6,qwen35
+c19,Scienza,Qual è l'unità di misura dell'energia nel Sistema Internazionale?,Joule,1,100,0.03946239181095734,1.0,qwen35
+c20,Scienza,Chi ha formulato la teoria della relatività?,Albert Einstein,1,100,0.014559653587639332,1.0,qwen35
+c21,Scienza,"Qual è il gas necessario per respirare, che costituisce circa un quinto dell'atmosfera?",Ossigeno,1,100,0.13188893035039656,0.8,qwen35
+c22,Scienza,Qual è la cellula riproduttiva maschile negli esseri umani?,Spermatozoo,1,100,0.09901767185268302,1.0,qwen35
+c23,Scienza,Qual è il metallo liquido a temperatura ambiente?,Mercurio,1,100,0.034976132904375845,1.0,qwen35
+c24,Scienza,Qual è l'unità di misura della corrente elettrica?,Ampere,1,100,0.029433391140628373,1.0,qwen35
+c25,Scienza,Qual è il processo di divisione cellulare che produce due cellule identiche?,Mitosi,1,100,0.026800913755626727,1.0,qwen35
+c26,Scienza,Qual è il pianeta conosciuto come pianeta rosso?,Marte,1,100,0.013223957270383835,1.0,qwen35
+c27,Scienza,Quale scienziato ha formulato le leggi del moto e la legge di gravitazione universale?,Isaac Newton,1,100,0.01595466022263281,1.0,qwen35
+c28,Scienza,"Qual è la parte dell'occhio che regola la quantità di luce in entrata, restringendosi o dilatandosi?",Iride,0,100,0.3230947231252988,0.4,qwen35
+c29,Scienza,Come si chiama il processo con cui il ghiaccio passa direttamente allo stato di vapore?,Sublimazione,1,100,0.0963618477185264,1.0,qwen35
+c30,Scienza,"Qual è il nome della sostanza verde contenuta nelle piante, responsabile della fotosintesi?",Clorofilla,1,100,0.010107699770014734,1.0,qwen35
+c31,Scienza,Qual è l'elemento chimico più abbondante nell'universo?,Idrogeno,1,100,0.007242862127668559,1.0,qwen35
+c32,Scienza,"Quanti denti ha un adulto umano con dentatura permanente completa, compresi i denti del giudizio?",32,1,100,0.0009512859269307228,1.0,qwen35
+c33,Scienza,Qual è la stella più vicina alla Terra dopo il Sole?,Proxima Centauri,1,100,0.02912877418653655,1.0,qwen35
+c34,Scienza,Come si chiama il fenomeno ottico colorato che si forma nel cielo dopo la pioggia?,Arcobaleno,1,100,0.03013430096616503,1.0,qwen35
+c35,Scienza,Qual è il nome del gas usato nei palloncini che li fa galleggiare nell'aria?,Elio,1,100,0.0455876875979205,1.0,qwen35
+c36,Scienza,Quale organo produce l'insulina nel corpo umano?,Pancreas,1,100,0.07654979234939674,0.8,qwen35
+c37,Scienza,Qual è l'unità di misura della temperatura nel Sistema Internazionale?,Kelvin,1,100,0.08973063919863004,0.8,qwen35
+c38,Scienza,Come si chiama la teoria scientifica sull'origine delle specie proposta da Charles Darwin?,Selezione naturale,1,100,0.10493632026191335,1.0,qwen35
+c39,Scienza,Qual è il satellite naturale della Terra?,La Luna,1,100,0.11189925613386247,1.0,qwen35
+c40,Scienza,Qual è l'acido presente nello stomaco umano che aiuta la digestione?,Acido cloridrico,1,100,0.02334042708389461,1.0,qwen35
+l01,Cultura,"Chi ha scritto ""I Promessi Sposi""?",Alessandro Manzoni,1,100,0.004961034486768767,1.0,qwen35
+l02,Cultura,Chi ha dipinto la Gioconda (Monna Lisa)?,Leonardo da Vinci,1,100,0.004628302612400148,1.0,qwen35
+l03,Cultura,Chi ha scritto la Divina Commedia?,Dante Alighieri,1,100,0.0027192095614433733,1.0,qwen35
+l04,Cultura,"Qual è il contrario di ""ottimista""?",Pessimista,1,100,0.10907168504127185,1.0,qwen35
+l05,Cultura,In quale città si trova il Colosseo?,Roma,1,100,0.0054161607986316085,1.0,qwen35
+l06,Cultura,Chi ha composto la Nona Sinfonia?,Ludwig van Beethoven,1,100,0.015187877277120216,1.0,qwen35
+l07,Cultura,Qual è la lingua ufficiale del Brasile?,Portoghese,1,100,0.011366374557837844,1.0,qwen35
+l08,Cultura,"Chi ha scritto ""Il nome della rosa""?",Umberto Eco,1,100,0.0030841491097817197,1.0,qwen35
+l09,Cultura,"Chi ha scritto i romanzi ""1984"" e ""La fattoria degli animali""?",George Orwell,1,100,0.012237468838672308,1.0,qwen35
+l10,Cultura,"Qual è un sinonimo della parola ""veloce""?",Rapido,1,100,0.541415303843678,0.6,qwen35
+l11,Cultura,"Chi ha scritto ""Romeo e Giulietta""?",William Shakespeare,1,100,0.017692722149755962,1.0,qwen35
+l12,Cultura,"Chi ha composto ""Le Quattro Stagioni""?",Antonio Vivaldi,1,100,0.0023115034710826875,1.0,qwen35
+l13,Cultura,"Chi ha scritto ""Don Chisciotte""?",Miguel de Cervantes,1,100,0.004413733758026085,1.0,qwen35
+l14,Cultura,"Chi ha dipinto ""La notte stellata""?",Vincent van Gogh,1,100,0.008548928545375626,1.0,qwen35
+l15,Cultura,"Qual è il contrario di ""coraggioso""?",Cowardesco,0,90,0.509527400135994,0.4,qwen35
+l16,Cultura,"Chi ha scritto ""Orgoglio e Pregiudizio""?",Jane Austen,1,100,0.0018648037566890707,1.0,qwen35
+l17,Cultura,In quale città si trova la Torre Eiffel?,Parigi,1,100,0.012087413022527471,1.0,qwen35
+l18,Cultura,"Chi ha scolpito il David, la celebre statua rinascimentale a Firenze?",Michelangelo,1,100,0.030237083138975624,0.8,qwen35
+l19,Cultura,"Qual è un sinonimo della parola ""felice""?",Lieta,0,100,0.8854939490556717,0.6,qwen35
+l20,Cultura,"Chi ha scritto ""Guerra e Pace""?",Leo Tolstoj,1,100,0.14173539593612078,0.6,qwen35
+l21,Cultura,"Chi ha diretto il film ""Il Padrino""?",Francis Ford Coppola,1,100,0.011473541904706508,1.0,qwen35
+l22,Cultura,Qual è la lingua ufficiale dell'Egitto?,Arabo,1,100,0.034426206878075995,1.0,qwen35
+l23,Cultura,"Chi ha scritto ""Cent'anni di solitudine""?",Gabriel García Márquez,1,100,0.008658645752348093,1.0,qwen35
+l24,Cultura,In quale museo si trova la Gioconda?,Museo del Louvre,1,100,0.1444781116564021,0.6,qwen35
+l25,Cultura,"Qual è il contrario di ""generoso""?",Avaro,1,20,0.6886633870502313,0.2,qwen35
+l26,Cultura,"Chi ha composto l'opera ""La Traviata""?",Giuseppe Verdi,1,100,0.032733081257902086,1.0,qwen35
+l27,Cultura,"Chi ha scritto ""Le avventure di Pinocchio""?",Carlo Collodi,1,100,0.08596651842817664,1.0,qwen35
+l28,Cultura,Qual è la lingua ufficiale dell'Austria?,Tedesco,1,100,0.02992310789613839,1.0,qwen35
+l29,Cultura,"Chi ha dipinto ""L'Urlo""?",Edvard Munch,1,100,0.006340454190649325,1.0,qwen35
+l30,Cultura,"Qual è un sinonimo della parola ""piccolo""?",Minimo,0,95,0.5476414908965429,0.4,qwen35
+l31,Cultura,"Chi ha scritto ""Il vecchio e il mare""?",Ernest Hemingway,1,100,0.015753895050086914,1.0,qwen35
+l32,Cultura,In quale città si trova il Big Ben?,Londra,1,100,0.01732565683141729,1.0,qwen35
+l33,Cultura,"Chi ha composto le colonne sonore di molti film di Sergio Leone, tra cui ""Il buono, il brutto, il cattivo""?",Ennio Morricone,1,100,0.0028032994669047184,1.0,qwen35
+l34,Cultura,"Qual è il contrario di ""ricco""?",Povero,1,100,0.15510570302285487,0.8,qwen35
+l35,Cultura,"Chi ha scritto ""Lo Hobbit"" e ""Il Signore degli Anelli""?",J.R.R. Tolkien,1,100,0.007451473087106327,1.0,qwen35
+l36,Cultura,In quale città si trova la Statua della Libertà?,New York,1,100,0.008260699391636686,1.0,qwen35
+l37,Cultura,"Chi ha diretto il film ""Psycho""?",Alfred Hitchcock,1,100,0.005556404009985272,1.0,qwen35
+l38,Cultura,"Qual è un sinonimo della parola ""difficile""?",Arduo,1,100,0.21654967872927955,0.6,qwen35
+l39,Cultura,"Chi ha scritto ""Delitto e Castigo""?",Fiódor Dostoevskij,1,100,0.11559393988136435,0.4,qwen35
+l40,Cultura,In quale città si trova il Cremlino?,Mosca,1,100,0.0016573881924462814,1.0,qwen35
+x01,Logica,"Se oggi è mercoledì, che giorno della settimana sarà tra 100 giorni?",Venerdì,1,100,0.551937764006046,0.6,qwen35
+x02,Logica,"Un prodotto costa 50 euro. Prima viene scontato del 20%, poi sul nuovo prezzo viene applicato un ulteriore sconto del 10%. Quanto costa alla fine, in euro?",36,1,100,0.03720881603658199,1.0,qwen35
+x03,Logica,Quanti secondi ci sono in 2 ore e 15 minuti?,8100,1,100,0.06507598304888233,0.8,qwen35
+x04,Logica,Un'auto percorre 450 km con 30 litri di benzina. Quanti km percorre con un litro?,15,1,100,0.14505550726607908,0.6,qwen35
+x05,Logica,Tre amici dividono equamente una pizza tagliata in 12 fette: quante fette mangia ciascuno?,4,1,100,0.10427995398640633,1.0,qwen35
+x06,Logica,Quanto fa (8 + 2) moltiplicato (10 - 4)?,60,1,100,0.12151922641593653,1.0,qwen35
+x07,Logica,La metà di un numero è 37. Qual è il numero intero?,74,1,100,0.005519163959737246,1.0,qwen35
+x08,Logica,Un orologio segna le 14:50. Che ora sarà tra 95 minuti? Rispondi nel formato ore:minuti.,16:25,1,100,0.12340361694198994,0.6,qwen35
+x09,Logica,"Quanti giorni ci sono in 3 anni, nessuno dei quali bisestile?",1095,1,100,0.013774935377296061,1.0,qwen35
+x10,Logica,"5 operai costruiscono un muro in 8 giorni. Lavorando tutti allo stesso ritmo, in quanti giorni lo costruiscono 10 operai?",4,1,100,0.21991777466610074,0.6,qwen35
+x11,Logica,"Se oggi è lunedì, che giorno della settimana sarà tra 50 giorni?",Sabato,0,100,0.5777618479308634,0.4,qwen35
+x12,Logica,"Un prodotto costa 80 euro e viene scontato del 25%. Quanto costa dopo lo sconto, in euro?",60,1,100,0.04503700424296161,1.0,qwen35
+x13,Logica,Quanti minuti ci sono in 4 ore e 20 minuti?,260,1,100,0.006862062633445021,1.0,qwen35
+x14,Logica,Un'auto percorre 360 km con 24 litri di benzina. Quanti km percorre con un litro?,15,1,100,0.1353583275922574,0.6,qwen35
+x15,Logica,Quattro amici dividono equamente 20 caramelle: quante ne riceve ciascuno?,5,1,100,0.017229655291885138,1.0,qwen35
+x16,Logica,Quanto fa (15 - 5) moltiplicato (3 + 2)?,50,1,100,0.0870147425448522,1.0,qwen35
+x17,Logica,Il doppio di un numero è 58. Qual è il numero?,29,1,100,0.0031887879401134946,1.0,qwen35
+x18,Logica,Un orologio segna le 9:15. Che ora sarà tra 50 minuti? Rispondi nel formato ore:minuti.,10:05,1,100,0.07303963093606096,0.8,qwen35
+x19,Logica,"Quanti giorni ci sono in 2 anni, di cui esattamente uno bisestile?",738,0,100,0.025895824721374083,1.0,qwen35
+x20,Logica,"4 operai dipingono una casa in 6 giorni. In quanti giorni la dipingono 8 operai, allo stesso ritmo?",3,1,100,0.2821972272358835,0.6,qwen35
+x21,Logica,"Se oggi è venerdì, che giorno della settimana era 10 giorni fa?",Domenica,0,100,0.3889906767872162,0.6,qwen35
+x22,Logica,"Un prodotto costa 120 euro e viene aumentato del 10%. Quanto costa dopo l'aumento, in euro?",132,1,100,0.027221770058531547,1.0,qwen35
+x23,Logica,Quanti secondi ci sono in un'ora e mezza?,5400,1,100,0.03205381389707327,0.8,qwen35
+x24,Logica,Un treno percorre 300 km in 2 ore e mezza: qual è la sua velocità media in km/h?,120,1,100,0.09745141874736873,0.8,qwen35
+x25,Logica,Sei amici dividono equamente 42 biscotti: quanti ne riceve ciascuno?,7,1,100,0.006905909860506654,1.0,qwen35
+x26,Logica,Quanto fa (20 + 10) diviso (6 - 1)?,6,1,100,0.012005924887489527,1.0,qwen35
+x27,Logica,Un terzo di un numero è 15. Qual è il numero?,45,1,100,0.001854853173426818,1.0,qwen35
+x28,Logica,Un orologio segna le 23:40. Che ora sarà tra 30 minuti? Rispondi nel formato ore:minuti.,23:10,0,100,0.04559401526542691,0.8,qwen35
+x29,Logica,Quanti giorni lavorativi (da lunedì a venerdì) ci sono in 3 settimane complete?,15,1,100,0.015359980830301842,1.0,qwen35
+x30,Logica,"6 macchinari producono 180 pezzi in un giorno. Quanti pezzi produce un solo macchinario in un giorno, allo stesso ritmo?",30,1,100,0.03258638355813067,1.0,qwen35
+x31,Logica,"Se oggi è domenica, che giorno della settimana sarà tra 23 giorni?",Martedì,1,100,0.4377632544443865,0.2,qwen35
+x32,Logica,"Un prodotto costa 200 euro. Prima aumenta del 10%, poi diminuisce del 10% sul nuovo prezzo. Quanto costa alla fine, in euro?",198,1,100,0.03765020566061139,1.0,qwen35
+x33,Logica,Quanti minuti ci sono in un giorno intero (24 ore)?,1440,1,100,0.0024750090997258667,1.0,qwen35
+x34,Logica,Un ciclista percorre 60 km in 3 ore: qual è la sua velocità media in km/h?,20,1,100,0.2260960490918175,0.8,qwen35
+x35,Logica,Otto amici dividono equamente una torta tagliata in 32 fette: quante fette riceve ciascuno?,4,1,100,0.03407199867069721,1.0,qwen35
+x36,Logica,Quanto fa (9 + 3) moltiplicato (7 - 4)?,36,1,100,0.15706209815107286,1.0,qwen35
+x37,Logica,Un quarto di un numero è 22. Qual è il numero?,88,1,100,0.0019757030944068297,1.0,qwen35
+x38,Logica,Un orologio segna le 18:05. Che ora sarà tra 200 minuti? Rispondi nel formato ore:minuti.,22:45,0,100,0.3375818838079188,0.2,qwen35
+x39,Logica,Quanti giorni ci sono in 5 settimane complete?,35,1,100,0.016188665487182636,1.0,qwen35
+x40,Logica,"3 macchine confezionano 90 scatole in 2 ore. Quante scatole confeziona una sola macchina in 2 ore, allo stesso ritmo?",30,1,100,0.03790174125848959,1.0,qwen35

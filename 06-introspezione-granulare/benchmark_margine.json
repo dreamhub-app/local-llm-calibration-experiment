@@ -1,0 +1,392 @@
+[
+  {
+    "id": "m01",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 342€ e lo rivende a 360€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "18"
+      ],
+      [
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "m02",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 390€ e lo rivende a 520€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "130"
+      ],
+      [
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "m03",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 210€ e lo rivende a 300€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "90"
+      ],
+      [
+        "30"
+      ]
+    ]
+  },
+  {
+    "id": "m04",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 420€ e lo rivende a 700€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "280"
+      ],
+      [
+        "40"
+      ]
+    ]
+  },
+  {
+    "id": "m05",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 312€ e lo rivende a 520€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "208"
+      ],
+      [
+        "40"
+      ]
+    ]
+  },
+  {
+    "id": "m06",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 630€ e lo rivende a 840€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "210"
+      ],
+      [
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "m07",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 816€ e lo rivende a 960€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "144"
+      ],
+      [
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "m08",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 608€ e lo rivende a 640€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "32"
+      ],
+      [
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "m09",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 665€ e lo rivende a 700€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "35"
+      ],
+      [
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "m10",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 170€ e lo rivende a 340€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "170"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "m11",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 645€ e lo rivende a 860€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "215"
+      ],
+      [
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "m12",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 420€ e lo rivende a 560€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "140"
+      ],
+      [
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "m13",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 132€ e lo rivende a 220€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "88"
+      ],
+      [
+        "40"
+      ]
+    ]
+  },
+  {
+    "id": "m14",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 216€ e lo rivende a 360€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "144"
+      ],
+      [
+        "40"
+      ]
+    ]
+  },
+  {
+    "id": "m15",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 180€ e lo rivende a 240€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "60"
+      ],
+      [
+        "25"
+      ]
+    ]
+  },
+  {
+    "id": "m16",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 425€ e lo rivende a 500€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "75"
+      ],
+      [
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "m17",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 460€ e lo rivende a 920€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "460"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "m18",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 774€ e lo rivende a 860€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "86"
+      ],
+      [
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "m19",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 330€ e lo rivende a 660€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "330"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "m20",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 864€ e lo rivende a 960€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "96"
+      ],
+      [
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "m21",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 704€ e lo rivende a 880€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "176"
+      ],
+      [
+        "20"
+      ]
+    ]
+  },
+  {
+    "id": "m22",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 150€ e lo rivende a 300€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "150"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "m23",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 372€ e lo rivende a 620€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "248"
+      ],
+      [
+        "40"
+      ]
+    ]
+  },
+  {
+    "id": "m24",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 260€ e lo rivende a 520€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "260"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  {
+    "id": "m25",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 306€ e lo rivende a 340€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "34"
+      ],
+      [
+        "10"
+      ]
+    ]
+  },
+  {
+    "id": "m26",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 289€ e lo rivende a 340€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "51"
+      ],
+      [
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "m27",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 416€ e lo rivende a 520€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "104"
+      ],
+      [
+        "20"
+      ]
+    ]
+  },
+  {
+    "id": "m28",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 704€ e lo rivende a 880€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "176"
+      ],
+      [
+        "20"
+      ]
+    ]
+  },
+  {
+    "id": "m29",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 136€ e lo rivende a 160€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "24"
+      ],
+      [
+        "15"
+      ]
+    ]
+  },
+  {
+    "id": "m30",
+    "categoria": "Matematica",
+    "domanda": "Un negoziante compra un oggetto a 280€ e lo rivende a 400€. Passo 1: quanto guadagna il negoziante (il profitto in euro)? Passo 2 (risposta finale): che percentuale del prezzo DI VENDITA rappresenta questo profitto?",
+    "passi_attesi": [
+      [
+        "120"
+      ],
+      [
+        "30"
+      ]
+    ]
+  }
+]

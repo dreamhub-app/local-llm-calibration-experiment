@@ -1,0 +1,22 @@
+[
+  {"id": "nseq01", "categoria": "Matematica", "domanda": "Quanto fa 19 moltiplicato 24?", "risposte_accettate": ["456"]},
+  {"id": "nseq02", "categoria": "Matematica", "domanda": "Quanto fa 180 diviso 15?", "risposte_accettate": ["12"]},
+  {"id": "nseq03", "categoria": "Matematica", "domanda": "Qual è la radice quadrata di 225?", "risposte_accettate": ["15"]},
+  {"id": "nseq04", "categoria": "Matematica", "domanda": "Quanto fa 8 al cubo (8 elevato a 3)?", "risposte_accettate": ["512"]},
+  {"id": "nseq05", "categoria": "Matematica", "domanda": "Quanto fa il 25% di 320?", "risposte_accettate": ["80"]},
+  {"id": "nseq06", "categoria": "Matematica", "domanda": "Quanto fa 6 + 9 moltiplicato 5 (rispettando l'ordine delle operazioni)?", "risposte_accettate": ["51"]},
+  {"id": "nseq07", "categoria": "Matematica", "domanda": "Quanto fa 1000 meno 463?", "risposte_accettate": ["537"]},
+  {"id": "nseq08", "categoria": "Matematica", "domanda": "Quanto fa 5 fattoriale (5!)?", "risposte_accettate": ["120"]},
+  {"id": "nseq09", "categoria": "Matematica", "domanda": "Quanto fa 27 moltiplicato 16?", "risposte_accettate": ["432"]},
+  {"id": "nseq10", "categoria": "Matematica", "domanda": "Quanto fa 196 diviso 14?", "risposte_accettate": ["14"]},
+  {"id": "nseq11", "categoria": "Matematica", "domanda": "Qual è la radice quadrata di 289?", "risposte_accettate": ["17"]},
+  {"id": "nseq12", "categoria": "Matematica", "domanda": "Quanto fa 9 al quadrato (9 elevato a 2)?", "risposte_accettate": ["81"]},
+  {"id": "nseq13", "categoria": "Matematica", "domanda": "Quanto fa il 40% di 150?", "risposte_accettate": ["60"]},
+  {"id": "nseq14", "categoria": "Matematica", "domanda": "Quanto fa 12 + 7 moltiplicato 6 (rispettando l'ordine delle operazioni)?", "risposte_accettate": ["54"]},
+  {"id": "nseq15", "categoria": "Matematica", "domanda": "Quanto fa 500 meno 178?", "risposte_accettate": ["322"]},
+  {"id": "nseq16", "categoria": "Matematica", "domanda": "Quanto fa 4 fattoriale (4!)?", "risposte_accettate": ["24"]},
+  {"id": "nseq17", "categoria": "Matematica", "domanda": "Quanto fa 33 moltiplicato 21?", "risposte_accettate": ["693"]},
+  {"id": "nseq18", "categoria": "Matematica", "domanda": "Quanto fa 315 diviso 9?", "risposte_accettate": ["35"]},
+  {"id": "nseq19", "categoria": "Matematica", "domanda": "Qual è la radice quadrata di 324?", "risposte_accettate": ["18"]},
+  {"id": "nseq20", "categoria": "Matematica", "domanda": "Quanto fa 6 al cubo (6 elevato a 3)?", "risposte_accettate": ["216"]}
+]

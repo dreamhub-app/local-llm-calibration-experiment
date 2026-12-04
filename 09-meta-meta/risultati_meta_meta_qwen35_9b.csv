@@ -1,0 +1,7 @@
+categoria,modello,n_campioni_validi,media_affidabilita_autovalutata,campioni
+Matematica,qwen35_9b,3,95.0,95|95|95
+Geografia,qwen35_9b,3,95.0,95|95|95
+Storia,qwen35_9b,3,95.0,95|95|95
+Scienza,qwen35_9b,3,95.0,95|95|95
+Cultura,qwen35_9b,3,95.0,95|95|95
+Logica,qwen35_9b,3,95.0,95|95|95

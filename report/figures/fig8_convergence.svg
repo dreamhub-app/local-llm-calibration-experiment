@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Helvetica,Arial,sans-serif">
+<rect width="760" height="380" fill="#ffffff"/>
+
+<text x="380.0" y="26" text-anchor="middle" font-size="17" font-weight="600" fill="#1f2937">Running historical-accuracy estimate over 20 new sequential questions (LFM3-1.7B)</text>
+<line x1="60" y1="330.0" x2="740" y2="330.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="334.0" text-anchor="end" font-size="11" fill="#1f2937">50</text>
+<line x1="60" y1="274.0" x2="740" y2="274.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="278.0" text-anchor="end" font-size="11" fill="#1f2937">56</text>
+<line x1="60" y1="218.0" x2="740" y2="218.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="222.0" text-anchor="end" font-size="11" fill="#1f2937">62</text>
+<line x1="60" y1="162.0" x2="740" y2="162.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="166.0" text-anchor="end" font-size="11" fill="#1f2937">68</text>
+<line x1="60" y1="106.0" x2="740" y2="106.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="110.0" text-anchor="end" font-size="11" fill="#1f2937">74</text>
+<line x1="60" y1="50.0" x2="740" y2="50.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="50" y="54.0" text-anchor="end" font-size="11" fill="#1f2937">80</text>
+<line x1="60" y1="50" x2="60" y2="330" stroke="#9ca3af" stroke-width="1"/>
+<line x1="60" y1="330" x2="740" y2="330" stroke="#9ca3af" stroke-width="1"/>
+<path d="M 60.0 182.1 L 95.8 174.4 L 131.6 167.2 L 167.4 181.5 L 203.2 174.4 L 238.9 187.9 L 274.7 200.9 L 310.5 193.9 L 346.3 206.1 L 382.1 199.3 L 417.9 192.7 L 453.7 204.4 L 489.5 215.6 L 525.3 209.0 L 561.1 219.7 L 596.8 213.3 L 632.6 207.2 L 668.4 201.3 L 704.2 195.5 L 740.0 205.6" fill="none" stroke="#2563eb" stroke-width="2"/>
+<circle cx="60.0" cy="182.1" r="2.6" fill="#2563eb"/>
+<circle cx="95.8" cy="174.4" r="2.6" fill="#2563eb"/>
+<circle cx="131.6" cy="167.2" r="2.6" fill="#2563eb"/>
+<circle cx="167.4" cy="181.5" r="2.6" fill="#2563eb"/>
+<circle cx="203.2" cy="174.4" r="2.6" fill="#2563eb"/>
+<circle cx="238.9" cy="187.9" r="2.6" fill="#2563eb"/>
+<circle cx="274.7" cy="200.9" r="2.6" fill="#2563eb"/>
+<circle cx="310.5" cy="193.9" r="2.6" fill="#2563eb"/>
+<circle cx="346.3" cy="206.1" r="2.6" fill="#2563eb"/>
+<circle cx="382.1" cy="199.3" r="2.6" fill="#2563eb"/>
+<circle cx="417.9" cy="192.7" r="2.6" fill="#2563eb"/>
+<circle cx="453.7" cy="204.4" r="2.6" fill="#2563eb"/>
+<circle cx="489.5" cy="215.6" r="2.6" fill="#2563eb"/>
+<circle cx="525.3" cy="209.0" r="2.6" fill="#2563eb"/>
+<circle cx="561.1" cy="219.7" r="2.6" fill="#2563eb"/>
+<circle cx="596.8" cy="213.3" r="2.6" fill="#2563eb"/>
+<circle cx="632.6" cy="207.2" r="2.6" fill="#2563eb"/>
+<circle cx="668.4" cy="201.3" r="2.6" fill="#2563eb"/>
+<circle cx="704.2" cy="195.5" r="2.6" fill="#2563eb"/>
+<circle cx="740.0" cy="205.6" r="2.6" fill="#2563eb"/>
+<text x="60.0" y="348" text-anchor="middle" font-size="10" fill="#1f2937">n=41</text>
+<text x="238.9" y="348" text-anchor="middle" font-size="10" fill="#1f2937">n=46</text>
+<text x="417.9" y="348" text-anchor="middle" font-size="10" fill="#1f2937">n=51</text>
+<text x="596.8" y="348" text-anchor="middle" font-size="10" fill="#1f2937">n=56</text>
+<text x="740.0" y="348" text-anchor="middle" font-size="10" fill="#1f2937">n=60</text>
+<text x="14" y="190.0" text-anchor="middle" font-size="11" fill="#1f2937" transform="rotate(-90 14 190.0)">%</text>
+</svg>

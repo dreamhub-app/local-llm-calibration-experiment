@@ -1,0 +1,481 @@
+<title>Metacognizione Artificiale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* layout: hero -> KPI -> sintesi -> metodologia -> opzione 1 (brier + griglia calibrazione) -> opzione 2 (tabella + grafico conformal) -> opzione 3 -> roadmap -> fonti */
+  :root{
+    --bg:#f9f9f9; --surface:#ffffff; --surface-2:#f1f3f5; --border:rgba(11,11,11,0.10);
+    --text:#191919; --text-2:#666666;
+    --series-1:#257de0; --series-2:#f47230; --series-3:#00b894;
+    --good:#0aac23; --critical:#dc3c3d; --warning:#b5790a;
+    --grid:#e7e7e7; --baseline:#c2c2c2; --focus:#257de0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0b0b; --surface:#191919; --surface-2:#1f2326; --border:rgba(255,255,255,0.12);
+      --text:#efefef; --text-2:#9c9c9c;
+      --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+      --good:#2fcf4a; --critical:#eb6263; --warning:#e3ab3d;
+      --grid:#2c2f32; --baseline:#474747; --focus:#338ced;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0b0b; --surface:#191919; --surface-2:#1f2326; --border:rgba(255,255,255,0.12);
+    --text:#efefef; --text-2:#9c9c9c;
+    --series-1:#338ced; --series-2:#e76624; --series-3:#00a888;
+    --good:#2fcf4a; --critical:#eb6263; --warning:#e3ab3d;
+    --grid:#2c2f32; --baseline:#474747; --focus:#338ced;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.55;}
+  h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif; letter-spacing:-0.01em; text-wrap:balance; margin:0;}
+  .num{font-variant-numeric:tabular-nums;}
+  .wrap{max-width:980px; margin:0 auto; padding-block:36px 72px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px));}
+
+  header.hero{display:flex; flex-direction:column; gap:10px; margin-bottom:36px; padding-bottom:28px; border-bottom:1px solid var(--border);}
+  .eyebrow{display:inline-flex; align-items:center; gap:6px; color:var(--series-1); font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em;}
+  header.hero h1{font-size:clamp(28px,5vw,40px); font-weight:700;}
+  header.hero .dek{color:var(--text-2); font-size:16px; max-width:62ch;}
+  .meta-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .meta-pill{font-size:12px; font-weight:600; color:var(--text-2); background:var(--surface-2); border:1px solid var(--border); border-radius:20px; padding:4px 11px;}
+
+  section{margin-bottom:44px;}
+  section > .section-head{margin-bottom:16px;}
+  section > .section-head h2{font-size:22px; font-weight:700;}
+  section > .section-head .section-num{color:var(--series-1); font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:4px;}
+  section > .section-head p{color:var(--text-2); margin:8px 0 0; max-width:68ch;}
+
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:28px;}
+  .kpi{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px;}
+  .kpi .l{font-size:12px; color:var(--text-2); font-weight:600; text-transform:uppercase; letter-spacing:.04em;}
+  .kpi .v{font-family:'Space Grotesk',sans-serif; font-size:30px; font-weight:700; margin-top:4px;}
+  .kpi .v.blue{color:var(--series-1);} .kpi .v.orange{color:var(--series-2);} .kpi .v.aqua{color:var(--series-3);}
+  .kpi .s{font-size:12.5px; color:var(--text-2); margin-top:2px;}
+
+  .callout{background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--series-1); border-radius:10px; padding:18px 20px; font-size:15.5px;}
+  .callout b{color:var(--text);}
+
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px;}
+  .card + .card{margin-top:14px;}
+
+  .method-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
+  .method-item{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px;}
+  .method-item .t{font-weight:700; font-size:14px; margin-bottom:4px;}
+  .method-item .d{font-size:13px; color:var(--text-2);}
+
+  svg text{font-family:'Inter',sans-serif; fill:var(--text-2);}
+  svg text.value-label{font-weight:700; fill:var(--text); font-variant-numeric:tabular-nums;}
+  .chart-wrap{overflow-x:auto;}
+  .chart-caption{font-size:12.5px; color:var(--text-2); margin-top:10px;}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--text-2); margin-top:10px;}
+  .legend .sw{display:inline-flex; align-items:center; gap:6px;}
+  .legend .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+  .model-block{margin-top:22px;}
+  .model-block .model-title{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .model-title .tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; background:var(--surface-2); color:var(--text-2);}
+  .calib-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px;}
+  .calib-cell{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px;}
+  .calib-cell .ct{font-size:12.5px; font-weight:700; margin-bottom:2px;}
+  .calib-cell .cb{font-size:11px; color:var(--text-2); margin-bottom:6px;}
+
+  table.data-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  table.data-table th, table.data-table td{padding:9px 10px; text-align:left; border-bottom:1px solid var(--border);}
+  table.data-table th{color:var(--text-2); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em;}
+  table.data-table td.num, table.data-table th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  table.data-table tr:last-child td{border-bottom:none;}
+  .table-wrap{overflow-x:auto;}
+  .pill{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:20px;}
+  .pill.ok{background:color-mix(in srgb, var(--good) 16%, transparent); color:var(--good);}
+  .pill.warn{background:color-mix(in srgb, var(--warning) 18%, transparent); color:var(--warning);}
+  .pill.no{background:color-mix(in srgb, var(--critical) 14%, transparent); color:var(--critical);}
+
+  .status-card{display:flex; gap:14px; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;}
+  .status-card .dot{width:11px; height:11px; border-radius:50%; background:var(--text-2); margin-top:5px; flex:none;}
+  .status-card h3{font-size:16px; margin-bottom:6px;}
+  .status-card p{color:var(--text-2); font-size:14px; margin:4px 0 0;}
+  .status-card code{background:var(--surface-2); padding:1px 6px; border-radius:5px; font-size:12.5px;}
+
+  .roadmap-table td.where code{background:var(--surface-2); border:1px solid var(--border); padding:2px 7px; border-radius:6px; font-size:12px; white-space:nowrap;}
+
+  footer.sources{border-top:1px solid var(--border); padding-top:20px; font-size:12.5px; color:var(--text-2);}
+  footer.sources code{background:var(--surface-2); padding:1px 6px; border-radius:5px;}
+  footer.sources ul{margin:8px 0 0; padding-left:18px;}
+  footer.sources li{margin-bottom:3px;}
+</style>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">● report — calibrazione llm locale</span>
+    <h1>Metacognizione Artificiale</h1>
+    <p class="dek">Dare a un modello locale la capacità di sapere quando sta probabilmente sbagliando. Due modelli, tre segnali di incertezza, due tecniche di correzione, messi alla prova su 240 domande con risposta nota.</p>
+    <div class="meta-row">
+      <span class="meta-pill">240 domande</span>
+      <span class="meta-pill">2 modelli locali</span>
+      <span class="meta-pill">3 segnali di incertezza</span>
+      <span class="meta-pill">llama-server · AMD RX 9060 XT</span>
+      <span class="meta-pill">30/11/2026</span>
+    </div>
+  </header>
+
+  <section id="kpi">
+    <div class="kpis">
+      <div class="kpi"><div class="l">Domande nel benchmark</div><div class="v">240</div><div class="s">6 categorie × 40, risposta verificabile a stringa</div></div>
+      <div class="kpi"><div class="l">Accuratezza LFM3-1.7B</div><div class="v orange">73,5%</div><div class="s">177/240 corrette</div></div>
+      <div class="kpi"><div class="l">Accuratezza Qwen3.5-9B</div><div class="v blue">93,3%</div><div class="s">224/240 corrette</div></div>
+      <div class="kpi"><div class="l">Miglior Brier score ottenuto</div><div class="v aqua">&minus;41%</div><div class="s">segnale composito vs confidenza grezza, Qwen3.5</div></div>
+    </div>
+
+    <div class="callout">
+      <b>Il risultato in una frase:</b> la confidenza che un LLM dichiara a parole su di sé è quasi inutile come segnale — nel modello piccolo (LFM3) è sistematicamente gonfiata, in quello più capace (Qwen3.5) è semplicemente costante. Un segnale che il modello produce comunque, l'entropia dei token generati, insieme alla self-consistency tra più campionamenti, distingue molto meglio le domande su cui il modello sta per sbagliare — in entrambi i fit statistici il peso della confidenza dichiarata è risultato <b>negativo</b>.
+    </div>
+  </section>
+
+  <section id="metodologia">
+    <div class="section-head">
+      <span class="section-num">Metodologia</span>
+      <h2>Come è stato condotto l'esperimento</h2>
+      <p>Tutto in locale, un modello alla volta, nessun dato uscito dal computer.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-item"><div class="t">Benchmark</div><div class="d">240 domande a risposta nota e verificabile a stringa — matematica, geografia, storia, scienza, cultura, logica (40 ciascuna).</div></div>
+      <div class="method-item"><div class="t">Motore</div><div class="d"><code>llama-server</code> (llama.cpp, build Vulkan) sulla GPU AMD locale — un modello acceso alla volta, spento a fine test.</div></div>
+      <div class="method-item"><div class="t">Modelli</div><div class="d"><b>LFM3-1.7B</b> (piccolo, veloce) e <b>Qwen3.5-9B</b> (generalista principale) — stessa infrastruttura, stesso benchmark.</div></div>
+      <div class="method-item"><div class="t">Segnali raccolti</div><div class="d">Confidenza dichiarata (0-100%, chiesta esplicitamente), entropia dei token generati (intrinseca), self-consistency (accordo su 5 campionamenti a temperatura 0,8).</div></div>
+    </div>
+  </section>
+
+  <section id="opzione1">
+    <div class="section-head">
+      <span class="section-num">Opzione 1</span>
+      <h2>Correggere i segnali senza toccare il modello</h2>
+      <p>Due tecniche, valutate con cross-validation a 5 fold per avere un Brier score onesto: ricalibrazione (Platt scaling) della sola confidenza dichiarata, e un segnale composito che combina tutti e tre i segnali con una regressione logistica.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:4px;">Brier score per metodo — più basso è meglio</h3>
+      <p class="chart-caption" style="margin-top:0;margin-bottom:10px;">0 = previsioni perfette · 0,25 = equivalente a tirare a indovinare al 50%</p>
+      <div class="chart-wrap"><svg id="chart-brier" width="100%" viewBox="0 0 640 300" role="img" aria-label="Confronto Brier score grezzo, ricalibrato e composito per LFM3 e Qwen3.5"></svg></div>
+      <div class="legend">
+        <span class="sw"><span class="dot" style="background:var(--series-1)"></span>Confidenza dichiarata, grezza</span>
+        <span class="sw"><span class="dot" style="background:var(--series-2)"></span>Ricalibrata (Platt scaling)</span>
+        <span class="sw"><span class="dot" style="background:var(--series-3)"></span>Segnale composito (3 firme)</span>
+      </div>
+      <p class="chart-caption">Fonte: <code>00-raccolta-dati/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> (n=226/240) → <code>01-post-hoc/ricalibrazione_e_composito.py</code></p>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h3 style="font-size:15px;margin-bottom:4px;">Curve di calibrazione: confidenza dichiarata vs confidenza reale</h3>
+      <p class="chart-caption" style="margin-top:0;margin-bottom:4px;">Ogni punto è una fascia di confidenza (dimensione del cerchio = numero di domande in quella fascia). Sulla linea tratteggiata il segnale è perfettamente calibrato: sopra, il modello è più accurato di quanto dichiara; sotto, meno.</p>
+
+      <div class="model-block">
+        <div class="model-title">LFM3-1.7B <span class="tag">73,5% accuratezza</span></div>
+        <div class="calib-grid" id="grid-lfm3"></div>
+      </div>
+      <div class="model-block">
+        <div class="model-title">Qwen3.5-9B <span class="tag">93,3% accuratezza</span></div>
+        <div class="calib-grid" id="grid-qwen35"></div>
+      </div>
+      <p class="chart-caption">Nota sul peso del composito (fit completo): su LFM3, confidenza dichiarata <b>&minus;0,88</b> · entropia <b>+3,79</b> · self-consistency <b>+0,70</b>. Su Qwen3.5: confidenza dichiarata <b>&minus;1,70</b> · entropia <b>+3,16</b> · self-consistency <b>+4,42</b>. In entrambi i casi il modello statistico impara che la confidenza dichiarata, da sola, è più rumore che informazione.</p>
+    </div>
+  </section>
+
+  <section id="opzione2">
+    <div class="section-head">
+      <span class="section-num">Opzione 2</span>
+      <h2>Garanzie statistiche invece di una stima (conformal risk control)</h2>
+      <p>Invece di stimare "quanto il modello si fida di sé", si cerca una soglia sul segnale di entropia con una garanzia formale: <i>"tra le risposte accettate, l'errore reale è al massimo α, con probabilità ≥90%"</i> — calcolata con un limite esatto (Clopper-Pearson), corretto con Bonferroni per il test su più soglie, verificato su 300 split casuali calibrazione/verifica.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:10px;">La garanzia, prima (60 domande) e dopo (240 domande)</h3>
+      <div class="table-wrap">
+        <table class="data-table" id="table-conformal">
+          <thead>
+            <tr><th>Modello</th><th>Domande</th><th class="num">α tollerato</th><th>Esito</th><th class="num">Copertura</th><th class="num">Errore reale</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="chart-caption">"Copertura" = quota di domande su cui il modello accetta di esprimersi (resto = astensione). "Errore reale" = errore misurato sul set di verifica tra le domande accettate, mediato su 300 split.</p>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h3 style="font-size:15px;margin-bottom:4px;">Dove la garanzia regge in modo affidabile: errore reale vs α richiesto</h3>
+      <p class="chart-caption" style="margin-top:0;margin-bottom:10px;">Solo le combinazioni dove la soglia è stata trovata in almeno il 70% degli split casuali. Il trattino grigio è il limite α dichiarato; la barra è l'errore reale misurato — restare a sinistra del trattino conferma la garanzia.</p>
+      <div class="chart-wrap"><svg id="chart-conformal" width="100%" viewBox="0 0 640 230" role="img" aria-label="Errore reale rispetto al limite alpha per le combinazioni affidabili"></svg></div>
+      <p class="chart-caption">Nessuna combinazione di LFM3 compare qui: al tasso di errore reale di LFM3 (~26%), nemmeno 240 domande bastano per una garanzia affidabile a un α inferiore al suo stesso tasso di errore.</p>
+    </div>
+  </section>
+
+  <section id="opzione3">
+    <div class="section-head">
+      <span class="section-num">Opzione 3</span>
+      <h2>Addestramento mirato alla calibrazione</h2>
+      <p>La soluzione strutturale per la confidenza dichiarata — sospesa per limiti hardware.</p>
+    </div>
+    <div class="status-card">
+      <span class="dot"></span>
+      <div>
+        <h3>Sospesa: serve uno stack di addestramento, non solo di inferenza</h3>
+        <p><code>llama.cpp</code> (quello usato in questo esperimento) fa solo inferenza. Nessun obiettivo di addestramento standard — né il pre-training né l'RLHF che segue — premia un modello per dire onestamente "non sono sicuro": è documentato che l'RLHF tende anzi a peggiorare la calibrazione, perché premia il suonare sicuro, non l'essere onesto sull'incertezza. La correzione alla radice richiederebbe fine-tuning (anche leggero, LoRA) su dati come quelli raccolti qui, o un reward specifico stile RLHF/DPO che penalizza direttamente il Brier score della confidenza dichiarata — e quindi PyTorch con supporto ROCm per la GPU AMD di questa macchina (non verificato), oppure CPU, molto più lenta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="section-head">
+      <span class="section-num">Prossimi passi</span>
+      <h2>Dove intervenire in futuro</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table roadmap-table">
+        <thead><tr><th>Idea</th><th>Dove</th><th>Perché</th></tr></thead>
+        <tbody>
+          <tr><td>Allargare ancora il benchmark (soprattutto per LFM3)</td><td class="where"><code>00-raccolta-dati/benchmark.json</code></td><td>Il tasso di errore di LFM3 (~26%) è troppo vicino agli α testati: serve più potenza statistica perché la garanzia conformal regga anche lì.</td></tr>
+          <tr><td>Self-consistency semantica (non a stringa esatta)</td><td class="where"><code>00-raccolta-dati/run_calibrazione.py</code> → <code>self_consistency()</code></td><td>Oggi due risposte equivalenti ma scritte diversamente contano come disaccordo; raggrupparle per significato pulirebbe il segnale.</td></tr>
+          <tr><td>Conformal con il segnale composito al posto della sola entropia</td><td class="where"><code>02-cambio-approccio/conformal.py</code></td><td>Il composito (opzione 1) discrimina meglio della sola entropia: potrebbe allargare la copertura a parità di garanzia.</td></tr>
+          <tr><td>Fine-tuning leggero (LoRA) mirato alla calibrazione</td><td class="where"><code>03-addestramento/</code></td><td>L'unica via per rendere utile la confidenza <i>dichiarata</i> stessa, non solo i segnali esterni — richiede uno stack di addestramento oggi assente.</td></tr>
+          <tr><td>Rigenerare questo report dopo ogni nuovo run</td><td class="where"><code>04-report/estrai_dati.py</code></td><td>Lo script rilegge i CSV più recenti e ricalcola tutte le cifre: non serve rifare i conti a mano.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <b>Dati e script sorgente</b> — tutti i numeri di questo report sono ricalcolati da <code>04-report/estrai_dati.py</code>, che legge:
+    <ul>
+      <li><code>00-raccolta-dati/benchmark.json</code> — le 240 domande e le risposte accettate</li>
+      <li><code>00-raccolta-dati/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> — le risposte raccolte dai due modelli (confidenza, entropia, self-consistency, correttezza)</li>
+      <li><code>01-post-hoc/ricalibrazione_e_composito.py</code> — ricalibrazione e segnale composito</li>
+      <li><code>02-cambio-approccio/conformal.py</code> — soglie con garanzia statistica</li>
+    </ul>
+    Run del 30/11/2026. Nessun dato è uscito da questo computer: modelli, inferenza e analisi sono girati interamente in locale.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var svgNS = "http://www.w3.org/2000/svg";
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function el(tag, attrs){
+    var e = document.createElementNS(svgNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function titled(node, text){
+    var t = document.createElementNS(svgNS, "title");
+    t.textContent = text;
+    node.appendChild(t);
+    return node;
+  }
+
+  // ---------- grafico 1: Brier score a barre raggruppate ----------
+  function drawBrier(){
+    var svg = document.getElementById("chart-brier");
+    var dati = [
+      { modello: "LFM3-1.7B", grezza: 0.262, ricalibrata: 0.198, composito: 0.179 },
+      { modello: "Qwen3.5-9B", grezza: 0.068, ricalibrata: 0.063, composito: 0.041 }
+    ];
+    var W = 640, H = 300, padL = 46, padR = 16, padT = 16, padB = 36;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var yMax = 0.30;
+    function py(v){ return padT + plotH - (v / yMax) * plotH; }
+
+    [0, 0.1, 0.2, 0.3].forEach(function(t){
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: py(t), y2: py(t), stroke: "var(--grid)", "stroke-width": 1 }));
+      var lab = el("text", { x: padL - 8, y: py(t) + 4, "text-anchor": "end", "font-size": 11 });
+      lab.textContent = t.toFixed(2);
+      svg.appendChild(lab);
+    });
+
+    var groupW = plotW / dati.length;
+    var barW = 26, gap = 6;
+    var serie = ["grezza", "ricalibrata", "composito"];
+    var colori = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+    var etichette = ["grezza", "ricalibrata", "composito"];
+
+    dati.forEach(function(d, gi){
+      var groupX = padL + gi * groupW + groupW / 2;
+      var startX = groupX - (barW * 3 + gap * 2) / 2;
+      serie.forEach(function(s, si){
+        var v = d[s];
+        var x = startX + si * (barW + gap);
+        var y = py(v);
+        var rect = el("rect", { x: x, y: y, width: barW, height: py(0) - y, rx: 3, fill: colori[si] });
+        titled(rect, d.modello + " — " + etichette[si] + ": Brier " + v.toFixed(3));
+        svg.appendChild(rect);
+        var vl = el("text", { x: x + barW / 2, y: y - 6, "text-anchor": "middle", "font-size": 11, class: "value-label" });
+        vl.textContent = v.toFixed(3);
+        svg.appendChild(vl);
+      });
+      var xl = el("text", { x: groupX, y: H - 10, "text-anchor": "middle", "font-size": 12.5, "font-weight": 700, fill: "var(--text)" });
+      xl.textContent = d.modello;
+      svg.appendChild(xl);
+    });
+
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: py(0), y2: py(0), stroke: "var(--baseline)", "stroke-width": 1 }));
+  }
+
+  // ---------- griglie di calibrazione (piccoli multipli) ----------
+  var CALIB = {
+    lfm3: {
+      "Confidenza dichiarata": [{inizio:80,fine:99,n:226,acc:0.7345}],
+      "Entropia": [{inizio:0,fine:19,n:1,acc:0.0},{inizio:20,fine:39,n:4,acc:0.0},{inizio:40,fine:59,n:23,acc:0.5652},{inizio:60,fine:79,n:124,acc:0.7258},{inizio:80,fine:99,n:74,acc:0.8514}],
+      "Self-consistency": [{inizio:20,fine:39,n:89,acc:0.6966},{inizio:40,fine:59,n:40,acc:0.575},{inizio:60,fine:79,n:34,acc:0.7647},{inizio:80,fine:99,n:63,acc:0.8730}],
+      "Composito": [{inizio:20,fine:39,n:6,acc:0.0},{inizio:40,fine:59,n:22,acc:0.6818},{inizio:60,fine:79,n:122,acc:0.7459},{inizio:80,fine:99,n:76,acc:0.7895}]
+    },
+    qwen35: {
+      "Confidenza dichiarata": [{inizio:20,fine:39,n:1,acc:1.0},{inizio:80,fine:99,n:239,acc:0.9331}],
+      "Entropia": [{inizio:40,fine:59,n:9,acc:0.3333},{inizio:60,fine:79,n:12,acc:0.5833},{inizio:80,fine:99,n:219,acc:0.9772}],
+      "Self-consistency": [{inizio:20,fine:39,n:5,acc:0.4},{inizio:40,fine:59,n:8,acc:0.5},{inizio:60,fine:79,n:22,acc:0.6818},{inizio:80,fine:99,n:205,acc:0.9902}],
+      "Composito": [{inizio:20,fine:39,n:4,acc:0.25},{inizio:40,fine:59,n:4,acc:0.25},{inizio:60,fine:79,n:14,acc:0.6429},{inizio:80,fine:99,n:218,acc:0.9771}]
+    }
+  };
+
+  function miniCalibChart(punti){
+    var W = 180, H = 180, pad = 26;
+    var size = W - pad - 10;
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (H), width: "100%", role: "img" });
+    function px(v01){ return pad + v01 * size; }
+    function py(v01){ return pad + size - v01 * size; }
+
+    [0, 0.5, 1].forEach(function(t){
+      svg.appendChild(el("line", { x1: px(0), x2: px(1), y1: py(t), y2: py(t), stroke: "var(--grid)", "stroke-width": 1 }));
+      var yl = el("text", { x: pad - 5, y: py(t) + 3, "text-anchor": "end", "font-size": 8.5 });
+      yl.textContent = Math.round(t * 100);
+      svg.appendChild(yl);
+      var xl = el("text", { x: px(t), y: pad + size + 11, "text-anchor": "middle", "font-size": 8.5 });
+      xl.textContent = Math.round(t * 100);
+      svg.appendChild(xl);
+    });
+
+    svg.appendChild(el("line", { x1: px(0), y1: py(0), x2: px(1), y2: py(1), stroke: "var(--baseline)", "stroke-width": 1.3, "stroke-dasharray": "3 3" }));
+
+    var pathD = "";
+    punti.forEach(function(p, i){
+      var mid = (p.inizio + p.fine + 1) / 2 / 100;
+      var x = px(mid), y = py(p.acc);
+      pathD += (i === 0 ? "M" : "L") + x + "," + y + " ";
+    });
+    if (punti.length > 1) svg.appendChild(el("path", { d: pathD.trim(), fill: "none", stroke: "var(--series-1)", "stroke-width": 1.5, opacity: 0.6 }));
+
+    punti.forEach(function(p){
+      var mid = (p.inizio + p.fine + 1) / 2 / 100;
+      var x = px(mid), y = py(p.acc);
+      var r = 3 + Math.sqrt(p.n) * 1.1;
+      var c = el("circle", { cx: x, cy: y, r: r, fill: "var(--series-1)", opacity: 0.55, stroke: "var(--series-1)", "stroke-width": 1.2 });
+      titled(c, "Confidenza " + p.inizio + "-" + (p.fine + 1) + "% · n=" + p.n + " · accuratezza reale " + Math.round(p.acc * 100) + "%");
+      svg.appendChild(c);
+    });
+
+    return svg;
+  }
+
+  function drawCalibGrids(){
+    ["lfm3", "qwen35"].forEach(function(modello){
+      var container = document.getElementById("grid-" + modello);
+      var ordine = ["Confidenza dichiarata", "Entropia", "Self-consistency", "Composito"];
+      ordine.forEach(function(nomeSegnale){
+        var cell = document.createElement("div");
+        cell.className = "calib-cell";
+        var titolo = document.createElement("div"); titolo.className = "ct"; titolo.textContent = nomeSegnale;
+        var punti = CALIB[modello][nomeSegnale];
+        var totN = punti.reduce(function(a, p){ return a + p.n; }, 0);
+        var sotto = document.createElement("div"); sotto.className = "cb";
+        sotto.textContent = punti.length === 1 ? "una sola fascia (n=" + totN + ")" : punti.length + " fasce (n=" + totN + ")";
+        cell.appendChild(titolo); cell.appendChild(sotto);
+        cell.appendChild(miniCalibChart(punti));
+        container.appendChild(cell);
+      });
+    });
+  }
+
+  // ---------- tabella conformal ----------
+  var CONFORMAL_ROWS = [
+    { modello: "LFM3-1.7B", n: 60, alpha: 0.05, stato: "no" }, { modello: "LFM3-1.7B", n: 60, alpha: 0.10, stato: "no" },
+    { modello: "LFM3-1.7B", n: 60, alpha: 0.20, stato: "no" }, { modello: "LFM3-1.7B", n: 60, alpha: 0.30, stato: "warn", copertura: 0.500, errore: 0.467, nota: "trovata solo nello 0,3% degli split" },
+    { modello: "LFM3-1.7B", n: 240, alpha: 0.05, stato: "no" }, { modello: "LFM3-1.7B", n: 240, alpha: 0.10, stato: "no" },
+    { modello: "LFM3-1.7B", n: 240, alpha: 0.20, stato: "no" }, { modello: "LFM3-1.7B", n: 240, alpha: 0.30, stato: "warn", copertura: 0.572, errore: 0.244, nota: "trovata nel 20,7% degli split" },
+    { modello: "Qwen3.5-9B", n: 60, alpha: 0.05, stato: "no" }, { modello: "Qwen3.5-9B", n: 60, alpha: 0.10, stato: "no" },
+    { modello: "Qwen3.5-9B", n: 60, alpha: 0.20, stato: "ok", copertura: 0.934, errore: 0.042, nota: "trovata nel 44,7% degli split" },
+    { modello: "Qwen3.5-9B", n: 60, alpha: 0.30, stato: "ok", copertura: 0.969, errore: 0.029 },
+    { modello: "Qwen3.5-9B", n: 240, alpha: 0.05, stato: "no" },
+    { modello: "Qwen3.5-9B", n: 240, alpha: 0.10, stato: "ok", copertura: 0.826, errore: 0.026, nota: "trovata nell'89% degli split" },
+    { modello: "Qwen3.5-9B", n: 240, alpha: 0.20, stato: "ok", copertura: 0.990, errore: 0.058 },
+    { modello: "Qwen3.5-9B", n: 240, alpha: 0.30, stato: "ok", copertura: 0.990, errore: 0.059 }
+  ];
+
+  function fillConformalTable(){
+    var tbody = document.querySelector("#table-conformal tbody");
+    CONFORMAL_ROWS.forEach(function(r){
+      var tr = document.createElement("tr");
+      function td(html, cls){ var d = document.createElement("td"); if (cls) d.className = cls; d.innerHTML = html; tr.appendChild(d); }
+      td(r.modello);
+      td(String(r.n));
+      td(r.alpha.toFixed(2), "num");
+      if (r.stato === "no") {
+        td('<span class="pill no">nessuna soglia valida</span>');
+      } else if (r.stato === "warn") {
+        td('<span class="pill warn">inaffidabile' + (r.nota ? " · " + r.nota : "") + '</span>');
+      } else {
+        td('<span class="pill ok">affidabile' + (r.nota ? " · " + r.nota : "") + '</span>');
+      }
+      td(r.copertura != null ? (r.copertura * 100).toFixed(1) + "%" : "—", "num");
+      td(r.errore != null ? (r.errore * 100).toFixed(1) + "%" : "—", "num");
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ---------- grafico 2: errore reale vs alpha (solo combinazioni affidabili) ----------
+  function drawConformalChart(){
+    var svg = document.getElementById("chart-conformal");
+    var righe = CONFORMAL_ROWS.filter(function(r){ return r.stato === "ok"; }).map(function(r){
+      return { label: r.modello.replace("-9B","").replace("-1.7B","") + " · n=" + r.n + " · α=" + r.alpha.toFixed(2), errore: r.errore, alpha: r.alpha };
+    });
+    var W = 640, H = 36 * righe.length + 50, padL = 170, padR = 30, padT = 10, padB = 36;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var plotW = W - padL - padR;
+    var xMax = 0.35;
+    function px(v){ return padL + (v / xMax) * plotW; }
+
+    [0, 0.1, 0.2, 0.3].forEach(function(t){
+      svg.appendChild(el("line", { x1: px(t), x2: px(t), y1: padT, y2: H - padB + 4, stroke: "var(--grid)", "stroke-width": 1 }));
+      var xl = el("text", { x: px(t), y: H - padB + 18, "text-anchor": "middle", "font-size": 11 });
+      xl.textContent = Math.round(t * 100) + "%";
+      svg.appendChild(xl);
+    });
+    var axl = el("text", { x: padL + plotW / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "var(--text)" });
+    axl.textContent = "errore (barra) ed α dichiarato (trattino) — tasso di errore";
+    svg.appendChild(axl);
+
+    var rowH = 36;
+    righe.forEach(function(r, i){
+      var y = padT + i * rowH + rowH / 2;
+      var lab = el("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11.5, "font-weight": 600, fill: "var(--text)" });
+      lab.textContent = r.label;
+      svg.appendChild(lab);
+
+      var barH = 14;
+      var rect = el("rect", { x: px(0), y: y - barH / 2, width: px(r.errore) - px(0), height: barH, rx: 3, fill: "var(--series-1)" });
+      titled(rect, r.label + " — errore reale " + (r.errore * 100).toFixed(1) + "%, limite dichiarato " + (r.alpha * 100).toFixed(0) + "%");
+      svg.appendChild(rect);
+
+      var vl = el("text", { x: px(r.errore) + 6, y: y + 4, "font-size": 11, class: "value-label" });
+      vl.textContent = (r.errore * 100).toFixed(1) + "%";
+      svg.appendChild(vl);
+
+      svg.appendChild(el("line", { x1: px(r.alpha), x2: px(r.alpha), y1: y - barH / 2 - 5, y2: y + barH / 2 + 5, stroke: "var(--text-2)", "stroke-width": 2 }));
+    });
+  }
+
+  drawBrier();
+  drawCalibGrids();
+  fillConformalTable();
+  drawConformalChart();
+})();
+</script>

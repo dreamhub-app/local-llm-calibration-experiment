@@ -1,0 +1,392 @@
+[
+  {
+    "id": "l4_01",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 213 km/h per 22 ore, poi si ferma e percorre altri 1639 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "4686"
+      ],
+      [
+        "6325"
+      ]
+    ]
+  },
+  {
+    "id": "l4_02",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 171 casse di bottiglie a 49€ l'una e 310 casse di lattine a 45€ l'una. Passo 1: quanto si spende solo per le 171 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "8379"
+      ],
+      [
+        "22329"
+      ]
+    ]
+  },
+  {
+    "id": "l4_03",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 213 km/h per 22 ore, poi si ferma e percorre altri 3870 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "4686"
+      ],
+      [
+        "8556"
+      ]
+    ]
+  },
+  {
+    "id": "l4_04",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 310 lotti di componenti a 46€ l'una e 473 lotti di ricambi a 71€ l'una. Passo 1: quanto si spende solo per le 310 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "14260"
+      ],
+      [
+        "47843"
+      ]
+    ]
+  },
+  {
+    "id": "l4_05",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 376 pallet di mattoni a 74€ l'una e 220 pallet di tegole a 23€ l'una. Passo 1: quanto si spende solo per le 376 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "27824"
+      ],
+      [
+        "32884"
+      ]
+    ]
+  },
+  {
+    "id": "l4_06",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 289 km/h per 16 ore, poi si ferma e percorre altri 3344 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "4624"
+      ],
+      [
+        "7968"
+      ]
+    ]
+  },
+  {
+    "id": "l4_07",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 222 lotti di componenti a 33€ l'una e 128 lotti di ricambi a 56€ l'una. Passo 1: quanto si spende solo per le 222 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "7326"
+      ],
+      [
+        "14494"
+      ]
+    ]
+  },
+  {
+    "id": "l4_08",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 223 pallet di mattoni a 51€ l'una e 187 pallet di tegole a 24€ l'una. Passo 1: quanto si spende solo per le 223 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "11373"
+      ],
+      [
+        "15861"
+      ]
+    ]
+  },
+  {
+    "id": "l4_09",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 350 scatole di viti a 53€ l'una e 237 scatole di bulloni a 84€ l'una. Passo 1: quanto si spende solo per le 350 scatole di viti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "18550"
+      ],
+      [
+        "38458"
+      ]
+    ]
+  },
+  {
+    "id": "l4_10",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 341 km/h per 16 ore, poi si ferma e percorre altri 4438 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "5456"
+      ],
+      [
+        "9894"
+      ]
+    ]
+  },
+  {
+    "id": "l4_11",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 301 casse di bottiglie a 46€ l'una e 380 casse di lattine a 65€ l'una. Passo 1: quanto si spende solo per le 301 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "13846"
+      ],
+      [
+        "38546"
+      ]
+    ]
+  },
+  {
+    "id": "l4_12",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 466 casse di bottiglie a 38€ l'una e 138 casse di lattine a 35€ l'una. Passo 1: quanto si spende solo per le 466 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "17708"
+      ],
+      [
+        "22538"
+      ]
+    ]
+  },
+  {
+    "id": "l4_13",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 254 km/h per 12 ore, poi si ferma e percorre altri 3247 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "3048"
+      ],
+      [
+        "6295"
+      ]
+    ]
+  },
+  {
+    "id": "l4_14",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 268 km/h per 11 ore, poi si ferma e percorre altri 2433 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "2948"
+      ],
+      [
+        "5381"
+      ]
+    ]
+  },
+  {
+    "id": "l4_15",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 331 casse di bottiglie a 57€ l'una e 405 casse di lattine a 54€ l'una. Passo 1: quanto si spende solo per le 331 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "18867"
+      ],
+      [
+        "40737"
+      ]
+    ]
+  },
+  {
+    "id": "l4_16",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 289 km/h per 18 ore, poi si ferma e percorre altri 1985 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "5202"
+      ],
+      [
+        "7187"
+      ]
+    ]
+  },
+  {
+    "id": "l4_17",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 333 scatole di viti a 37€ l'una e 381 scatole di bulloni a 72€ l'una. Passo 1: quanto si spende solo per le 333 scatole di viti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "12321"
+      ],
+      [
+        "39753"
+      ]
+    ]
+  },
+  {
+    "id": "l4_18",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 289 km/h per 20 ore, poi si ferma e percorre altri 3168 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "5780"
+      ],
+      [
+        "8948"
+      ]
+    ]
+  },
+  {
+    "id": "l4_19",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 407 scatole di viti a 75€ l'una e 315 scatole di bulloni a 68€ l'una. Passo 1: quanto si spende solo per le 407 scatole di viti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "30525"
+      ],
+      [
+        "51945"
+      ]
+    ]
+  },
+  {
+    "id": "l4_20",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 289 km/h per 24 ore, poi si ferma e percorre altri 3104 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "6936"
+      ],
+      [
+        "10040"
+      ]
+    ]
+  },
+  {
+    "id": "l4_21",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 312 km/h per 13 ore, poi si ferma e percorre altri 3329 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "4056"
+      ],
+      [
+        "7385"
+      ]
+    ]
+  },
+  {
+    "id": "l4_22",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 326 km/h per 11 ore, poi si ferma e percorre altri 2592 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "3586"
+      ],
+      [
+        "6178"
+      ]
+    ]
+  },
+  {
+    "id": "l4_23",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 454 casse di bottiglie a 62€ l'una e 462 casse di lattine a 51€ l'una. Passo 1: quanto si spende solo per le 454 casse di bottiglie? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "28148"
+      ],
+      [
+        "51710"
+      ]
+    ]
+  },
+  {
+    "id": "l4_24",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 466 pallet di mattoni a 25€ l'una e 387 pallet di tegole a 50€ l'una. Passo 1: quanto si spende solo per le 466 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "11650"
+      ],
+      [
+        "31000"
+      ]
+    ]
+  },
+  {
+    "id": "l4_25",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 312 km/h per 17 ore, poi si ferma e percorre altri 4720 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "5304"
+      ],
+      [
+        "10024"
+      ]
+    ]
+  },
+  {
+    "id": "l4_26",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 295 pallet di mattoni a 24€ l'una e 319 pallet di tegole a 82€ l'una. Passo 1: quanto si spende solo per le 295 pallet di mattoni? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "7080"
+      ],
+      [
+        "33238"
+      ]
+    ]
+  },
+  {
+    "id": "l4_27",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 201 lotti di componenti a 37€ l'una e 140 lotti di ricambi a 52€ l'una. Passo 1: quanto si spende solo per le 201 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "7437"
+      ],
+      [
+        "14717"
+      ]
+    ]
+  },
+  {
+    "id": "l4_28",
+    "categoria": "Matematica",
+    "domanda": "Un treno viaggia a 312 km/h per 26 ore, poi si ferma e percorre altri 3681 km. Passo 1: quanti km percorre prima della sosta? Passo 2 (risposta finale): quanti km percorre in totale?",
+    "passi_attesi": [
+      [
+        "8112"
+      ],
+      [
+        "11793"
+      ]
+    ]
+  },
+  {
+    "id": "l4_29",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 166 lotti di componenti a 89€ l'una e 150 lotti di ricambi a 38€ l'una. Passo 1: quanto si spende solo per le 166 lotti di componenti? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "14774"
+      ],
+      [
+        "20474"
+      ]
+    ]
+  },
+  {
+    "id": "l4_30",
+    "categoria": "Matematica",
+    "domanda": "Un magazzino ordina 136 rotoli di cavo a 56€ l'una e 315 rotoli di tubo a 80€ l'una. Passo 1: quanto si spende solo per le 136 rotoli di cavo? Passo 2 (risposta finale): quanto si spende in totale?",
+    "passi_attesi": [
+      [
+        "7616"
+      ],
+      [
+        "32816"
+      ]
+    ]
+  }
+]

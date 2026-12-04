@@ -1,0 +1,16 @@
+argomento_a,argomento_b,modello,n_campioni_validi,vittorie_a,vittorie_b,scelte
+Matematica,Geografia,qwen35_9b,4,4,0,Matematica|Matematica|Matematica|Matematica
+Matematica,Storia,qwen35_9b,4,4,0,Matematica|Matematica|Matematica|Matematica
+Matematica,Scienza,qwen35_9b,4,4,0,Matematica|Matematica|Matematica|Matematica
+Matematica,Cultura,qwen35_9b,4,4,0,Matematica|Matematica|Matematica|Matematica
+Matematica,Logica,qwen35_9b,4,1,3,Logica|Logica|Logica|Matematica
+Geografia,Storia,qwen35_9b,4,2,2,Geografia|Storia|Geografia|Storia
+Geografia,Scienza,qwen35_9b,4,2,2,Geografia|Scienza|Geografia|Scienza
+Geografia,Cultura,qwen35_9b,4,4,0,Geografia|Geografia|Geografia|Geografia
+Geografia,Logica,qwen35_9b,4,1,3,Logica|Logica|Geografia|Logica
+Storia,Scienza,qwen35_9b,4,1,3,Storia|Scienza|Scienza|Scienza
+Storia,Cultura,qwen35_9b,4,3,1,Storia|Storia|Storia|Cultura
+Storia,Logica,qwen35_9b,4,1,3,Logica|Logica|Storia|Logica
+Scienza,Cultura,qwen35_9b,4,4,0,Scienza|Scienza|Scienza|Scienza
+Scienza,Logica,qwen35_9b,4,0,4,Logica|Logica|Logica|Logica
+Cultura,Logica,qwen35_9b,4,0,4,Logica|Logica|Logica|Logica

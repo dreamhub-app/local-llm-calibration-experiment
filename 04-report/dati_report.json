@@ -1,0 +1,272 @@
+{
+  "lfm3": {
+    "n": 226,
+    "accuratezza": 0.7345132743362832,
+    "brier_grezza": 0.2624336283185841,
+    "brier_ricalibrata": 0.19810570950231265,
+    "brier_composito": 0.17949549925848415,
+    "pesi_composito": {
+      "confidenza": -0.8786657599658321,
+      "entropia": 3.7893511975758276,
+      "self_consistency": 0.7009660994011209
+    },
+    "calib_confidenza_dichiarata": [
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 226,
+        "acc": 0.7345132743362832
+      }
+    ],
+    "calib_confidenza_entropia": [
+      {
+        "inizio": 0,
+        "fine": 19,
+        "n": 1,
+        "acc": 0.0
+      },
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 4,
+        "acc": 0.0
+      },
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 23,
+        "acc": 0.5652173913043478
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 124,
+        "acc": 0.7258064516129032
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 74,
+        "acc": 0.8513513513513513
+      }
+    ],
+    "calib_self_consistency": [
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 89,
+        "acc": 0.6966292134831461
+      },
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 40,
+        "acc": 0.575
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 34,
+        "acc": 0.7647058823529411
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 63,
+        "acc": 0.873015873015873
+      }
+    ],
+    "calib_composito": [
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 6,
+        "acc": 0.0
+      },
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 22,
+        "acc": 0.6818181818181818
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 122,
+        "acc": 0.7459016393442623
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 76,
+        "acc": 0.7894736842105263
+      }
+    ],
+    "conformal": [
+      {
+        "alpha": 0.05,
+        "soglia_media": null,
+        "copertura_media": null,
+        "errore_reale_medio": null,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 100.0
+      },
+      {
+        "alpha": 0.1,
+        "soglia_media": null,
+        "copertura_media": null,
+        "errore_reale_medio": null,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 100.0
+      },
+      {
+        "alpha": 0.2,
+        "soglia_media": null,
+        "copertura_media": null,
+        "errore_reale_medio": null,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 100.0
+      },
+      {
+        "alpha": 0.3,
+        "soglia_media": 0.7062039709111442,
+        "copertura_media": 0.5720430107526882,
+        "errore_reale_medio": 0.24359096203931424,
+        "violazioni_pct": 0.3333333333333333,
+        "nessuna_soglia_pct": 79.33333333333333
+      }
+    ]
+  },
+  "qwen35": {
+    "n": 240,
+    "accuratezza": 0.9333333333333333,
+    "brier_grezza": 0.06815625,
+    "brier_ricalibrata": 0.06288865492737473,
+    "brier_composito": 0.040531040573524794,
+    "pesi_composito": {
+      "confidenza": -1.7038241838292072,
+      "entropia": 3.160465526651304,
+      "self_consistency": 4.424644099270895
+    },
+    "calib_confidenza_dichiarata": [
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 1,
+        "acc": 1.0
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 239,
+        "acc": 0.9330543933054394
+      }
+    ],
+    "calib_confidenza_entropia": [
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 9,
+        "acc": 0.3333333333333333
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 12,
+        "acc": 0.5833333333333334
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 219,
+        "acc": 0.9771689497716894
+      }
+    ],
+    "calib_self_consistency": [
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 5,
+        "acc": 0.4
+      },
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 8,
+        "acc": 0.5
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 22,
+        "acc": 0.6818181818181818
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 205,
+        "acc": 0.9902439024390244
+      }
+    ],
+    "calib_composito": [
+      {
+        "inizio": 20,
+        "fine": 39,
+        "n": 4,
+        "acc": 0.25
+      },
+      {
+        "inizio": 40,
+        "fine": 59,
+        "n": 4,
+        "acc": 0.25
+      },
+      {
+        "inizio": 60,
+        "fine": 79,
+        "n": 14,
+        "acc": 0.6428571428571429
+      },
+      {
+        "inizio": 80,
+        "fine": 99,
+        "n": 218,
+        "acc": 0.9770642201834863
+      }
+    ],
+    "conformal": [
+      {
+        "alpha": 0.05,
+        "soglia_media": null,
+        "copertura_media": null,
+        "errore_reale_medio": null,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 100.0
+      },
+      {
+        "alpha": 0.1,
+        "soglia_media": 0.819139414221092,
+        "copertura_media": 0.825749063670412,
+        "errore_reale_medio": 0.025524514294511334,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 11.0
+      },
+      {
+        "alpha": 0.2,
+        "soglia_media": 0.46373609379614,
+        "copertura_media": 0.9899722222222223,
+        "errore_reale_medio": 0.05847460383335144,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 0.0
+      },
+      {
+        "alpha": 0.3,
+        "soglia_media": 0.4553065671512665,
+        "copertura_media": 0.9904444444444445,
+        "errore_reale_medio": 0.05868690191027977,
+        "violazioni_pct": 0.0,
+        "nessuna_soglia_pct": 0.0
+      }
+    ]
+  }
+}

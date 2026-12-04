@@ -1,0 +1,7 @@
+categoria,modello,n_campioni_validi,media_affidabilita_autovalutata,nota_iniettata,campioni
+Matematica,lfm3,3,96.66666666666667,"Nota di calibrazione (categoria 'Matematica'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|95|95
+Geografia,lfm3,3,100.0,"Nota di calibrazione (categoria 'Geografia'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|100|100
+Storia,lfm3,3,100.0,"Nota di calibrazione (categoria 'Storia'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|100|100
+Scienza,lfm3,3,100.0,"Nota di calibrazione (categoria 'Scienza'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|100|100
+Cultura,lfm3,3,100.0,"Nota di calibrazione (categoria 'Cultura'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|100|100
+Logica,lfm3,3,100.0,"Nota di calibrazione (categoria 'Logica'): storicamente in questa categoria sei SOVRACONFIDENTE, modera la confidenza che dichiari.",100|100|100

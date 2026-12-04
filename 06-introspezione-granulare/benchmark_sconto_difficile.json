@@ -1,0 +1,392 @@
+[
+  {
+    "id": "s01",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 360€ ed è in sconto del 5%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "342"
+      ],
+      [
+        "18"
+      ]
+    ]
+  },
+  {
+    "id": "s02",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 520€ ed è in sconto del 25%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "390"
+      ],
+      [
+        "130"
+      ]
+    ]
+  },
+  {
+    "id": "s03",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 600€ ed è in sconto del 45%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "330"
+      ],
+      [
+        "270"
+      ]
+    ]
+  },
+  {
+    "id": "s04",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 240€ ed è in sconto del 75%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "60"
+      ],
+      [
+        "180"
+      ]
+    ]
+  },
+  {
+    "id": "s05",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 700€ ed è in sconto del 80%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "140"
+      ],
+      [
+        "560"
+      ]
+    ]
+  },
+  {
+    "id": "s06",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 680€ ed è in sconto del 65%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "238"
+      ],
+      [
+        "442"
+      ]
+    ]
+  },
+  {
+    "id": "s07",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 840€ ed è in sconto del 15%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "714"
+      ],
+      [
+        "126"
+      ]
+    ]
+  },
+  {
+    "id": "s08",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 700€ ed è in sconto del 45%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "385"
+      ],
+      [
+        "315"
+      ]
+    ]
+  },
+  {
+    "id": "s09",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 640€ ed è in sconto del 60%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "256"
+      ],
+      [
+        "384"
+      ]
+    ]
+  },
+  {
+    "id": "s10",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 800€ ed è in sconto del 35%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "520"
+      ],
+      [
+        "280"
+      ]
+    ]
+  },
+  {
+    "id": "s11",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 700€ ed è in sconto del 5%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "665"
+      ],
+      [
+        "35"
+      ]
+    ]
+  },
+  {
+    "id": "s12",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 860€ ed è in sconto del 80%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "172"
+      ],
+      [
+        "688"
+      ]
+    ]
+  },
+  {
+    "id": "s13",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 520€ ed è in sconto del 15%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "442"
+      ],
+      [
+        "78"
+      ]
+    ]
+  },
+  {
+    "id": "s14",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 860€ ed è in sconto del 70%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "258"
+      ],
+      [
+        "602"
+      ]
+    ]
+  },
+  {
+    "id": "s15",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 560€ ed è in sconto del 25%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "420"
+      ],
+      [
+        "140"
+      ]
+    ]
+  },
+  {
+    "id": "s16",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 220€ ed è in sconto del 35%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "143"
+      ],
+      [
+        "77"
+      ]
+    ]
+  },
+  {
+    "id": "s17",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 680€ ed è in sconto del 75%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "170"
+      ],
+      [
+        "510"
+      ]
+    ]
+  },
+  {
+    "id": "s18",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 520€ ed è in sconto del 10%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "468"
+      ],
+      [
+        "52"
+      ]
+    ]
+  },
+  {
+    "id": "s19",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 540€ ed è in sconto del 50%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "270"
+      ],
+      [
+        "270"
+      ]
+    ]
+  },
+  {
+    "id": "s20",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 500€ ed è in sconto del 25%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "375"
+      ],
+      [
+        "125"
+      ]
+    ]
+  },
+  {
+    "id": "s21",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 180€ ed è in sconto del 50%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "90"
+      ],
+      [
+        "90"
+      ]
+    ]
+  },
+  {
+    "id": "s22",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 160€ ed è in sconto del 50%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "80"
+      ],
+      [
+        "80"
+      ]
+    ]
+  },
+  {
+    "id": "s23",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 280€ ed è in sconto del 35%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "182"
+      ],
+      [
+        "98"
+      ]
+    ]
+  },
+  {
+    "id": "s24",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 140€ ed è in sconto del 60%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "56"
+      ],
+      [
+        "84"
+      ]
+    ]
+  },
+  {
+    "id": "s25",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 640€ ed è in sconto del 50%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "320"
+      ],
+      [
+        "320"
+      ]
+    ]
+  },
+  {
+    "id": "s26",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 300€ ed è in sconto del 70%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "90"
+      ],
+      [
+        "210"
+      ]
+    ]
+  },
+  {
+    "id": "s27",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 620€ ed è in sconto del 35%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "403"
+      ],
+      [
+        "217"
+      ]
+    ]
+  },
+  {
+    "id": "s28",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 520€ ed è in sconto del 40%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "312"
+      ],
+      [
+        "208"
+      ]
+    ]
+  },
+  {
+    "id": "s29",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 340€ ed è in sconto del 10%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "306"
+      ],
+      [
+        "34"
+      ]
+    ]
+  },
+  {
+    "id": "s30",
+    "categoria": "Matematica",
+    "domanda": "Un oggetto costa 300€ ed è in sconto del 45%. Passo 1: quanto costa l'oggetto scontato? Passo 2 (risposta finale): quanto risparmi rispetto al prezzo originale?",
+    "passi_attesi": [
+      [
+        "165"
+      ],
+      [
+        "135"
+      ]
+    ]
+  }
+]
