@@ -1,34 +1,36 @@
 #!/usr/bin/env python3
-"""Ripete la scomposizione a 4 livelli di 08-external-feedback/ (vedi README,
-sezione "Isolamento dell'effetto format forcing vs verifica esterna") su un
-compito più difficile (benchmark_livello4.json: moltiplicazioni 3x2 cifre,
-pura esecuzione, nessuna trappola concettuale), per vedere se restano errori
-anche su un modello medio/forte una volta che l'espressione viene chiesta.
+"""Repeats 08-external-feedback/'s 4-level decomposition (see README,
+"Isolating the format-forcing effect from external verification"
+section) on a harder task (benchmark_livello4.json: 3x2-digit
+multiplications, pure execution, no conceptual trap), to see whether
+errors remain even for a medium/strong model once the expression is
+requested.
 
-Livelli misurati sulla stessa domanda, nello stesso run (3 chiamate/domanda,
-un solo avvio di llama-server):
-  0. risposta globale non strutturata (SYSTEM_TERSE di run_calibrazione.py),
-     gradata sul passo finale.
-  1. JSON a 2 passi, solo "risultato" per passo (SYSTEM_GRANULARE di
-     run_introspezione.py) -- nessuna espressione chiesta.
-  2. JSON a 2 passi + "espressione", ma si usa comunque il "risultato"
-     dichiarato dal modello (SYSTEM_GRANULARE_ESPR di verifica_esterna.py) --
-     la stessa chiamata produce anche il livello 3.
-  3. come il 2, ma con la correzione esterna (Python ricalcola l'espressione
-     con l'AST sicuro di verifica_esterna.py e sovrascrive se incoerente) E
-     con la propagazione del valore CORRETTO del passo 1 nell'espressione
-     del passo 2 quando il passo 1 era stato a sua volta corretto (stessa
-     idea già validata per la Logica, "giorni", in verifica_esterna_logica.py
-     -- qui per la prima volta applicata a Matematica, vedi README sezione
-     "Livello 4" e propaga_livello4.py per l'analisi che l'ha motivata) E,
-     quando il valore del passo 1 non appare affatto nell'espressione del
-     passo 2 (il modello ha omesso un'intera operazione, non solo ricopiato
-     male un numero), con un'euristica aggiuntiva ("ancora quantità grezza",
-     vedi ancora_quantita_livello4.py): se nell'espressione compare, come
-     termine isolato non moltiplicato, UN SOLO numero tra quelli citati
-     nella domanda (diverso dal valore del passo 1), si prova a sostituirlo
-     con quello. Se i candidati sono più di uno (ambiguo) non si tocca nulla
-     -- meglio lasciare un errore noto che indovinare.
+Levels measured on the same question, in the same run (3 calls/
+question, a single llama-server startup):
+  0. unstructured global answer (run_calibrazione.py's SYSTEM_TERSE),
+     graded on the final step.
+  1. 2-step JSON, only "risultato" per step (run_introspezione.py's
+     SYSTEM_GRANULARE) -- no expression requested.
+  2. 2-step JSON + "espressione", but still uses the "risultato"
+     declared by the model (verifica_esterna.py's SYSTEM_GRANULARE_ESPR)
+     -- the same call also produces level 3.
+  3. like 2, but with the external correction (Python recomputes the
+     expression with verifica_esterna.py's safe AST and overwrites if
+     incoherent) AND with propagation of step 1's CORRECT value into
+     step 2's expression when step 1 had itself been corrected (the
+     same idea already validated for Logica, "giorni", in
+     verifica_esterna_logica.py -- here applied to Matematica for the
+     first time, see README's "Level 4" section and
+     propaga_livello4.py for the analysis that motivated it) AND, when
+     step 1's value doesn't appear at all in step 2's expression (the
+     model omitted an entire operation, not just miscopied a number),
+     with an additional heuristic ("raw-quantity anchor", see
+     ancora_quantita_livello4.py): if the expression contains, as an
+     isolated non-multiplied term, EXACTLY ONE number among those
+     mentioned in the question (other than step 1's value), it's
+     substituted. If there's more than one candidate (ambiguous),
+     nothing is touched -- better to leave a known error than to guess.
 """
 import argparse
 import ast
@@ -51,13 +53,13 @@ from verifica_esterna import chiedi_granulare_espr, valuta_espressione, numero_q
 
 
 def propaga_valore_passo1(espressione_passo2, risultato_dichiarato_passo1, valore_corretto_passo1, passo1_era_coerente):
-    """Se il passo 1 NON era coerente (il modello aveva dichiarato un
-    risultato diverso dalla propria espressione), sostituisce nell'espressione
-    del passo 2 il valore DICHIARATO del passo 1 (se ci appare come numero
-    intero, non come sottostringa di un numero più lungo) con quello
-    CORRETTO. Non tocca nulla se il passo 1 era già coerente -- il booleano va
-    passato esplicitamente (non ricavato confrontando stringa vs numero, che
-    sarebbe sempre diverso per tipo anche a parità di valore)."""
+    """If step 1 was NOT coherent (the model had declared a result
+    different from its own expression), substitutes step 1's DECLARED
+    value inside step 2's expression (if it appears there as a whole
+    number, not as a substring of a longer number) with the CORRECT
+    one. Touches nothing if step 1 was already coherent -- the boolean
+    must be passed explicitly (not derived by comparing a string to a
+    number, which would always differ by type even at equal value)."""
     if passo1_era_coerente:
         return espressione_passo2, False
     pattern = r"(?<!\d)" + re.escape(str(risultato_dichiarato_passo1)) + r"(?!\d)"
@@ -70,8 +72,8 @@ def numeri_grezzi_domanda(domanda):
 
 
 def termini_additivi_isolati(espressione):
-    """I numeri che compaiono come termine autonomo (non moltiplicato) a
-    livello Add/Sub di primo livello nell'espressione."""
+    """The numbers that appear as a standalone (non-multiplied) term
+    at the top-level Add/Sub level of the expression."""
     try:
         albero = ast.parse(espressione, mode="eval").body
     except SyntaxError:
@@ -90,13 +92,14 @@ def termini_additivi_isolati(espressione):
 
 
 def ancora_quantita_grezza(espressione_passo2, valore_corretto_passo1, domanda):
-    """Se il valore del passo 1 non appare affatto nell'espressione del
-    passo 2 (niente da propagare, il modello ha omesso un'intera operazione)
-    e tra i termini isolati (non moltiplicati) dell'espressione ce n'è
-    esattamente UNO che coincide con un numero citato nella domanda (diverso
-    dal valore del passo 1), si sostituisce con quello -- è il candidato più
-    plausibile per "quantità grezza usata al posto del risultato del passo
-    1". Se i candidati sono 0 o più di uno, non si tocca nulla."""
+    """If step 1's value doesn't appear at all in step 2's expression
+    (nothing to propagate, the model omitted an entire operation) and
+    among the expression's isolated (non-multiplied) terms there is
+    exactly ONE that matches a number mentioned in the question (other
+    than step 1's value), it's substituted with that -- the most
+    plausible candidate for "a raw quantity used in place of step 1's
+    result". If there are 0 or more than one candidates, nothing is
+    touched."""
     if valore_corretto_passo1 is None:
         return espressione_passo2, False
     pattern_p1 = r"(?<!\d)" + re.escape(str(valore_corretto_passo1)) + r"(?!\d)"
@@ -114,7 +117,7 @@ def ancora_quantita_grezza(espressione_passo2, valore_corretto_passo1, domanda):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark", default=str(QUESTO_DIR / "benchmark_livello4.json"))
@@ -126,9 +129,9 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_livello4_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_livello4_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. Livello 4 su {len(domande)} domande.\n")
+    print(f"Server ready. Level 4 on {len(domande)} questions.\n")
 
     righe = []
     try:
@@ -139,22 +142,22 @@ def main():
             riga = {"id": item["id"], "categoria": item["categoria"], "domanda": domanda,
                     "modello": args.etichetta}
 
-            # Livello 0: risposta libera non strutturata, gradata sul passo finale.
+            # Level 0: free unstructured answer, graded on the final step.
             try:
                 testo0, _ = chiedi_risposta_terse(args.porta, domanda, temperature=0.0, logprobs=False)
                 risposta0 = estrai_risposta_finale(testo0)
                 corretto0 = risposta_corretta(risposta0, passi_attesi[-1])
             except requests.RequestException as e:
-                print(f"    ! errore di rete (livello 0), salto questa domanda: {e}")
+                print(f"    ! network error (level 0), skipping this question: {e}")
                 continue
             riga["livello0_risposta"] = risposta0
             riga["livello0_corretto"] = int(corretto0)
 
-            # Livello 1: JSON a 2 passi, solo risultato (nessuna espressione).
+            # Level 1: 2-step JSON, result only (no expression).
             try:
                 passi1 = chiedi_granulare(args.porta, domanda, n_passi=2)
             except requests.RequestException as e:
-                print(f"    ! errore di rete (livello 1), salto questa domanda: {e}")
+                print(f"    ! network error (level 1), skipping this question: {e}")
                 continue
             if passi1 is None:
                 for n in (1, 2):
@@ -166,13 +169,13 @@ def main():
                     riga[f"livello1_passo{n}_risultato"] = risultato if risultato is not None else ""
                     riga[f"livello1_passo{n}_corretto"] = int(corretto)
 
-            # Livelli 2 e 3: JSON a 2 passi + espressione; livello 2 usa il
-            # risultato dichiarato tal quale, livello 3 lo corregge se Python
-            # trova un'incoerenza tra "espressione" e "risultato".
+            # Levels 2 and 3: 2-step JSON + expression; level 2 uses the
+            # declared result as-is, level 3 corrects it if Python finds
+            # an incoherence between "espressione" and "risultato".
             try:
                 passi23 = chiedi_granulare_espr(args.porta, domanda, n_passi=2)
             except requests.RequestException as e:
-                print(f"    ! errore di rete (livelli 2/3), salto questa domanda: {e}")
+                print(f"    ! network error (levels 2/3), skipping this question: {e}")
                 continue
             if passi23 is None:
                 for n in (1, 2):
@@ -224,18 +227,18 @@ def main():
                         valore_calcolato_p1 = valore_calcolato
                         coerente_p1 = coerente
 
-            print(f"    liv0='{risposta0}'({int(corretto0)}) "
-                  f"liv1_p2='{riga.get('livello1_passo2_risultato')}'({riga.get('livello1_passo2_corretto')}) "
-                  f"liv2_p2='{riga.get('passo2_risultato')}'({riga.get('passo2_livello2_corretto')}) "
-                  f"liv3_p2={riga.get('passo2_livello3_corretto')} "
-                  f"(espr='{riga.get('passo2_espressione')}' -> {riga.get('passo2_valore_calcolato')})")
+            print(f"    lvl0='{risposta0}'({int(corretto0)}) "
+                  f"lvl1_p2='{riga.get('livello1_passo2_risultato')}'({riga.get('livello1_passo2_corretto')}) "
+                  f"lvl2_p2='{riga.get('passo2_risultato')}'({riga.get('passo2_livello2_corretto')}) "
+                  f"lvl3_p2={riga.get('passo2_livello3_corretto')} "
+                  f"(expr='{riga.get('passo2_espressione')}' -> {riga.get('passo2_valore_calcolato')})")
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["id", "categoria", "domanda", "modello", "livello0_risposta", "livello0_corretto",
@@ -249,7 +252,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

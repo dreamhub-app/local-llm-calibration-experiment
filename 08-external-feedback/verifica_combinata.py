@@ -1,34 +1,36 @@
 #!/usr/bin/env python3
-"""Combina i due meccanismi della roadmap "metacognizione umana" invece di
-tenerli separati, come suggerito dalla lezione di verifica_esterna.py: la
-verifica esterna (Python ricalcola l'espressione) e il resampling+voto di
-../07-control-loop/ catturano classi di errore DIVERSE — esecuzione vs.
-impostazione — e sono quindi complementari, non alternativi.
+"""Combines the two "human metacognition" roadmap mechanisms instead of
+keeping them separate, as suggested by verifica_esterna.py's lesson:
+external verification (Python recomputing the expression) and
+../07-control-loop/'s resampling+vote catch DIFFERENT error classes —
+execution vs. setup — and are therefore complementary, not
+alternatives.
 
-Pipeline per ciascun passo (solo categoria Matematica):
-  1. Chiedi una volta (greedy) risultato + espressione (come in
-     verifica_esterna.py). 1 chiamata per domanda.
-  2. Python ricalcola l'espressione.
-     - Se INCOERENTE (il numero dichiarato non corrisponde alla propria
-       espressione): è un errore di ESECUZIONE che la verifica esterna sa
-       già risolvere da sola (vedi verifica_esterna.py, 71% precisione).
-       Si usa la correzione esterna. Zero chiamate aggiuntive: non ha senso
-       spendere resampling su un passo che l'esterno ha già deciso.
-     - Se COERENTE (espressione e risultato dichiarato si accordano): la
-       verifica esterna non può dire nulla — potrebbe essere giusto, o
-       essere un errore di IMPOSTAZIONE (approccio sbagliato ma eseguito
-       "correttamente"). È esattamente il residuo che verifica_esterna.py
-       lascia scoperto (i 3/8 errori non flaggati su LFM3). SOLO su questi
-       passi si spende il resampling di 07-control-loop/ (self-consistency
-       + escalation + soglia di maggioranza vera), nella speranza che la
-       self-consistency catturi almeno una parte degli errori di
-       impostazione che l'esterno non vede.
-  3. Il resampling si fa UNA VOLTA per domanda (non per singolo passo),
-     perché chiedi_granulare_espr risponde a entrambi i passi in un solo
-     JSON — i campioni serviranno solo ai passi coerenti, quelli
-     incoerenti li ignorano. Se NESSUN passo della domanda è coerente
-     (tutti risolti dalla correzione esterna), il resampling si salta del
-     tutto: risparmio totale per quella domanda.
+Pipeline for each step (Matematica category only):
+  1. Ask once (greedy) for result + expression (as in
+     verifica_esterna.py). 1 call per question.
+  2. Python recomputes the expression.
+     - If INCOHERENT (the declared number doesn't match its own
+       expression): this is an EXECUTION error external verification
+       already knows how to resolve on its own (see
+       verifica_esterna.py, 71% precision). The external correction is
+       used. Zero extra calls: no point spending resampling on a step
+       the external check already decided.
+     - If COHERENT (expression and declared result agree): external
+       verification can't say anything — it could be right, or it
+       could be a SETUP error (wrong approach but "correctly"
+       executed). This is exactly the residual verifica_esterna.py
+       leaves uncovered (the 3/8 unflagged errors on LFM3). Resampling
+       from 07-control-loop/ (self-consistency + escalation + true-
+       majority threshold) is spent ONLY on these steps, hoping self-
+       consistency catches at least some of the setup errors the
+       external check can't see.
+  3. Resampling happens ONCE per question (not per step), because
+     chiedi_granulare_espr answers both steps in a single JSON — the
+     samples will only be used for the coherent steps, incoherent ones
+     ignore them. If NO step in the question is coherent (all resolved
+     by external correction), resampling is skipped entirely: total
+     savings for that question.
 """
 import argparse
 import csv
@@ -48,10 +50,10 @@ from run_calibrazione import avvia_server, ferma_server, normalizza, risposta_co
 
 
 def campiona_risultati(porta, domanda, n_passi, n, temperature):
-    """N campionamenti dello stesso JSON (risultato+espressione); per
-    ciascun passo, la lista (normalizzata) dei SOLI risultati dichiarati —
-    l'espressione non serve qui, il resampling vota solo il numero finale,
-    come in 07-control-loop/."""
+    """N samples of the same JSON (result+expression); for each step,
+    the (normalized) list of ONLY the declared results — the
+    expression isn't needed here, resampling only votes on the final
+    number, as in 07-control-loop/."""
     campioni = [[] for _ in range(n_passi)]
     for _ in range(n):
         passi = chiedi_granulare_espr(porta, domanda, n_passi=n_passi, temperature=temperature)
@@ -71,7 +73,7 @@ def voto_e_accordo(campioni_passo):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark",
@@ -79,7 +81,7 @@ def main():
     ap.add_argument("--output", default=None)
     ap.add_argument("--n-campioni", type=int, default=5)
     ap.add_argument("--soglia", type=float, default=0.6,
-                     help="Sotto questa frazione d'accordo un passo COERENTE è 'a rischio' (stesso significato di 07-control-loop/).")
+                     help="Below this agreement fraction a COHERENT step is 'at risk' (same meaning as 07-control-loop/).")
     ap.add_argument("--n-escalazione", type=int, default=5)
     ap.add_argument("--soglia-voto", type=float, default=0.5)
     args = ap.parse_args()
@@ -89,9 +91,9 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_combinata_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_combinata_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. Verifica combinata su {len(domande)} domande di Matematica.\n")
+    print(f"Server ready. Combined verification on {len(domande)} Matematica questions.\n")
 
     totale_chiamate_resampling = 0
     righe = []
@@ -104,14 +106,14 @@ def main():
             try:
                 passi_greedy = chiedi_granulare_espr(args.porta, domanda, n_passi=n_passi, temperature=0.0)
             except requests.RequestException as e:
-                print(f"    ! errore di rete, salto questa domanda: {e}")
+                print(f"    ! network error, skipping this question: {e}")
                 continue
             if passi_greedy is None:
-                print("    ! parsing fallito, riga vuota")
+                print("    ! parsing failed, empty row")
                 continue
 
-            # Primo giro: decidi quali passi sono coerenti (candidati al resampling)
-            # e quali incoerenti (già risolti dalla correzione esterna, gratis).
+            # First pass: decide which steps are coherent (resampling candidates)
+            # and which incoherent (already resolved by the external correction, for free).
             coerenza, valori_calcolati = [], []
             for idx in range(n_passi):
                 risultato, espressione, _conf = passi_greedy[idx]
@@ -125,9 +127,9 @@ def main():
 
             passi_coerenti = [idx for idx in range(n_passi) if coerenza[idx]]
 
-            # Resampling SOLO se almeno un passo è coerente (serve a decidere quelli,
-            # non quelli già risolti dalla correzione esterna). Se tutti i passi sono
-            # incoerenti, si salta del tutto: zero chiamate extra per questa domanda.
+            # Resampling ONLY if at least one step is coherent (needed to decide those,
+            # not the ones already resolved by the external correction). If all steps
+            # are incoherent, it's skipped entirely: zero extra calls for this question.
             accordi_iniziali = [None] * n_passi
             voti_iniziali = [None] * n_passi
             accordi_finali = [None] * n_passi
@@ -184,20 +186,20 @@ def main():
                 riga[f"passo{n}_greedy_corretto"] = int(corretto_greedy)
                 riga[f"passo{n}_finale_corretto"] = int(corretto_finale)
 
-                print(f"    passo {n}: risultato='{risultato}' coerente={coerenza[idx]} azione={azione} "
-                      f"-> finale='{risultato_finale}' | greedy_corretto={int(corretto_greedy)} "
-                      f"finale_corretto={int(corretto_finale)}")
+                print(f"    step {n}: result='{risultato}' coherent={coerenza[idx]} action={azione} "
+                      f"-> final='{risultato_finale}' | greedy_correct={int(corretto_greedy)} "
+                      f"final_correct={int(corretto_finale)}")
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
-    print(f"\nChiamate di resampling totali spese: {totale_chiamate_resampling} "
-          f"(su {len(righe)} domande, {len(righe) * 1} chiamate greedy)")
+    print(f"\nTotal resampling calls spent: {totale_chiamate_resampling} "
+          f"(over {len(righe)} questions, {len(righe) * 1} greedy calls)")
 
     n_passi_max = max(len(item["passi_attesi"]) for item in domande)
     campi = ["id", "categoria", "domanda", "modello"]
@@ -209,7 +211,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

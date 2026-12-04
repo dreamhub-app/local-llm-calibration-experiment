@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
-"""Raccolta per il punto 1 della roadmap "metacognizione umana": introspezione
-granulare per singolo passo di ragionamento, invece che per intera risposta.
+"""Data collection for roadmap point 1, "human metacognition": granular
+introspection for a single reasoning step, instead of for the whole
+answer.
 
-Per ogni domanda di benchmark_passi.json (problemi a ESATTAMENTE 2 passi
-fissi, con verità di base per entrambi) raccoglie, sulla stessa domanda:
-  1. confidenza "globale": una sola dichiarazione di sicurezza sull'intero
-     problema (lo stesso protocollo già usato in 00-data-collection/).
-  2. confidenza "granulare DICHIARATA": una dichiarazione di sicurezza per
-     CIASCUNO dei 2 passi, dentro un unico JSON strutturato (temperatura 0).
-  3. self-consistency "granulare": lo stesso JSON a 2 passi richiesto N
-     volte a temperatura >0; per ciascun passo, la frazione di campioni
-     d'accordo sul risultato di QUEL passo.
+For each question in benchmark_passi.json (problems with EXACTLY 2
+fixed steps, with ground truth for both) collects, on the same
+question:
+  1. "global" confidence: a single confidence declaration on the whole
+     problem (the same protocol already used in 00-data-collection/).
+  2. "granular DECLARED" confidence: a confidence declaration for EACH
+     of the 2 steps, inside a single structured JSON (temperature 0).
+  3. "granular" self-consistency: the same 2-step JSON requested N
+     times at temperature >0; for each step, the fraction of samples
+     agreeing on THAT step's result.
 
-Il primo giro di questo esperimento (solo il punto 2) ha mostrato che la
-confidenza dichiarata non ha nessuna varianza (sempre 100%, su tutti i
-modelli già testati nel progetto) — esattamente il limite già documentato in
-01-post-hoc/ per la confidenza sull'intera risposta, solo più estremo alla
-granularità del passo. La self-consistency per passo è il tentativo di
-segnale alternativo, stesso ragionamento già validato in 01-post-hoc/ a
-livello di risposta intera. Riusa l'infrastruttura di avvio/arresto di
-llama-server già scritta in 00-data-collection/run_calibrazione.py invece di
-duplicarla.
+The first round of this experiment (point 2 only) showed declared
+confidence has no variance at all (always 100%, on every model already
+tested in this project) — exactly the limit already documented in
+01-post-hoc/ for whole-answer confidence, just more extreme at the
+per-step granularity. Per-step self-consistency is the attempt at an
+alternative signal, the same reasoning already validated in
+01-post-hoc/ at the whole-answer level. Reuses the llama-server
+start/stop infrastructure already written in
+00-data-collection/run_calibrazione.py instead of duplicating it.
 """
 import argparse
 import csv
@@ -98,11 +100,11 @@ def chiedi_granulare(porta, domanda, n_passi=2, temperature=0.0):
 
 
 def campiona_passi(porta, domanda, n_passi=2, n=5, temperature=0.8):
-    """N campionamenti dello stesso JSON a 2 passi; per ciascun passo, la
-    lista (normalizzata) dei risultati ottenuti nei campioni validi.
-    Riutilizzata sia per la self-consistency (solo frazione d'accordo) sia
-    per il ciclo di controllo di 07-control-loop/ (che ha bisogno anche
-    del valore di maggioranza, non solo della frazione)."""
+    """N samples of the same 2-step JSON; for each step, the
+    (normalized) list of results obtained in the valid samples. Reused
+    both for self-consistency (agreement fraction only) and for
+    07-control-loop/'s control loop (which also needs the majority
+    value, not just the fraction)."""
     campioni = [[] for _ in range(n_passi)]
     for _ in range(n):
         passi = chiedi_granulare(porta, domanda, n_passi=n_passi, temperature=temperature)
@@ -114,9 +116,9 @@ def campiona_passi(porta, domanda, n_passi=2, n=5, temperature=0.8):
 
 
 def self_consistency_granulare(porta, domanda, n_passi=2, n=5, temperature=0.8):
-    """Per ciascun passo, la frazione di campioni che concordano sul
-    risultato di QUEL passo (indipendentemente dagli altri passi e dalla
-    confidenza dichiarata)."""
+    """For each step, the fraction of samples that agree on THAT
+    step's result (independently of the other steps and of declared
+    confidence)."""
     campioni = campiona_passi(porta, domanda, n_passi=n_passi, n=n, temperature=temperature)
     accordi = []
     for lista in campioni:
@@ -130,7 +132,7 @@ def self_consistency_granulare(porta, domanda, n_passi=2, n=5, temperature=0.8):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark", default=str(QUESTO_DIR / "benchmark_passi.json"))
@@ -142,9 +144,9 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. Benchmark su {len(domande)} domande a 2 passi.\n")
+    print(f"Server ready. Benchmark of {len(domande)} 2-step questions.\n")
 
     righe = []
     try:
@@ -157,7 +159,7 @@ def main():
                 passi_gran = chiedi_granulare(args.porta, domanda)
                 accordi = self_consistency_granulare(args.porta, domanda, n=args.n_self_consistency)
             except requests.RequestException as e:
-                print(f"    ! errore di rete, salto questa domanda: {e}")
+                print(f"    ! network error, skipping this question: {e}")
                 continue
 
             corretto_globale = (
@@ -171,7 +173,7 @@ def main():
                 "corretto_globale": int(corretto_globale),
             }
             if passi_gran is None:
-                print("    ! parsing granulare fallito, passi lasciati vuoti")
+                print("    ! granular parsing failed, steps left empty")
                 for n in (1, 2):
                     riga[f"passo{n}_risultato"] = ""
                     riga[f"passo{n}_confidenza"] = ""
@@ -182,20 +184,20 @@ def main():
                     riga[f"passo{n}_risultato"] = risultato
                     riga[f"passo{n}_confidenza"] = confidenza
                     riga[f"passo{n}_corretto"] = int(corretto)
-                    print(f"    passo {n}: '{risultato}' | corretto={corretto} | confidenza={confidenza}")
+                    print(f"    step {n}: '{risultato}' | correct={corretto} | confidence={confidenza}")
 
             for n, accordo in enumerate(accordi, 1):
                 riga[f"passo{n}_accordo"] = accordo if accordo is not None else ""
 
-            print(f"    -> globale: '{risposta_glob}' | corretto={corretto_globale} | confidenza={conf_glob} | "
-                  f"accordo passi={['%.2f' % a if a is not None else None for a in accordi]}")
+            print(f"    -> global: '{risposta_glob}' | correct={corretto_globale} | confidence={conf_glob} | "
+                  f"step agreement={['%.2f' % a if a is not None else None for a in accordi]}")
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     campi = ["id", "categoria", "domanda", "modello", "conf_globale", "corretto_globale",
@@ -205,7 +207,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""Punto 3 della roadmap "metacognizione umana" (vedi memoria
-calibrazione-llm-metacognizione-umana): feedback ESTERNO/verifica reale,
-invece di fidarsi del modello (punto 1, confidenza/self-consistency) o di
-rifare la stessa domanda al modello più volte (punto 2, resampling+voto).
+"""Roadmap point 3, "human metacognition" (see the calibrazione-llm-
+metacognizione-umana memory): EXTERNAL feedback/real verification,
+instead of trusting the model (point 1, confidence/self-consistency)
+or asking the model the same question again multiple times (point 2,
+resampling+vote).
 
-Motivazione: in 07-control-loop/ il resampling lasciava ~13/16 passi
-flaggati genuinamente irrisolti anche dopo l'escalation — la self-consistency
-non basta quando il modello è sistematicamente diviso, non solo rumoroso.
-Qui si cambia tipo di segnale: invece di chiedere ancora al modello,
-si fa VERIFICARE A PYTHON l'aritmetica che il modello dice di aver fatto.
+Motivation: in 07-control-loop/, resampling left ~13/16 flagged steps
+genuinely unresolved even after escalation — self-consistency isn't
+enough when the model is systematically split, not just noisy. Here
+the type of signal changes: instead of asking the model again, PYTHON
+VERIFIES the arithmetic the model says it performed.
 
-Si applica solo alla categoria "Matematica" di benchmark_passi.json (la
-Logica non ha un'espressione numerica da ricalcolare in questo modo — primo
-giro scope-ato così deliberatamente, vedi README). Per ciascuno dei 2 passi
-si chiede al modello non solo il risultato ma anche l'ESPRESSIONE aritmetica
-usata (es. "4*3+2"); Python la valuta con un parser ad-hoc che accetta SOLO
-numeri e operatori (mai eval() su testo del modello, che sarebbe code
-injection). Se il valore calcolato da Python non coincide con il numero
-dichiarato dal modello, il passo è "incoerente" e si usa il valore calcolato
-da Python come correzione — zero richieste aggiuntive al modello, a
-differenza del resampling di 07-control-loop/.
+Only applies to the "Matematica" category of benchmark_passi.json
+(Logica has no numeric expression to recompute this way — the first
+pass is deliberately scoped this way, see README). For each of the 2
+steps, the model is asked not just for the result but also for the
+arithmetic EXPRESSION used (e.g. "4*3+2"); Python evaluates it with an
+ad-hoc parser that accepts ONLY numbers and operators (never eval() on
+model text, which would be code injection). If the value Python
+computes doesn't match the number the model declared, the step is
+"incoherent" and Python's computed value is used as the correction —
+zero additional requests to the model, unlike 07-control-loop/'s
+resampling.
 """
 import argparse
 import ast
@@ -55,10 +57,10 @@ OPERATORI = {
 
 
 def valuta_espressione(expr):
-    """Valuta in modo sicuro un'espressione aritmetica scritta dal modello:
-    MAI eval() su testo arbitrario (code injection). Accetta solo numeri,
-    parentesi e i pochi operatori in OPERATORI; qualunque altro nodo AST
-    (nomi, chiamate, attributi, ...) fa fallire la valutazione."""
+    """Safely evaluates an arithmetic expression written by the model:
+    NEVER eval() on arbitrary text (code injection). Accepts only
+    numbers, parentheses and the few operators in OPERATORI; any other
+    AST node (names, calls, attributes, ...) fails the evaluation."""
     if not expr or len(expr) > 60:
         return None
     try:
@@ -75,7 +77,7 @@ def valuta_espressione(expr):
             return OPERATORI[type(nodo.op)](visita(nodo.left), visita(nodo.right))
         if isinstance(nodo, ast.UnaryOp) and type(nodo.op) in OPERATORI:
             return OPERATORI[type(nodo.op)](visita(nodo.operand))
-        raise ValueError("nodo AST non permesso")
+        raise ValueError("AST node not allowed")
 
     try:
         return visita(albero)
@@ -120,7 +122,7 @@ def chiedi_granulare_espr(porta, domanda, n_passi=2, temperature=0.0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--modello", required=True, help="Percorso del file .gguf")
+    ap.add_argument("--modello", required=True, help="Path to the .gguf file")
     ap.add_argument("--etichetta", required=True)
     ap.add_argument("--porta", type=int, default=8098)
     ap.add_argument("--benchmark",
@@ -133,9 +135,9 @@ def main():
     output = args.output or str(QUESTO_DIR / f"risultati_{args.etichetta}.csv")
     log_path = QUESTO_DIR / f"server_{args.etichetta}.log"
 
-    print(f"Accendo {args.etichetta} ({Path(args.modello).name}) sulla porta {args.porta}...")
+    print(f"Starting {args.etichetta} ({Path(args.modello).name}) on port {args.porta}...")
     proc = avvia_server(args.modello, args.porta, log_path)
-    print(f"Server pronto. Verifica esterna su {len(domande)} domande di Matematica.\n")
+    print(f"Server ready. External verification on {len(domande)} Matematica questions.\n")
 
     righe = []
     try:
@@ -147,12 +149,12 @@ def main():
             try:
                 passi = chiedi_granulare_espr(args.porta, domanda, n_passi=n_passi)
             except requests.RequestException as e:
-                print(f"    ! errore di rete, salto questa domanda: {e}")
+                print(f"    ! network error, skipping this question: {e}")
                 continue
 
             riga = {"id": item["id"], "categoria": item["categoria"], "domanda": domanda, "modello": args.etichetta}
             if passi is None:
-                print("    ! parsing fallito, riga vuota")
+                print("    ! parsing failed, empty row")
                 for n in range(1, n_passi + 1):
                     for suffisso in ("risultato", "espressione", "valore_calcolato", "coerente",
                                      "greedy_corretto", "controllo_corretto"):
@@ -180,16 +182,16 @@ def main():
                 riga[f"passo{n}_coerente"] = int(coerente)
                 riga[f"passo{n}_greedy_corretto"] = int(corretto_greedy)
                 riga[f"passo{n}_controllo_corretto"] = int(corretto_controllo)
-                print(f"    passo {n}: risultato='{risultato}' espr='{espressione}' -> python={valore_calcolato} "
-                      f"coerente={coerente} | greedy_corretto={int(corretto_greedy)} "
-                      f"controllo_corretto={int(corretto_controllo)}")
+                print(f"    step {n}: result='{risultato}' expr='{espressione}' -> python={valore_calcolato} "
+                      f"coherent={coerente} | greedy_correct={int(corretto_greedy)} "
+                      f"control_correct={int(corretto_controllo)}")
             righe.append(riga)
     finally:
-        print("\nSpengo il modello...")
+        print("\nShutting down the model...")
         ferma_server(proc)
 
     if not righe:
-        print("Nessun risultato raccolto.")
+        print("No results collected.")
         sys.exit(1)
 
     n_passi_max = max(len(item["passi_attesi"]) for item in domande)
@@ -201,7 +203,7 @@ def main():
         writer = csv.DictWriter(f, fieldnames=campi)
         writer.writeheader()
         writer.writerows(righe)
-    print(f"Salvato: {output}")
+    print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

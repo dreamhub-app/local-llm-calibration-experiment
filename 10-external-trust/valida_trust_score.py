@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Valida trust_score.py sui dati GIA' raccolti in 00-data-collection/ --
-zero nuove chiamate al modello. Per ogni domanda, calcola accuratezza
-storica di categoria e margine medio di categoria in leave-one-out
-(escludendo la domanda stessa, altrimenti la statistica includerebbe
-l'etichetta che si sta cercando di predire).
+"""Validates trust_score.py on data ALREADY collected in
+00-data-collection/ -- zero new model calls. For each question,
+computes the category's historical accuracy and average category
+margin leave-one-out (excluding the question itself, otherwise the
+statistic would include the very label it's trying to predict).
 
-Metodologia di validazione "onesta" come richiesto: gamma (l'unico
-parametro libero della formula) viene tarato SOLO sui dati di LFM3
-(grid search che minimizza il Brier di confidenza_esterna), poi congelato e
-applicato INVARIATO a Qwen3.5-9B -- un vero test fuori campione, non una
-ri-validazione sugli stessi dati con cui si è tarata la formula."""
+An "honest" validation methodology as requested: gamma (the formula's
+only free parameter) is tuned ONLY on LFM3's data (a grid search
+minimizing confidenza_esterna's Brier), then frozen and applied
+UNCHANGED to Qwen3.5-9B -- a true out-of-sample test, not a
+re-validation on the same data the formula was tuned on."""
 import csv
 import math
 import sys
@@ -42,8 +42,8 @@ def carica(csv_path):
 
 
 def stats_leave_one_out(righe):
-    """Per ciascuna domanda, ritorna (acc_loo_pct, margine_medio_loo) calcolati
-    sulle ALTRE domande della stessa categoria."""
+    """For each question, returns (acc_loo_pct, average_margin_loo)
+    computed over the OTHER questions in the same category."""
     per_categoria = defaultdict(list)
     for r in righe:
         per_categoria[r["categoria"]].append(r)
@@ -128,15 +128,15 @@ def riporta(nome_modello, righe, gamma, brier_dichiarata_nota=None, brier_compos
     brier_esterna = brier([d["confidenza_esterna"] for d in dati], corretti)
 
     print(f"\n=== {nome_modello} (n={len(dati)}, gamma={gamma}) ===")
-    print(f"Brier confidenza dichiarata (dal modello)       : {brier_dichiarata:.3f}"
-          + (f"  [atteso noto: {brier_dichiarata_nota}]" if brier_dichiarata_nota else ""))
-    print(f"Brier confidenza_esterna (storico+margine, LOO) : {brier_esterna:.3f}"
-          + (f"  [rif. segnale composito 01-post-hoc: {brier_composito_noto}]" if brier_composito_noto else ""))
+    print(f"Brier declared confidence (from the model)       : {brier_dichiarata:.3f}"
+          + (f"  [known expected: {brier_dichiarata_nota}]" if brier_dichiarata_nota else ""))
+    print(f"Brier confidenza_esterna (history+margin, LOO)    : {brier_esterna:.3f}"
+          + (f"  [ref. 01-post-hoc composite signal: {brier_composito_noto}]" if brier_composito_noto else ""))
 
     ts = [d["trust_score"] for d in dati]
     err = [d["errore_reale"] for d in dati]
-    print(f"Pearson(trust_score, errore_reale_per_domanda)  : {pearson(ts, err):+.2f}  (atteso <0: trust basso -> errore reale alto)")
-    print(f"Spearman(trust_score, errore_reale_per_domanda) : {spearman(ts, err):+.2f}")
+    print(f"Pearson(trust_score, per-question real error)   : {pearson(ts, err):+.2f}  (expected <0: low trust -> high real error)")
+    print(f"Spearman(trust_score, per-question real error)  : {spearman(ts, err):+.2f}")
 
     gap = gap_reale_per_categoria(righe)
     per_cat_ts = defaultdict(list)
@@ -145,23 +145,24 @@ def riporta(nome_modello, righe, gamma, brier_dichiarata_nota=None, brier_compos
     categorie = sorted(gap)
     media_ts = [sum(per_cat_ts[c]) / len(per_cat_ts[c]) for c in categorie]
     gap_vals = [gap[c] for c in categorie]
-    print(f"Pearson(trust_score medio per categoria, gap reale) : {pearson(media_ts, gap_vals):+.2f}"
-          f"  (rif. 09-meta-meta/ scelta forzata: LFM3 -0.76, Qwen3.5-9B +0.75)")
-    print(f"{'Categoria':12s} {'trust medio':>12s} {'gap reale':>10s}")
+    print(f"Pearson(average per-category trust_score, real gap) : {pearson(media_ts, gap_vals):+.2f}"
+          f"  (ref. 09-meta-meta/ forced choice: LFM3 -0.76, Qwen3.5-9B +0.75)")
+    print(f"{'Category':12s} {'avg trust':>12s} {'real gap':>10s}")
     for c in categorie:
         print(f"{c:12s} {sum(per_cat_ts[c]) / len(per_cat_ts[c]):12.1f} {gap[c]:+10.2f}")
     return dati
 
 
 def correlazioni_per_categoria(nome_modello, dati):
-    """Il Pearson aggregato su tutte e 6 le categorie insieme puo' mascherare
-    categorie dove il segnale e' forte e altre dove e' assente. Qui si
-    ricalcola SEPARATAMENTE dentro ciascuna categoria (n~37-40 per modello)."""
+    """The aggregate Pearson over all 6 categories together can mask
+    categories where the signal is strong and others where it's
+    absent. Here it's recomputed SEPARATELY within each category
+    (n~37-40 per model)."""
     per_cat = defaultdict(list)
     for d in dati:
         per_cat[d["categoria"]].append(d)
-    print(f"\n--- {nome_modello}: Pearson/Spearman(trust_score, errore_reale) DENTRO ciascuna categoria ---")
-    print(f"{'Categoria':12s} {'n':>4s} {'Pearson':>9s} {'Spearman':>9s} {'% corretto':>11s}")
+    print(f"\n--- {nome_modello}: Pearson/Spearman(trust_score, real_error) WITHIN each category ---")
+    print(f"{'Category':12s} {'n':>4s} {'Pearson':>9s} {'Spearman':>9s} {'% correct':>11s}")
     for c in sorted(per_cat):
         rs = per_cat[c]
         ts = [r["trust_score"] for r in rs]
@@ -169,8 +170,8 @@ def correlazioni_per_categoria(nome_modello, dati):
         pc = pearson(ts, err)
         sc = spearman(ts, err)
         pct_corretto = 100 * sum(r["corretto"] for r in rs) / len(rs)
-        pc_s = f"{pc:+.2f}" if pc == pc else "n/d (var=0)"
-        sc_s = f"{sc:+.2f}" if sc == sc else "n/d (var=0)"
+        pc_s = f"{pc:+.2f}" if pc == pc else "n/a (var=0)"
+        sc_s = f"{sc:+.2f}" if sc == sc else "n/a (var=0)"
         print(f"{c:12s} {len(rs):4d} {pc_s:>9s} {sc_s:>9s} {pct_corretto:10.1f}%")
 
 
@@ -179,12 +180,12 @@ def main():
     qwen = carica(RACCOLTA_DIR / "risultati_qwen35.csv")
 
     gamma, brier_taratura = tara_gamma_su(lfm3)
-    print(f"Gamma tarato SOLO su LFM3 (grid search, minimizza Brier LOO): {gamma} (Brier={brier_taratura:.3f})")
-    print("Applicato INVARIATO a Qwen3.5-9B qui sotto -- nessuna nuova taratura su quei dati.")
+    print(f"Gamma tuned ONLY on LFM3 (grid search, minimizes LOO Brier): {gamma} (Brier={brier_taratura:.3f})")
+    print("Applied UNCHANGED to Qwen3.5-9B below -- no new tuning on that data.")
 
-    dati_lfm3 = riporta("LFM3-1.7B (taratura)", lfm3, gamma,
+    dati_lfm3 = riporta("LFM3-1.7B (tuning)", lfm3, gamma,
                          brier_dichiarata_nota=0.262, brier_composito_noto=0.179)
-    dati_qwen = riporta("Qwen3.5-9B (fuori campione)", qwen, gamma,
+    dati_qwen = riporta("Qwen3.5-9B (out-of-sample)", qwen, gamma,
                          brier_dichiarata_nota=0.068, brier_composito_noto=0.041)
 
     correlazioni_per_categoria("LFM3-1.7B", dati_lfm3)
