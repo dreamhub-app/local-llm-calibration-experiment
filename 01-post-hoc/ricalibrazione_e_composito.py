@@ -12,7 +12,7 @@ per avere un Brier score onesto e non ottimistico, visto il campione piccolo
    da entropia, self-consistency) combinate con una regressione logistica
    a 3 variabili.
 
-Legge i CSV da ../00-raccolta-dati/risultati_<etichetta>.csv — non li modifica.
+Legge i CSV da ../00-data-collection/risultati_<etichetta>.csv — non li modifica.
 """
 import csv
 import math
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-CARTELLA_DATI = Path(__file__).resolve().parent.parent / "00-raccolta-dati"
+CARTELLA_DATI = Path(__file__).resolve().parent.parent / "00-data-collection"
 
 
 def carica(etichetta):

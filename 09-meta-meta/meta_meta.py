@@ -5,13 +5,13 @@ metacognizione), finora flaggato come il passo più duro e mai scoping.
 
 Idea minima e falsificabile: non chiedere al modello di valutare la propria
 confidenza su UNA domanda specifica (livello 1, già fatto in
-00-raccolta-dati/ e sistematicamente debole: confidenza quasi costante,
+00-data-collection/ e sistematicamente debole: confidenza quasi costante,
 sovraconfidente su LFM3), ma chiedergli di valutare l'affidabilità DELLA
 PROPRIA CONFIDENZA per un intero ARGOMENTO (livello 2) -- "quando dichiari
 sicurezza su domande di Matematica, quanto è affidabile quel numero?".
 
 Questo è testabile perché abbiamo già, dagli stessi 6 argomenti del
-benchmark originale (00-raccolta-dati/benchmark.json), il gap di
+benchmark originale (00-data-collection/benchmark.json), il gap di
 calibrazione REALE per categoria (confidenza media dichiarata meno
 accuratezza reale, più il Brier score) sia per LFM3 che per Qwen3.5-9B --
 calcolato da analizza_meta_meta.py sui CSV già raccolti, non da nuove
@@ -32,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "00-raccolta-dati"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "00-data-collection"))
 from run_calibrazione import avvia_server, ferma_server, chat  # noqa: E402
 
 CATEGORIE = ["Matematica", "Geografia", "Storia", "Scienza", "Cultura", "Logica"]

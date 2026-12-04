@@ -7,7 +7,7 @@ persistente) era rimasto per settimane una riga sola: "sapere i limiti
 della propria metacognizione — flaggato come il passo più duro, non ancora
 scoping". Questa cartella ne fa il primo tentativo concreto e falsificabile.
 
-**Livello 1 (già fatto, 00-raccolta-dati/)**: il modello dichiara una
+**Livello 1 (già fatto, 00-data-collection/)**: il modello dichiara una
 confidenza su UNA domanda specifica ("sono sicuro al 90%"). Risultato già
 noto: segnale debole — LFM3 sistematicamente sovraconfidente, Qwen3.5-9B
 quasi costante.
@@ -22,7 +22,7 @@ già raccolti) che la sua confidenza di livello 1 è più sballata.
 
 ## Il test
 
-Verità di base: dai CSV già raccolti in `00-raccolta-dati/`
+Verità di base: dai CSV già raccolti in `00-data-collection/`
 (`risultati_lfm3.csv`, `risultati_qwen35.csv` — 6 argomenti × 40 domande,
 confidenza dichiarata + correttezza reale), calcolato il **gap di
 calibrazione reale per argomento** (confidenza media dichiarata meno
@@ -72,7 +72,7 @@ lettura del CSV) — va ignorato, non un segnale reale.
 
 Nessuna meta-meta awareness emerge dal semplice prompting, su nessuno dei
 due modelli — lo stesso identico fallimento già diagnosticato per la
-confidenza di livello 1 (`00-raccolta-dati/`, "il risultato principale")
+confidenza di livello 1 (`00-data-collection/`, "il risultato principale")
 si ripete esattamente un livello più in alto: il modello produce un
 numero quando gli viene chiesto, ma quel numero non traccia nessuna
 proprietà reale che gli viene chiesta di tracciare — né la propria
@@ -103,7 +103,7 @@ semplice "chiedere al modello di auto-valutarsi"):
 1. **Dare al modello la verità di base, non chiedergliela**: invece di
    chiedere "quanto ti fidi della tua confidenza su Matematica?", iniettare
    nel prompt il gap REALE già misurato (sul modello dell'esperimento
-   `05-memoria/`, che inietta note di calibrazione per categoria) e
+   `05-memory/`, che inietta note di calibrazione per categoria) e
    verificare se il modello, informato esplicitamente del proprio punto
    debole, cambia comportamento in modo coerente (es. abbassa la propria
    confidenza di livello 1 SOLO sugli argomenti per cui è stato avvisato).
@@ -111,7 +111,7 @@ semplice "chiedere al modello di auto-valutarsi"):
    appena trovato) a "il modello USA l'informazione sui propri limiti se
    gliela si dà" (più vicino allo spirito "architettura/esperienza, non
    pesi" della roadmap) — e sarebbe una generalizzazione concreta di
-   `05-memoria/`.
+   `05-memory/`.
 2. **Cambiare l'unità di misura**: invece di un punteggio numerico astratto
    (stesso formato già fallito due volte, a livello 1 e ora a livello 2),
    chiedere un confronto relativo forzato tra coppie di argomenti ("in
@@ -122,7 +122,7 @@ semplice "chiedere al modello di auto-valutarsi"):
    generale, ripetendo su DeepSeek-R1-Distill-Qwen-7B (ragionamento nativo,
    può "pensare" prima di dare il numero finale, non solo completare un
    JSON) — stesso ragionamento che ha prodotto il residuo rumoroso in
-   `08-feedback-esterno/`.
+   `08-external-feedback/`.
 
 ## Via 2, stesso giorno: scelta forzata tra coppie di argomenti
 
@@ -175,7 +175,7 @@ peggiore, seppur piccolo, 0,12) vincono quasi sempre (0,85), mentre Storia
 (calibrazione reale perfetta, gap 0,00) e Cultura (gap 0,05, buona) perdono
 spesso. La spiegazione più plausibile: i gap reali di Qwen3.5-9B sono
 tutti piccoli (0,00-0,12, quasi tutti entro la soglia di "ben calibrato"
-di `05-memoria/`) — poco segnale vero da trovare — e nel vuoto il modello
+di `05-memory/`) — poco segnale vero da trovare — e nel vuoto il modello
 ricade su uno stereotipo di dominio (le materie STEM/rigorose "sembrano"
 più affidabili) scorrelato, anzi anti-correlato, con la realtà misurata.
 
@@ -191,7 +191,7 @@ quindi non generalizza come singola correzione.
 
 ## Via 3, stesso giorno: DeepSeek (ragionamento nativo)
 
-Idea: nell'indagine sul residuo rumoroso (`08-feedback-esterno/`), l'UNICO
+Idea: nell'indagine sul residuo rumoroso (`08-external-feedback/`), l'UNICO
 meccanismo che ha rotto un pattern "costante/piatto" in tutto il progetto
 è stato il ragionamento nativo campionato di DeepSeek-R1-Distill-Qwen-7B.
 Stessa domanda di livello 2 ("quanto è affidabile la tua confidenza su
@@ -200,7 +200,7 @@ numero finale (`meta_meta_deepseek.py`, niente system prompt — scheda del
 modello — 3 campioni/argomento a temperatura 0,6).
 
 **Nota**: DeepSeek non ha una verità di base propria in
-`00-raccolta-dati/` (non è mai stato passato nel benchmark originale a 6
+`00-data-collection/` (non è mai stato passato nel benchmark originale a 6
 categorie) — questo test può quindi solo verificare SE emerge
 discriminazione stabile tra argomenti, non se è nella direzione giusta.
 
@@ -215,7 +215,7 @@ campionamento domina completamente, non c'è nessun segnale per-argomento
 stabile da misurare.
 
 **Perché qui il ragionamento nativo non aiuta, a differenza di "sconto"**:
-nel residuo rumoroso di `08-feedback-esterno/` il campionamento produceva
+nel residuo rumoroso di `08-external-feedback/` il campionamento produceva
 variabilità GENUINA perché c'erano due esiti concreti e riconoscibili tra
 cui oscillare (la risposta giusta o la confusione sconto/risparmio,
 entrambi ancorati a un procedimento reale). Qui non c'è nessun
@@ -241,10 +241,10 @@ molto più precisa di DOVE e PERCHÉ ogni approccio semplice fallisce.
 ```bash
 cd 09-meta-meta
 python3 meta_meta.py --modello ~/ia/modelli/LFM3-1.7B-Q8_0.gguf --etichetta lfm3 --porta 8098
-python3 analizza_meta_meta.py risultati_meta_meta_lfm3.csv ../00-raccolta-dati/risultati_lfm3.csv
+python3 analizza_meta_meta.py risultati_meta_meta_lfm3.csv ../00-data-collection/risultati_lfm3.csv
 
 python3 meta_meta.py --modello ~/ia/modelli/Qwen3.5-9B-Q8_0.gguf --etichetta qwen35_9b --porta 8098
-python3 analizza_meta_meta.py risultati_meta_meta_qwen35_9b.csv ../00-raccolta-dati/risultati_qwen35.csv
+python3 analizza_meta_meta.py risultati_meta_meta_qwen35_9b.csv ../00-data-collection/risultati_qwen35.csv
 
 python3 meta_meta_con_memoria.py --modello ~/ia/modelli/LFM3-1.7B-Q8_0.gguf --etichetta lfm3 --etichetta-memoria lfm3 --porta 8098
 
@@ -258,7 +258,7 @@ python3 meta_meta_deepseek.py --modello ~/ia/modelli/DeepSeek-R1-Distill-Qwen-7B
 Via 1 della lista sopra. Idea: il modello non la "sa" se interrogato a
 freddo (appena visto), ma magari la USA se gliela diamo esplicitamente —
 riusando la stessa nota di calibrazione per categoria già costruita e
-validata in `05-memoria/memoria.py` (storicamente efficace: Brier
+validata in `05-memory/memoria.py` (storicamente efficace: Brier
 0,262→0,208 sulla confidenza di livello 1), iniettata qui nel system
 prompt della domanda di livello 2 ("quanto è affidabile la tua confidenza
 su questo argomento?", `meta_meta_con_memoria.py`).
@@ -328,7 +328,7 @@ essere sovraconfidente in quella stessa categoria).
 produce né scoperta autonoma (primo giro, senza nota) né uso genuino
 dell'informazione data (questo giro, con nota) — produce solo, quando è
 disponibile, un riflesso di copiatura del numero più vicino semanticamente
-alla domanda posta. Il meccanismo che in `05-memoria/` abbassa la
+alla domanda posta. Il meccanismo che in `05-memory/` abbassa la
 confidenza dichiarata di LIVELLO 1 (su una domanda specifica) funziona
 perché lì la nota e la domanda condividono lo stesso oggetto esatto (la
 confidenza su QUELLA domanda); qui a livello 2 la nota parla di

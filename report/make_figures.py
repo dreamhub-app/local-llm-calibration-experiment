@@ -253,7 +253,7 @@ def main():
         [f"n={41+i}" for i in range(20)], conv_values, "%", 50, 80,
     )
 
-    # Fig 10: memory intervention (05-memoria), Brier by note style
+    # Fig 10: memory intervention (05-memory), Brier by note style
     grouped_bar_chart(
         OUT / "fig10_memory_intervention.svg",
         "Persistent calibration memory: Brier score by note style (LFM3-1.7B)",

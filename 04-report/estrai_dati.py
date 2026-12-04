@@ -10,7 +10,7 @@ def carica_modulo(path, nome):
     return mod
 
 rc = carica_modulo(BASE / "01-post-hoc" / "ricalibrazione_e_composito.py", "rc")
-cf = carica_modulo(BASE / "02-cambio-approccio" / "conformal.py", "cf")
+cf = carica_modulo(BASE / "02-conformal-risk-control" / "conformal.py", "cf")
 
 out = {}
 for etichetta in ("lfm3", "qwen35"):

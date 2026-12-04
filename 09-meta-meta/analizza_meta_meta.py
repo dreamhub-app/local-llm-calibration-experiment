@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confronta l'auto-valutazione di affidabilita' per argomento (meta_meta.py)
 con il gap di calibrazione REALE per argomento, calcolato dagli stessi CSV
-originali di 00-raccolta-dati/ (confidenza dichiarata su una domanda
+originali di 00-data-collection/ (confidenza dichiarata su una domanda
 specifica meno accuratezza reale, piu' Brier score) -- nessuna nuova
 chiamata al modello in questo script."""
 import argparse
@@ -54,7 +54,7 @@ def spearman(xs, ys):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("meta_csv", help="risultati_meta_meta_<etichetta>.csv")
-    ap.add_argument("ground_truth_csv", help="es. ../00-raccolta-dati/risultati_lfm3.csv")
+    ap.add_argument("ground_truth_csv", help="es. ../00-data-collection/risultati_lfm3.csv")
     args = ap.parse_args()
 
     with open(args.meta_csv) as f:

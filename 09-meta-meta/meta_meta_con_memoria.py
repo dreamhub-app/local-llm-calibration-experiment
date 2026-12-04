@@ -6,19 +6,19 @@ quasi costante tra argomenti su entrambi i modelli). Domanda diversa, più
 vicina allo spirito "architettura/esperienza, non pesi" della roadmap: se
 gli diciamo esplicitamente qual è il proprio divario di calibrazione reale
 per argomento (la stessa nota già costruita e validata in
-../05-memoria/memoria.py, iniettata là per abbassare la confidenza
+../05-memory/memoria.py, iniettata là per abbassare la confidenza
 dichiarata su una domanda specifica), il modello USA quell'informazione per
 dare un giudizio di affidabilità-della-propria-confidenza (livello 2, la
 stessa domanda di meta_meta.py) che discrimina correttamente tra argomenti?
 
 Non e' training: la nota viene dal DB storico già popolato
-(../05-memoria/memoria.db, 240 domande x 2 modelli, mai toccato da questo
+(../05-memory/memoria.db, 240 domande x 2 modelli, mai toccato da questo
 script) e viene semplicemente aggiunta al system prompt, esattamente come
 run_calibrazione.py --usa-memoria fa già per la confidenza di livello 1.
 
 Ipotesi nulla (H0): il modello ignora la nota per questo tipo di domanda, o
 la usa in modo generico (abbassa tutto uniformemente, come già visto in
-05-memoria/ per la confidenza di livello 1) senza arrivare a discriminare
+05-memory/ per la confidenza di livello 1) senza arrivare a discriminare
 correttamente tra argomenti.
 Ipotesi alternativa (H1): le autovalutazioni con nota discriminano
 chiaramente meglio tra argomenti (range più ampio, correlazione più
@@ -30,8 +30,8 @@ import sys
 from pathlib import Path
 
 QUESTO_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUESTO_DIR.parent / "00-raccolta-dati"))
-sys.path.insert(0, str(QUESTO_DIR.parent / "05-memoria"))
+sys.path.insert(0, str(QUESTO_DIR.parent / "00-data-collection"))
+sys.path.insert(0, str(QUESTO_DIR.parent / "05-memory"))
 from run_calibrazione import avvia_server, ferma_server, chat  # noqa: E402
 from memoria import connetti, riassunto_per_prompt, DB_PATH  # noqa: E402
 from meta_meta import CATEGORIE, SYSTEM_METACONFIDENZA, chiedi_meta_affidabilita  # noqa: E402

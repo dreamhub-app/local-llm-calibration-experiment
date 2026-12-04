@@ -2,7 +2,7 @@
 """Via 3 (ultima) della lista di prossimi passi in 09-meta-meta/README.md:
 il meccanismo che ha prodotto l'UNICO segnale genuino di tutto il progetto
 contro un pattern "costante/piatto" e' stato il ragionamento nativo
-campionato di DeepSeek-R1-Distill-Qwen-7B (vedi 08-feedback-esterno/, il
+campionato di DeepSeek-R1-Distill-Qwen-7B (vedi 08-external-feedback/, il
 residuo rumoroso). La stessa domanda di livello 2 di meta_meta.py ("quanto
 e' affidabile la tua confidenza su questo argomento?"), ma chiesta a un
 modello che puo' davvero "pensare" prima di dare il numero finale, invece
@@ -21,8 +21,8 @@ import sys
 from pathlib import Path
 
 QUESTO_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUESTO_DIR.parent / "00-raccolta-dati"))
-sys.path.insert(0, str(QUESTO_DIR.parent / "08-feedback-esterno"))
+sys.path.insert(0, str(QUESTO_DIR.parent / "00-data-collection"))
+sys.path.insert(0, str(QUESTO_DIR.parent / "08-external-feedback"))
 from run_calibrazione import avvia_server, ferma_server, chat  # noqa: E402
 from deepseek_sconto import estrai_numero_finale  # noqa: E402
 from meta_meta import CATEGORIE  # noqa: E402

@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 QUESTO_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(QUESTO_DIR.parent / "00-raccolta-dati"))
+sys.path.insert(0, str(QUESTO_DIR.parent / "00-data-collection"))
 from run_calibrazione import avvia_server, ferma_server, chat  # noqa: E402
 from meta_meta import CATEGORIE  # noqa: E402
 

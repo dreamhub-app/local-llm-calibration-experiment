@@ -163,7 +163,7 @@
         <span class="sw"><span class="dot" style="background:var(--series-2)"></span>Ricalibrata (Platt scaling)</span>
         <span class="sw"><span class="dot" style="background:var(--series-3)"></span>Segnale composito (3 firme)</span>
       </div>
-      <p class="chart-caption">Fonte: <code>00-raccolta-dati/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> (n=226/240) → <code>01-post-hoc/ricalibrazione_e_composito.py</code></p>
+      <p class="chart-caption">Fonte: <code>00-data-collection/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> (n=226/240) → <code>01-post-hoc/ricalibrazione_e_composito.py</code></p>
     </div>
 
     <div class="card" style="margin-top:14px;">
@@ -234,10 +234,10 @@
       <table class="data-table roadmap-table">
         <thead><tr><th>Idea</th><th>Dove</th><th>Perché</th></tr></thead>
         <tbody>
-          <tr><td>Allargare ancora il benchmark (soprattutto per LFM3)</td><td class="where"><code>00-raccolta-dati/benchmark.json</code></td><td>Il tasso di errore di LFM3 (~26%) è troppo vicino agli α testati: serve più potenza statistica perché la garanzia conformal regga anche lì.</td></tr>
-          <tr><td>Self-consistency semantica (non a stringa esatta)</td><td class="where"><code>00-raccolta-dati/run_calibrazione.py</code> → <code>self_consistency()</code></td><td>Oggi due risposte equivalenti ma scritte diversamente contano come disaccordo; raggrupparle per significato pulirebbe il segnale.</td></tr>
-          <tr><td>Conformal con il segnale composito al posto della sola entropia</td><td class="where"><code>02-cambio-approccio/conformal.py</code></td><td>Il composito (opzione 1) discrimina meglio della sola entropia: potrebbe allargare la copertura a parità di garanzia.</td></tr>
-          <tr><td>Fine-tuning leggero (LoRA) mirato alla calibrazione</td><td class="where"><code>03-addestramento/</code></td><td>L'unica via per rendere utile la confidenza <i>dichiarata</i> stessa, non solo i segnali esterni — richiede uno stack di addestramento oggi assente.</td></tr>
+          <tr><td>Allargare ancora il benchmark (soprattutto per LFM3)</td><td class="where"><code>00-data-collection/benchmark.json</code></td><td>Il tasso di errore di LFM3 (~26%) è troppo vicino agli α testati: serve più potenza statistica perché la garanzia conformal regga anche lì.</td></tr>
+          <tr><td>Self-consistency semantica (non a stringa esatta)</td><td class="where"><code>00-data-collection/run_calibrazione.py</code> → <code>self_consistency()</code></td><td>Oggi due risposte equivalenti ma scritte diversamente contano come disaccordo; raggrupparle per significato pulirebbe il segnale.</td></tr>
+          <tr><td>Conformal con il segnale composito al posto della sola entropia</td><td class="where"><code>02-conformal-risk-control/conformal.py</code></td><td>Il composito (opzione 1) discrimina meglio della sola entropia: potrebbe allargare la copertura a parità di garanzia.</td></tr>
+          <tr><td>Fine-tuning leggero (LoRA) mirato alla calibrazione</td><td class="where"><code>03-training/</code></td><td>L'unica via per rendere utile la confidenza <i>dichiarata</i> stessa, non solo i segnali esterni — richiede uno stack di addestramento oggi assente.</td></tr>
           <tr><td>Rigenerare questo report dopo ogni nuovo run</td><td class="where"><code>04-report/estrai_dati.py</code></td><td>Lo script rilegge i CSV più recenti e ricalcola tutte le cifre: non serve rifare i conti a mano.</td></tr>
         </tbody>
       </table>
@@ -247,10 +247,10 @@
   <footer class="sources">
     <b>Dati e script sorgente</b> — tutti i numeri di questo report sono ricalcolati da <code>04-report/estrai_dati.py</code>, che legge:
     <ul>
-      <li><code>00-raccolta-dati/benchmark.json</code> — le 240 domande e le risposte accettate</li>
-      <li><code>00-raccolta-dati/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> — le risposte raccolte dai due modelli (confidenza, entropia, self-consistency, correttezza)</li>
+      <li><code>00-data-collection/benchmark.json</code> — le 240 domande e le risposte accettate</li>
+      <li><code>00-data-collection/risultati_lfm3.csv</code>, <code>risultati_qwen35.csv</code> — le risposte raccolte dai due modelli (confidenza, entropia, self-consistency, correttezza)</li>
       <li><code>01-post-hoc/ricalibrazione_e_composito.py</code> — ricalibrazione e segnale composito</li>
-      <li><code>02-cambio-approccio/conformal.py</code> — soglie con garanzia statistica</li>
+      <li><code>02-conformal-risk-control/conformal.py</code> — soglie con garanzia statistica</li>
     </ul>
     Run del 30/11/2026. Nessun dato è uscito da questo computer: modelli, inferenza e analisi sono girati interamente in locale.
   </footer>

@@ -1,6 +1,6 @@
 # Opzione 1 — correggere senza toccare il modello
 
-Parte dai dati già raccolti in `../00-raccolta-dati/` (non li modifica).
+Parte dai dati già raccolti in `../00-data-collection/` (non li modifica).
 
 - `analizza.py` — il report base: Brier score e tabella di calibrazione per ciascuno dei tre segnali grezzi (confidenza dichiarata, entropia, self-consistency), per ciascun modello.
 - `ricalibrazione_e_composito.py` — le due tecniche vere e proprie, valutate con cross-validation a 5 fold (così il Brier score riportato è onesto, non ottimistico, nonostante il campione piccolo):

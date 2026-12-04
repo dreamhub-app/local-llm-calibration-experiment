@@ -8,10 +8,10 @@ Dare a un modello locale (via `llama-server`, lo stesso motore usato in `~/ia/`)
 
 | Cartella | Stato | Cosa contiene |
 |---|---|---|
-| `00-raccolta-dati/` | fatto | Il benchmark (60 domande, risposta nota) e lo script che accende un modello alla volta, raccoglie tre segnali di incertezza (confidenza dichiarata, entropia, self-consistency) e li salva in CSV. Già eseguito su LFM3-1.7B e Qwen3.5-9B. |
+| `00-data-collection/` | fatto | Il benchmark (60 domande, risposta nota) e lo script che accende un modello alla volta, raccoglie tre segnali di incertezza (confidenza dichiarata, entropia, self-consistency) e li salva in CSV. Già eseguito su LFM3-1.7B e Qwen3.5-9B. |
 | `01-post-hoc/` | fatto | Correggere i segnali già raccolti senza toccare il modello: ricalibrazione (Platt scaling) e segnale composito. Vedi il suo `README.md` per i risultati. |
-| `02-cambio-approccio/` | fatto (primo giro) | Conformal risk control: garanzie statistiche formali invece di una stima di confidenza. Funziona, ma mostra che con 60 domande per modello si riesce a garantire solo soglie larghe (alpha=0,30) — vedi il suo `README.md`. |
-| `03-addestramento/` | sospesa | Fine-tuning/RLHF mirato sulla calibrazione — serve uno stack di addestramento che oggi non c'è su questa macchina. |
+| `02-conformal-risk-control/` | fatto (primo giro) | Conformal risk control: garanzie statistiche formali invece di una stima di confidenza. Funziona, ma mostra che con 60 domande per modello si riesce a garantire solo soglie larghe (alpha=0,30) — vedi il suo `README.md`. |
+| `03-training/` | sospesa | Fine-tuning/RLHF mirato sulla calibrazione — serve uno stack di addestramento che oggi non c'è su questa macchina. |
 
 ## Risultato principale finora
 

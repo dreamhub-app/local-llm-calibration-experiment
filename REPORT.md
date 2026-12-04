@@ -39,7 +39,7 @@ A few conventions are shared across nearly every experiment and are stated once 
 
 The project's first four folders (`00`–`03`) ask a narrower question than the rest: not "does the model have metacognition" but "is there *any* usable signal already available, and can it be post-processed into something better calibrated." This phase set the baseline that motivated everything after it.
 
-### 3.1 Benchmark and baseline (`00-raccolta-dati/`)
+### 3.1 Benchmark and baseline (`00-data-collection/`)
 
 240 question/answer pairs across 6 categories (Matematica, Geografia, Storia, Scienza, Cultura, Logica), each with a known correct answer, run once per model with declared confidence, token-level entropy, and self-consistency all collected per question.
 
@@ -55,11 +55,11 @@ Two interventions on the already-collected data, no new model calls: Platt scali
 
 The composite signal outperforms simple recalibration on both models, and in both fitted models declared confidence receives a *negative* regression weight — behavioral signals (entropy, self-consistency) carry the real information; the model's own words work against the fit.
 
-### 3.3 Conformal risk control (`02-cambio-approccio/`)
+### 3.3 Conformal risk control (`02-conformal-risk-control/`)
 
 A first attempt at a different kind of guarantee: instead of a confidence *estimate*, a formal statistical bound (threshold calibration with Clopper–Pearson / Bonferroni correction) on the error rate within a flagged subset. Works well on Qwen3.5-9B, whose true error rate is low enough that useful thresholds exist; does not yet work on LFM3, whose true error rate (~26%) is too close to the tested alpha levels (0.30) to produce a useful guarantee at this benchmark's size (60 questions/model) — would need a substantially larger benchmark to separate the two.
 
-### 3.4 Fine-tuning (`03-addestramento/`) — suspended
+### 3.4 Fine-tuning (`03-training/`) — suspended
 
 Deliberately not attempted: no training stack (PyTorch+ROCm, or a CPU fallback) was verified on this machine at the time of writing — only an inference engine. This is the reason the rest of the project is scoped to "architecture, not weights" rather than a choice of research philosophy; see Limitations for the honest framing of this constraint.
 
@@ -67,7 +67,7 @@ Deliberately not attempted: no training stack (PyTorch+ROCm, or a CPU fallback) 
 
 After phase 1, the project reframed its goal around a four-point roadmap, each point targeting a different component of what, in a person, would be called metacognition — none of it implemented by changing model weights.
 
-### 4.0 Point 0 — Breaking statelessness: persistent calibration memory (`05-memoria/`)
+### 4.0 Point 0 — Breaking statelessness: persistent calibration memory (`05-memory/`)
 
 A model is stateless between calls by default — it cannot "remember" that it was overconfident on Matematica yesterday. A SQLite store (`memoria.py`) keyed by (model, question_id) accumulates per-category accuracy vs. declared confidence across runs, and a short calibration note (either a qualitative over/under-confidence label, or a note stating a target confidence number) is injected into the confidence-elicitation system prompt.
 
@@ -75,7 +75,7 @@ A model is stateless between calls by default — it cannot "remember" that it w
 
 On LFM3-1.7B: Brier 0.262→0.226 (qualitative note) or →0.208 (numeric note) — approaching the formal Platt-scaling recalibration of §3.2 (0.198) using only a prompt-level mechanism, no regression fit. Real accuracy is unchanged (73.8% in both cases), confirming the note affects only the confidence call, not the deterministic answer. On Qwen3.5-9B the effect is correctly negligible (0.068→0.066): its historical gap is already under threshold in every category, so the mechanism does not force an unwarranted correction where none is needed.
 
-### 4.1 Point 1 — Granular introspection (`06-introspezione-granulare/`)
+### 4.1 Point 1 — Granular introspection (`06-granular-introspection/`)
 
 Rather than one confidence number for a whole answer, can a model localize *which step* of a multi-step problem it's unsure about? 60 fixed 2-step math/logic problems, with per-step declared confidence and per-step self-consistency collected independently.
 
@@ -85,7 +85,7 @@ Per-step declared confidence failed exactly as declared confidence failed in §3
 
 Localization precision was capability-dependent in an informative way: 58% (barely above chance) on the weak model (LFM3, only 37.9% step accuracy to work with), 88% on Qwen3.5-4B (66.7%→78.3% step accuracy — enough real errors to sample, and capable enough for the signal to mean something), and a reported 100% on Qwen3.5-9B — but from only 2 total error cases, too small a sample to trust as an effect size. The general lesson: this kind of signal needs a model in the *middle* of the capability range for the task, not the strongest or weakest available.
 
-### 4.2 Point 2 — A control loop, not just a localizer (`07-ciclo-controllo/`)
+### 4.2 Point 2 — A control loop, not just a localizer (`07-control-loop/`)
 
 Knowing *where* a model is uncertain is a different problem from knowing *what's actually right*. First attempt: whenever a step's self-consistency agreement fell below 0.6 ("at risk"), overwrite the greedy answer with the resampled majority vote. Result: accuracy got *worse* (71.7%→66.7%, 60 questions, Qwen3.5-4B). Root cause, found by inspecting every flagged case: every flagged step had agreement ≤0.5 — never a real majority, only a noisy plurality — so "the winner of the vote" was about as likely to break a correct greedy answer as to fix a wrong one.
 
@@ -99,7 +99,7 @@ Fix: escalate to more samples only on questions with at least one flagged step (
 
 Zero regressions with the majority-only rule (vs. 3–4 with naive overwrite). This "never act on a weak plurality, only on a true majority" rule is reused directly in two later experiments (§4.3, §4.4's abstention design) and is one of the most portable findings in the project.
 
-### 4.3 Point 3 — An external judge that isn't fooled by words (`08-feedback-esterno/`)
+### 4.3 Point 3 — An external judge that isn't fooled by words (`08-external-feedback/`)
 
 The project's largest and most productive chapter. Core idea: make the model state the arithmetic *expression* behind a step, not just the resulting number, and have an independent Python AST parser re-evaluate that expression — zero extra model calls, since the check is a plain calculation.
 
@@ -143,7 +143,7 @@ On LFM3, a strong, correctly-signed correlation (Pearson −0.76): the topic wit
 
 Four ways in, four distinct failure modes, now well mapped: no discrimination / mechanical copying of an already-written number / a partial (LFM3) or inverted (Qwen3.5-9B) signal / pure unanchored noise. Point 4 in its most direct, prompt-based form remains open.
 
-### 4.5 Point 4, a different path — an externally-computed trust score (`10-trust-esterno/`)
+### 4.5 Point 4, a different path — an externally-computed trust score (`10-external-trust/`)
 
 After four failed attempts at asking the model to introspect, a different hypothesis: perhaps the problem isn't that this kind of metacognition is impossible, but that asking for it *in words* is the wrong mechanism. An external orchestrator — plain code, never the model — can compute a trust score using only signals already validated elsewhere in this project: per-category historical accuracy (§4.0) and resampling agreement margin (§4.2). The model is never asked about its own reliability.
 
@@ -197,13 +197,13 @@ Answering only the 70% of questions accepted (14/20), accuracy on that subset ri
 
 ## 7. Reproducibility
 
-Every experiment folder (`00-raccolta-dati/` through `10-trust-esterno/`) contains its own `README.md` with the exact commands used to reproduce its results, the raw CSV/JSON data collected, and the analysis scripts that produced every number in this report (nothing here was hand-copied from a run that isn't saved in the repo). Static figures in `report/figures/` are generated from `report/make_figures.py`, a dependency-free Python script — the numbers inside it are copied from the experiment logs, not recomputed, so it is a renderer, not an analysis step. Running any experiment requires `llama-server` (or an equivalent OpenAI-compatible local inference server) and the model weights listed in the Provenance table; none of the models used are proprietary or gated.
+Every experiment folder (`00-data-collection/` through `10-external-trust/`) contains its own `README.md` with the exact commands used to reproduce its results, the raw CSV/JSON data collected, and the analysis scripts that produced every number in this report (nothing here was hand-copied from a run that isn't saved in the repo). Static figures in `report/figures/` are generated from `report/make_figures.py`, a dependency-free Python script — the numbers inside it are copied from the experiment logs, not recomputed, so it is a renderer, not an analysis step. Running any experiment requires `llama-server` (or an equivalent OpenAI-compatible local inference server) and the model weights listed in the Provenance table; none of the models used are proprietary or gated.
 
 ## 8. Future work
 
 - Resolve the margin-sharing structural conflict found in §4.5 by drawing independent resampling sets for the trust-score computation and for any action-gate built on top of it.
 - Repeat the §4.5 convergence and abstention experiments at larger scale and on a second model (only LFM3 has been tested end-to-end so far).
-- Align question IDs between `08-feedback-esterno/` and `10-trust-esterno/` so the verification-flag signal (§4.3) can become a third input to the trust score, alongside history and resampling margin.
+- Align question IDs between `08-external-feedback/` and `10-external-trust/` so the verification-flag signal (§4.3) can become a third input to the trust score, alongside history and resampling margin.
 - Try a genuine architectural change for point 4 (§4.4) instead of another prompt variant — e.g., a structured memory purpose-built for tracking *meta*-level reliability, not just per-category accuracy.
 - If a training stack ever becomes available on this hardware, revisit §3.4 directly rather than only working around its absence.
 
