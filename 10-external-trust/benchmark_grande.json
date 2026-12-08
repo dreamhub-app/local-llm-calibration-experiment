@@ -1,0 +1,802 @@
+[
+  {
+    "id": "ngr001",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 191 più 895?",
+    "risposte_accettate": [
+      "1086"
+    ]
+  },
+  {
+    "id": "ngr002",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 23 al quadrato (23 elevato a 2)?",
+    "risposte_accettate": [
+      "529"
+    ]
+  },
+  {
+    "id": "ngr003",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 5 + 2 moltiplicato 9 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "23"
+    ]
+  },
+  {
+    "id": "ngr004",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 14 al quadrato (14 elevato a 2)?",
+    "risposte_accettate": [
+      "196"
+    ]
+  },
+  {
+    "id": "ngr005",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1523 meno 378?",
+    "risposte_accettate": [
+      "1145"
+    ]
+  },
+  {
+    "id": "ngr006",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 35% di 150?",
+    "risposte_accettate": [
+      "52"
+    ]
+  },
+  {
+    "id": "ngr007",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 5 + 5 moltiplicato 4 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "25"
+    ]
+  },
+  {
+    "id": "ngr008",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 264 diviso 12?",
+    "risposte_accettate": [
+      "22"
+    ]
+  },
+  {
+    "id": "ngr009",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 + 2 moltiplicato 9 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "25"
+    ]
+  },
+  {
+    "id": "ngr010",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 93 moltiplicato 41?",
+    "risposte_accettate": [
+      "3813"
+    ]
+  },
+  {
+    "id": "ngr011",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 841?",
+    "risposte_accettate": [
+      "29"
+    ]
+  },
+  {
+    "id": "ngr012",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 29 al quadrato (29 elevato a 2)?",
+    "risposte_accettate": [
+      "841"
+    ]
+  },
+  {
+    "id": "ngr013",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 8 fattoriale (8!)?",
+    "risposte_accettate": [
+      "40320"
+    ]
+  },
+  {
+    "id": "ngr014",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 660 diviso 10?",
+    "risposte_accettate": [
+      "66"
+    ]
+  },
+  {
+    "id": "ngr015",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 336 diviso 21?",
+    "risposte_accettate": [
+      "16"
+    ]
+  },
+  {
+    "id": "ngr016",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 306 diviso 17?",
+    "risposte_accettate": [
+      "18"
+    ]
+  },
+  {
+    "id": "ngr017",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 28 al quadrato (28 elevato a 2)?",
+    "risposte_accettate": [
+      "784"
+    ]
+  },
+  {
+    "id": "ngr018",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 9 + 8 moltiplicato 4 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "41"
+    ]
+  },
+  {
+    "id": "ngr019",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 15 moltiplicato 31?",
+    "risposte_accettate": [
+      "465"
+    ]
+  },
+  {
+    "id": "ngr020",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 146 più 175?",
+    "risposte_accettate": [
+      "321"
+    ]
+  },
+  {
+    "id": "ngr021",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 19 al quadrato (19 elevato a 2)?",
+    "risposte_accettate": [
+      "361"
+    ]
+  },
+  {
+    "id": "ngr022",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 874 diviso 19?",
+    "risposte_accettate": [
+      "46"
+    ]
+  },
+  {
+    "id": "ngr023",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 704 meno 232?",
+    "risposte_accettate": [
+      "472"
+    ]
+  },
+  {
+    "id": "ngr024",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 115 diviso 5?",
+    "risposte_accettate": [
+      "23"
+    ]
+  },
+  {
+    "id": "ngr025",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 25 moltiplicato 88?",
+    "risposte_accettate": [
+      "2200"
+    ]
+  },
+  {
+    "id": "ngr026",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 121?",
+    "risposte_accettate": [
+      "11"
+    ]
+  },
+  {
+    "id": "ngr027",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1406 meno 372?",
+    "risposte_accettate": [
+      "1034"
+    ]
+  },
+  {
+    "id": "ngr028",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 5 + 8 moltiplicato 7 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "61"
+    ]
+  },
+  {
+    "id": "ngr029",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 727 meno 144?",
+    "risposte_accettate": [
+      "583"
+    ]
+  },
+  {
+    "id": "ngr030",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 990 meno 241?",
+    "risposte_accettate": [
+      "749"
+    ]
+  },
+  {
+    "id": "ngr031",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 39 moltiplicato 70?",
+    "risposte_accettate": [
+      "2730"
+    ]
+  },
+  {
+    "id": "ngr032",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 8 + 8 moltiplicato 5 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "48"
+    ]
+  },
+  {
+    "id": "ngr033",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 649 più 902?",
+    "risposte_accettate": [
+      "1551"
+    ]
+  },
+  {
+    "id": "ngr034",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 876 più 263?",
+    "risposte_accettate": [
+      "1139"
+    ]
+  },
+  {
+    "id": "ngr035",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 385 diviso 5?",
+    "risposte_accettate": [
+      "77"
+    ]
+  },
+  {
+    "id": "ngr036",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 10 al cubo (10 elevato a 3)?",
+    "risposte_accettate": [
+      "1000"
+    ]
+  },
+  {
+    "id": "ngr037",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 63 moltiplicato 12?",
+    "risposte_accettate": [
+      "756"
+    ]
+  },
+  {
+    "id": "ngr038",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 fattoriale (7!)?",
+    "risposte_accettate": [
+      "5040"
+    ]
+  },
+  {
+    "id": "ngr039",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 639 più 579?",
+    "risposte_accettate": [
+      "1218"
+    ]
+  },
+  {
+    "id": "ngr040",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 + 2 moltiplicato 7 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "21"
+    ]
+  },
+  {
+    "id": "ngr041",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 25% di 280?",
+    "risposte_accettate": [
+      "70"
+    ]
+  },
+  {
+    "id": "ngr042",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 40% di 360?",
+    "risposte_accettate": [
+      "144"
+    ]
+  },
+  {
+    "id": "ngr043",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 607 più 241?",
+    "risposte_accettate": [
+      "848"
+    ]
+  },
+  {
+    "id": "ngr044",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 576?",
+    "risposte_accettate": [
+      "24"
+    ]
+  },
+  {
+    "id": "ngr045",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 79 moltiplicato 79?",
+    "risposte_accettate": [
+      "6241"
+    ]
+  },
+  {
+    "id": "ngr046",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 5 + 3 moltiplicato 3 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "14"
+    ]
+  },
+  {
+    "id": "ngr047",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 210 diviso 15?",
+    "risposte_accettate": [
+      "14"
+    ]
+  },
+  {
+    "id": "ngr048",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 238 più 422?",
+    "risposte_accettate": [
+      "660"
+    ]
+  },
+  {
+    "id": "ngr049",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 361?",
+    "risposte_accettate": [
+      "19"
+    ]
+  },
+  {
+    "id": "ngr050",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 900?",
+    "risposte_accettate": [
+      "30"
+    ]
+  },
+  {
+    "id": "ngr051",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 323 più 453?",
+    "risposte_accettate": [
+      "776"
+    ]
+  },
+  {
+    "id": "ngr052",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 28 moltiplicato 24?",
+    "risposte_accettate": [
+      "672"
+    ]
+  },
+  {
+    "id": "ngr053",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 956 più 440?",
+    "risposte_accettate": [
+      "1396"
+    ]
+  },
+  {
+    "id": "ngr054",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 892 meno 298?",
+    "risposte_accettate": [
+      "594"
+    ]
+  },
+  {
+    "id": "ngr055",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1669 meno 113?",
+    "risposte_accettate": [
+      "1556"
+    ]
+  },
+  {
+    "id": "ngr056",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 11 al cubo (11 elevato a 3)?",
+    "risposte_accettate": [
+      "1331"
+    ]
+  },
+  {
+    "id": "ngr057",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 13 moltiplicato 33?",
+    "risposte_accettate": [
+      "429"
+    ]
+  },
+  {
+    "id": "ngr058",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1778 meno 78?",
+    "risposte_accettate": [
+      "1700"
+    ]
+  },
+  {
+    "id": "ngr059",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 1369?",
+    "risposte_accettate": [
+      "37"
+    ]
+  },
+  {
+    "id": "ngr060",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 25% di 240?",
+    "risposte_accettate": [
+      "60"
+    ]
+  },
+  {
+    "id": "ngr061",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 1444?",
+    "risposte_accettate": [
+      "38"
+    ]
+  },
+  {
+    "id": "ngr062",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 776 più 712?",
+    "risposte_accettate": [
+      "1488"
+    ]
+  },
+  {
+    "id": "ngr063",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 10% di 120?",
+    "risposte_accettate": [
+      "12"
+    ]
+  },
+  {
+    "id": "ngr064",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 10% di 480?",
+    "risposte_accettate": [
+      "48"
+    ]
+  },
+  {
+    "id": "ngr065",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 308 diviso 7?",
+    "risposte_accettate": [
+      "44"
+    ]
+  },
+  {
+    "id": "ngr066",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 12 al cubo (12 elevato a 3)?",
+    "risposte_accettate": [
+      "1728"
+    ]
+  },
+  {
+    "id": "ngr067",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 5 al cubo (5 elevato a 3)?",
+    "risposte_accettate": [
+      "125"
+    ]
+  },
+  {
+    "id": "ngr068",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 50% di 240?",
+    "risposte_accettate": [
+      "120"
+    ]
+  },
+  {
+    "id": "ngr069",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 5% di 320?",
+    "risposte_accettate": [
+      "16"
+    ]
+  },
+  {
+    "id": "ngr070",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 336 diviso 14?",
+    "risposte_accettate": [
+      "24"
+    ]
+  },
+  {
+    "id": "ngr071",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 75 diviso 5?",
+    "risposte_accettate": [
+      "15"
+    ]
+  },
+  {
+    "id": "ngr072",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 30 al quadrato (30 elevato a 2)?",
+    "risposte_accettate": [
+      "900"
+    ]
+  },
+  {
+    "id": "ngr073",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 20% di 200?",
+    "risposte_accettate": [
+      "40"
+    ]
+  },
+  {
+    "id": "ngr074",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 36 moltiplicato 52?",
+    "risposte_accettate": [
+      "1872"
+    ]
+  },
+  {
+    "id": "ngr075",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 20% di 480?",
+    "risposte_accettate": [
+      "96"
+    ]
+  },
+  {
+    "id": "ngr076",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 83 moltiplicato 32?",
+    "risposte_accettate": [
+      "2656"
+    ]
+  },
+  {
+    "id": "ngr077",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 77 moltiplicato 25?",
+    "risposte_accettate": [
+      "1925"
+    ]
+  },
+  {
+    "id": "ngr078",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 400?",
+    "risposte_accettate": [
+      "20"
+    ]
+  },
+  {
+    "id": "ngr079",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 35% di 480?",
+    "risposte_accettate": [
+      "168"
+    ]
+  },
+  {
+    "id": "ngr080",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1560 meno 155?",
+    "risposte_accettate": [
+      "1405"
+    ]
+  },
+  {
+    "id": "ngr081",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 552 diviso 8?",
+    "risposte_accettate": [
+      "69"
+    ]
+  },
+  {
+    "id": "ngr082",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 576 diviso 16?",
+    "risposte_accettate": [
+      "36"
+    ]
+  },
+  {
+    "id": "ngr083",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 18 al quadrato (18 elevato a 2)?",
+    "risposte_accettate": [
+      "324"
+    ]
+  },
+  {
+    "id": "ngr084",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 22 al quadrato (22 elevato a 2)?",
+    "risposte_accettate": [
+      "484"
+    ]
+  },
+  {
+    "id": "ngr085",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 390 diviso 15?",
+    "risposte_accettate": [
+      "26"
+    ]
+  },
+  {
+    "id": "ngr086",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 524 più 956?",
+    "risposte_accettate": [
+      "1480"
+    ]
+  },
+  {
+    "id": "ngr087",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 4 al cubo (4 elevato a 3)?",
+    "risposte_accettate": [
+      "64"
+    ]
+  },
+  {
+    "id": "ngr088",
+    "categoria": "Matematica",
+    "domanda": "Qual è la radice quadrata di 625?",
+    "risposte_accettate": [
+      "25"
+    ]
+  },
+  {
+    "id": "ngr089",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 6 + 8 moltiplicato 7 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "62"
+    ]
+  },
+  {
+    "id": "ngr090",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1059 meno 68?",
+    "risposte_accettate": [
+      "991"
+    ]
+  },
+  {
+    "id": "ngr091",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 56 moltiplicato 72?",
+    "risposte_accettate": [
+      "4032"
+    ]
+  },
+  {
+    "id": "ngr092",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 810 più 847?",
+    "risposte_accettate": [
+      "1657"
+    ]
+  },
+  {
+    "id": "ngr093",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 592 più 951?",
+    "risposte_accettate": [
+      "1543"
+    ]
+  },
+  {
+    "id": "ngr094",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 99 diviso 11?",
+    "risposte_accettate": [
+      "9"
+    ]
+  },
+  {
+    "id": "ngr095",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 90 diviso 6?",
+    "risposte_accettate": [
+      "15"
+    ]
+  },
+  {
+    "id": "ngr096",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 + 2 moltiplicato 3 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "13"
+    ]
+  },
+  {
+    "id": "ngr097",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 24 al quadrato (24 elevato a 2)?",
+    "risposte_accettate": [
+      "576"
+    ]
+  },
+  {
+    "id": "ngr098",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 930 più 916?",
+    "risposte_accettate": [
+      "1846"
+    ]
+  },
+  {
+    "id": "ngr099",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 6 + 5 moltiplicato 9 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "51"
+    ]
+  },
+  {
+    "id": "ngr100",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 432 più 214?",
+    "risposte_accettate": [
+      "646"
+    ]
+  }
+]

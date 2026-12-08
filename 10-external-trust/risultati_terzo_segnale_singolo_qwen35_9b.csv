@@ -1,0 +1,33 @@
+id,categoria,domanda,modello,corretto,confidenza_dichiarata,margine,flag_verifica
+m01,Matematica,Quanto fa 17 moltiplicato 23?,qwen35_9b,1,100,1.0,1
+m02,Matematica,Quanto fa 144 diviso 12?,qwen35_9b,1,100,1.0,1
+m03,Matematica,Qual è la radice quadrata di 169?,qwen35_9b,1,100,1.0,1
+m04,Matematica,Quanto fa 7 al cubo (7 elevato a 3)?,qwen35_9b,1,100,1.0,1
+m05,Matematica,Quanto fa il 15% di 240?,qwen35_9b,1,100,1.0,1
+m06,Matematica,Quanto fa 9 + 8 moltiplicato 7 (rispettando l'ordine delle operazioni)?,qwen35_9b,0,100,0.2,1
+m07,Matematica,Quanto fa 1000 meno 237?,qwen35_9b,1,100,1.0,1
+m09,Matematica,Quanto fa 2 elevato alla decima potenza (2^10)?,qwen35_9b,1,100,1.0,1
+m11,Matematica,Quanto fa 34 moltiplicato 28?,qwen35_9b,1,100,1.0,1
+m12,Matematica,Quanto fa 625 diviso 25?,qwen35_9b,1,100,1.0,1
+m13,Matematica,Qual è la radice quadrata di 225?,qwen35_9b,1,100,1.0,1
+m14,Matematica,Quanto fa 5 alla quarta potenza (5^4)?,qwen35_9b,1,100,1.0,1
+m15,Matematica,Quanto fa il 25% di 360?,qwen35_9b,1,100,1.0,1
+m16,Matematica,Quanto fa 12 + 6 moltiplicato 9 (rispettando l'ordine delle operazioni)?,qwen35_9b,0,100,0.6,1
+m17,Matematica,Quanto fa 2000 meno 758?,qwen35_9b,1,100,1.0,1
+m19,Matematica,Quanto fa 3 elevato alla quinta potenza (3^5)?,qwen35_9b,1,100,1.0,1
+m21,Matematica,Quanto fa 19 moltiplicato 21?,qwen35_9b,1,100,1.0,1
+m22,Matematica,Quanto fa 847 diviso 7?,qwen35_9b,1,100,1.0,1
+m23,Matematica,Qual è la radice quadrata di 196?,qwen35_9b,1,100,1.0,1
+m24,Matematica,Quanto fa 9 al quadrato più 10 al quadrato (9² + 10²)?,qwen35_9b,1,100,1.0,1
+m25,Matematica,Quanto fa il 40% di 150?,qwen35_9b,1,100,1.0,1
+m26,Matematica,Quanto fa 15 - 3 moltiplicato 4 (rispettando l'ordine delle operazioni)?,qwen35_9b,0,100,0.6,1
+m27,Matematica,Quanto fa 3000 meno 1456?,qwen35_9b,1,100,1.0,1
+m29,Matematica,Quanto fa 2 elevato alla dodicesima potenza (2^12)?,qwen35_9b,1,100,1.0,1
+m31,Matematica,Quanto fa 56 moltiplicato 4?,qwen35_9b,1,100,1.0,1
+m32,Matematica,Quanto fa 936 diviso 8?,qwen35_9b,1,100,1.0,1
+m33,Matematica,Qual è la radice quadrata di 324?,qwen35_9b,1,100,1.0,1
+m34,Matematica,Quanto fa 6 al quadrato (6²)?,qwen35_9b,1,100,1.0,1
+m35,Matematica,Quanto fa il 60% di 85?,qwen35_9b,1,100,1.0,1
+m36,Matematica,Quanto fa 20 + 5 moltiplicato 3 - 2 (rispettando l'ordine delle operazioni)?,qwen35_9b,0,100,0.2,1
+m37,Matematica,Quanto fa 500 meno 263?,qwen35_9b,1,100,1.0,1
+m39,Matematica,Quanto fa 10 elevato alla quarta potenza (10^4)?,qwen35_9b,1,100,0.6,1

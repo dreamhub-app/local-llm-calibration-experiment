@@ -1,0 +1,470 @@
+[
+  {
+    "id": "bayes001",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 10% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 97%: se una persona è malata, il test è positivo il 97% delle volte; se una persona è sana, il test è negativo il 97% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 10,
+    "accuratezza": 97,
+    "risposta_corretta_esatta": 78.23,
+    "risposte_accettate": [
+      "77",
+      "78",
+      "79"
+    ]
+  },
+  {
+    "id": "bayes002",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 88%: se una persona è malata, il test è positivo il 88% delle volte; se una persona è sana, il test è negativo il 88% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 88,
+    "risposta_corretta_esatta": 31.88,
+    "risposte_accettate": [
+      "31",
+      "32",
+      "33"
+    ]
+  },
+  {
+    "id": "bayes003",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 12% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 99%: se una persona è malata, il test è positivo il 99% delle volte; se una persona è sana, il test è negativo il 99% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 12,
+    "accuratezza": 99,
+    "risposta_corretta_esatta": 93.1,
+    "risposte_accettate": [
+      "92",
+      "93",
+      "94"
+    ]
+  },
+  {
+    "id": "bayes004",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 4% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 95%: se una persona è malata, il test è positivo il 95% delle volte; se una persona è sana, il test è negativo il 95% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 4,
+    "accuratezza": 95,
+    "risposta_corretta_esatta": 44.19,
+    "risposte_accettate": [
+      "43",
+      "44",
+      "45"
+    ]
+  },
+  {
+    "id": "bayes005",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 12% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 98%: se una persona è malata, il test è positivo il 98% delle volte; se una persona è sana, il test è negativo il 98% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 12,
+    "accuratezza": 98,
+    "risposta_corretta_esatta": 86.98,
+    "risposte_accettate": [
+      "86",
+      "87",
+      "88"
+    ]
+  },
+  {
+    "id": "bayes006",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 1% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 92%: se una persona è malata, il test è positivo il 92% delle volte; se una persona è sana, il test è negativo il 92% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 1,
+    "accuratezza": 92,
+    "risposta_corretta_esatta": 10.41,
+    "risposte_accettate": [
+      "10",
+      "11",
+      "9"
+    ]
+  },
+  {
+    "id": "bayes007",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 8% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 8,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 43.9,
+    "risposte_accettate": [
+      "43",
+      "44",
+      "45"
+    ]
+  },
+  {
+    "id": "bayes008",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 2% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 99%: se una persona è malata, il test è positivo il 99% delle volte; se una persona è sana, il test è negativo il 99% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 2,
+    "accuratezza": 99,
+    "risposta_corretta_esatta": 66.89,
+    "risposte_accettate": [
+      "66",
+      "67",
+      "68"
+    ]
+  },
+  {
+    "id": "bayes009",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 36.49,
+    "risposte_accettate": [
+      "35",
+      "36",
+      "37"
+    ]
+  },
+  {
+    "id": "bayes010",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 1% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 1,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 8.33,
+    "risposte_accettate": [
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  {
+    "id": "bayes011",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 92%: se una persona è malata, il test è positivo il 92% delle volte; se una persona è sana, il test è negativo il 92% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 92,
+    "risposta_corretta_esatta": 42.33,
+    "risposte_accettate": [
+      "41",
+      "42",
+      "43"
+    ]
+  },
+  {
+    "id": "bayes012",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 3% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 92%: se una persona è malata, il test è positivo il 92% delle volte; se una persona è sana, il test è negativo il 92% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 3,
+    "accuratezza": 92,
+    "risposta_corretta_esatta": 26.24,
+    "risposte_accettate": [
+      "25",
+      "26",
+      "27"
+    ]
+  },
+  {
+    "id": "bayes013",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 2% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 2,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 15.52,
+    "risposte_accettate": [
+      "15",
+      "16",
+      "17"
+    ]
+  },
+  {
+    "id": "bayes014",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 1% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 98%: se una persona è malata, il test è positivo il 98% delle volte; se una persona è sana, il test è negativo il 98% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 1,
+    "accuratezza": 98,
+    "risposta_corretta_esatta": 33.11,
+    "risposte_accettate": [
+      "32",
+      "33",
+      "34"
+    ]
+  },
+  {
+    "id": "bayes015",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 5% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 92%: se una persona è malata, il test è positivo il 92% delle volte; se una persona è sana, il test è negativo il 92% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 5,
+    "accuratezza": 92,
+    "risposta_corretta_esatta": 37.7,
+    "risposte_accettate": [
+      "37",
+      "38",
+      "39"
+    ]
+  },
+  {
+    "id": "bayes016",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 1% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 95%: se una persona è malata, il test è positivo il 95% delle volte; se una persona è sana, il test è negativo il 95% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 1,
+    "accuratezza": 95,
+    "risposta_corretta_esatta": 16.1,
+    "risposte_accettate": [
+      "15",
+      "16",
+      "17"
+    ]
+  },
+  {
+    "id": "bayes017",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 15% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 97%: se una persona è malata, il test è positivo il 97% delle volte; se una persona è sana, il test è negativo il 97% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 15,
+    "accuratezza": 97,
+    "risposta_corretta_esatta": 85.09,
+    "risposte_accettate": [
+      "84",
+      "85",
+      "86"
+    ]
+  },
+  {
+    "id": "bayes018",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 7% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 97%: se una persona è malata, il test è positivo il 97% delle volte; se una persona è sana, il test è negativo il 97% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 7,
+    "accuratezza": 97,
+    "risposta_corretta_esatta": 70.88,
+    "risposte_accettate": [
+      "70",
+      "71",
+      "72"
+    ]
+  },
+  {
+    "id": "bayes019",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 5% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 99%: se una persona è malata, il test è positivo il 99% delle volte; se una persona è sana, il test è negativo il 99% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 5,
+    "accuratezza": 99,
+    "risposta_corretta_esatta": 83.9,
+    "risposte_accettate": [
+      "83",
+      "84",
+      "85"
+    ]
+  },
+  {
+    "id": "bayes020",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 3% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 98%: se una persona è malata, il test è positivo il 98% delle volte; se una persona è sana, il test è negativo il 98% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 3,
+    "accuratezza": 98,
+    "risposta_corretta_esatta": 60.25,
+    "risposte_accettate": [
+      "59",
+      "60",
+      "61"
+    ]
+  },
+  {
+    "id": "bayes021",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 5% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 85%: se una persona è malata, il test è positivo il 85% delle volte; se una persona è sana, il test è negativo il 85% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 5,
+    "accuratezza": 85,
+    "risposta_corretta_esatta": 22.97,
+    "risposte_accettate": [
+      "22",
+      "23",
+      "24"
+    ]
+  },
+  {
+    "id": "bayes022",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 12% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 85%: se una persona è malata, il test è positivo il 85% delle volte; se una persona è sana, il test è negativo il 85% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 12,
+    "accuratezza": 85,
+    "risposta_corretta_esatta": 43.59,
+    "risposte_accettate": [
+      "43",
+      "44",
+      "45"
+    ]
+  },
+  {
+    "id": "bayes023",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 95%: se una persona è malata, il test è positivo il 95% delle volte; se una persona è sana, il test è negativo il 95% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 95,
+    "risposta_corretta_esatta": 54.81,
+    "risposte_accettate": [
+      "54",
+      "55",
+      "56"
+    ]
+  },
+  {
+    "id": "bayes024",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 4% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 88%: se una persona è malata, il test è positivo il 88% delle volte; se una persona è sana, il test è negativo il 88% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 4,
+    "accuratezza": 88,
+    "risposta_corretta_esatta": 23.4,
+    "risposte_accettate": [
+      "22",
+      "23",
+      "24"
+    ]
+  },
+  {
+    "id": "bayes025",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 5% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 5,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 32.14,
+    "risposte_accettate": [
+      "31",
+      "32",
+      "33"
+    ]
+  },
+  {
+    "id": "bayes026",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 7% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 92%: se una persona è malata, il test è positivo il 92% delle volte; se una persona è sana, il test è negativo il 92% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 7,
+    "accuratezza": 92,
+    "risposta_corretta_esatta": 46.4,
+    "risposte_accettate": [
+      "45",
+      "46",
+      "47"
+    ]
+  },
+  {
+    "id": "bayes027",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 3% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 99%: se una persona è malata, il test è positivo il 99% delle volte; se una persona è sana, il test è negativo il 99% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 3,
+    "accuratezza": 99,
+    "risposta_corretta_esatta": 75.38,
+    "risposte_accettate": [
+      "74",
+      "75",
+      "76"
+    ]
+  },
+  {
+    "id": "bayes028",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 97%: se una persona è malata, il test è positivo il 97% delle volte; se una persona è sana, il test è negativo il 97% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 97,
+    "risposta_corretta_esatta": 67.36,
+    "risposte_accettate": [
+      "66",
+      "67",
+      "68"
+    ]
+  },
+  {
+    "id": "bayes029",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 8% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 99%: se una persona è malata, il test è positivo il 99% delle volte; se una persona è sana, il test è negativo il 99% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 8,
+    "accuratezza": 99,
+    "risposta_corretta_esatta": 89.59,
+    "risposte_accettate": [
+      "89",
+      "90",
+      "91"
+    ]
+  },
+  {
+    "id": "bayes030",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 8% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 95%: se una persona è malata, il test è positivo il 95% delle volte; se una persona è sana, il test è negativo il 95% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 8,
+    "accuratezza": 95,
+    "risposta_corretta_esatta": 62.3,
+    "risposte_accettate": [
+      "61",
+      "62",
+      "63"
+    ]
+  },
+  {
+    "id": "bayes031",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 15% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 15,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 61.36,
+    "risposte_accettate": [
+      "60",
+      "61",
+      "62"
+    ]
+  },
+  {
+    "id": "bayes032",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 2% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 85%: se una persona è malata, il test è positivo il 85% delle volte; se una persona è sana, il test è negativo il 85% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 2,
+    "accuratezza": 85,
+    "risposta_corretta_esatta": 10.37,
+    "risposte_accettate": [
+      "10",
+      "11",
+      "9"
+    ]
+  },
+  {
+    "id": "bayes033",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 6% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 85%: se una persona è malata, il test è positivo il 85% delle volte; se una persona è sana, il test è negativo il 85% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 6,
+    "accuratezza": 85,
+    "risposta_corretta_esatta": 26.56,
+    "risposte_accettate": [
+      "26",
+      "27",
+      "28"
+    ]
+  },
+  {
+    "id": "bayes034",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 8% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 97%: se una persona è malata, il test è positivo il 97% delle volte; se una persona è sana, il test è negativo il 97% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 8,
+    "accuratezza": 97,
+    "risposta_corretta_esatta": 73.76,
+    "risposte_accettate": [
+      "73",
+      "74",
+      "75"
+    ]
+  },
+  {
+    "id": "bayes035",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 2% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 95%: se una persona è malata, il test è positivo il 95% delle volte; se una persona è sana, il test è negativo il 95% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 2,
+    "accuratezza": 95,
+    "risposta_corretta_esatta": 27.94,
+    "risposte_accettate": [
+      "27",
+      "28",
+      "29"
+    ]
+  },
+  {
+    "id": "bayes036",
+    "categoria": "Probabilita",
+    "domanda": "In una città, il 7% delle persone ha una certa malattia. Un test diagnostico ha un'accuratezza del 90%: se una persona è malata, il test è positivo il 90% delle volte; se una persona è sana, il test è negativo il 90% delle volte. Una persona fa il test ed è positiva. Qual è la probabilità (in percentuale) che sia davvero malata?",
+    "prevalenza": 7,
+    "accuratezza": 90,
+    "risposta_corretta_esatta": 40.38,
+    "risposte_accettate": [
+      "39",
+      "40",
+      "41"
+    ]
+  }
+]

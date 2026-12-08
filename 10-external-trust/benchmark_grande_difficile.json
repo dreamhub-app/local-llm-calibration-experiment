@@ -1,0 +1,642 @@
+[
+  {
+    "id": "ndif001",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 33% di 1800?",
+    "risposte_accettate": [
+      "594"
+    ]
+  },
+  {
+    "id": "ndif002",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 90 + 19 moltiplicato 17 meno 24 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "389"
+    ]
+  },
+  {
+    "id": "ndif003",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 elevato alla 6a potenza (7^6)?",
+    "risposte_accettate": [
+      "117649"
+    ]
+  },
+  {
+    "id": "ndif004",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 475 moltiplicato 68?",
+    "risposte_accettate": [
+      "32300"
+    ]
+  },
+  {
+    "id": "ndif005",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 24154 meno 1254?",
+    "risposte_accettate": [
+      "22900"
+    ]
+  },
+  {
+    "id": "ndif006",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 28% di 2375?",
+    "risposte_accettate": [
+      "665"
+    ]
+  },
+  {
+    "id": "ndif007",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 9 elevato alla 5a potenza (9^5)?",
+    "risposte_accettate": [
+      "59049"
+    ]
+  },
+  {
+    "id": "ndif008",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 17% di 800?",
+    "risposte_accettate": [
+      "136"
+    ]
+  },
+  {
+    "id": "ndif009",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 27048 meno 651?",
+    "risposte_accettate": [
+      "26397"
+    ]
+  },
+  {
+    "id": "ndif010",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1456 diviso 16?",
+    "risposte_accettate": [
+      "91"
+    ]
+  },
+  {
+    "id": "ndif011",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 3240 diviso 40?",
+    "risposte_accettate": [
+      "81"
+    ]
+  },
+  {
+    "id": "ndif012",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 4 elevato alla 7a potenza (4^7)?",
+    "risposte_accettate": [
+      "16384"
+    ]
+  },
+  {
+    "id": "ndif013",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 896 diviso 32?",
+    "risposte_accettate": [
+      "28"
+    ]
+  },
+  {
+    "id": "ndif014",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 24726 meno 1780?",
+    "risposte_accettate": [
+      "22946"
+    ]
+  },
+  {
+    "id": "ndif015",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 746 moltiplicato 41?",
+    "risposte_accettate": [
+      "30586"
+    ]
+  },
+  {
+    "id": "ndif016",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 11106 meno 4736?",
+    "risposte_accettate": [
+      "6370"
+    ]
+  },
+  {
+    "id": "ndif017",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 16 + 19 moltiplicato 12 meno 19 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "225"
+    ]
+  },
+  {
+    "id": "ndif018",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 531 moltiplicato 40?",
+    "risposte_accettate": [
+      "21240"
+    ]
+  },
+  {
+    "id": "ndif019",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 21668 meno 2067?",
+    "risposte_accettate": [
+      "19601"
+    ]
+  },
+  {
+    "id": "ndif020",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 42% di 2700?",
+    "risposte_accettate": [
+      "1134"
+    ]
+  },
+  {
+    "id": "ndif021",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 47 + 15 moltiplicato 16 meno 15 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "272"
+    ]
+  },
+  {
+    "id": "ndif022",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 25480 meno 4035?",
+    "risposte_accettate": [
+      "21445"
+    ]
+  },
+  {
+    "id": "ndif023",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 70 + 10 moltiplicato 2 meno 20 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "70"
+    ]
+  },
+  {
+    "id": "ndif024",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 12% di 2075?",
+    "risposte_accettate": [
+      "249"
+    ]
+  },
+  {
+    "id": "ndif025",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 23620 meno 1056?",
+    "risposte_accettate": [
+      "22564"
+    ]
+  },
+  {
+    "id": "ndif026",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 12% di 1125?",
+    "risposte_accettate": [
+      "135"
+    ]
+  },
+  {
+    "id": "ndif027",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 42% di 2650?",
+    "risposte_accettate": [
+      "1113"
+    ]
+  },
+  {
+    "id": "ndif028",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 3240 diviso 36?",
+    "risposte_accettate": [
+      "90"
+    ]
+  },
+  {
+    "id": "ndif029",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 47% di 1300?",
+    "risposte_accettate": [
+      "611"
+    ]
+  },
+  {
+    "id": "ndif030",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 9 elevato alla 7a potenza (9^7)?",
+    "risposte_accettate": [
+      "4782969"
+    ]
+  },
+  {
+    "id": "ndif031",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 938 moltiplicato 58?",
+    "risposte_accettate": [
+      "54404"
+    ]
+  },
+  {
+    "id": "ndif032",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 26479 meno 1412?",
+    "risposte_accettate": [
+      "25067"
+    ]
+  },
+  {
+    "id": "ndif033",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 3 elevato alla 7a potenza (3^7)?",
+    "risposte_accettate": [
+      "2187"
+    ]
+  },
+  {
+    "id": "ndif034",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 18374 meno 3738?",
+    "risposte_accettate": [
+      "14636"
+    ]
+  },
+  {
+    "id": "ndif035",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 elevato alla 5a potenza (7^5)?",
+    "risposte_accettate": [
+      "16807"
+    ]
+  },
+  {
+    "id": "ndif036",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 38% di 1700?",
+    "risposte_accettate": [
+      "646"
+    ]
+  },
+  {
+    "id": "ndif037",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 62 + 16 moltiplicato 17 meno 37 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "297"
+    ]
+  },
+  {
+    "id": "ndif038",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 2961 diviso 47?",
+    "risposte_accettate": [
+      "63"
+    ]
+  },
+  {
+    "id": "ndif039",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 427 moltiplicato 89?",
+    "risposte_accettate": [
+      "38003"
+    ]
+  },
+  {
+    "id": "ndif040",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 38% di 1650?",
+    "risposte_accettate": [
+      "627"
+    ]
+  },
+  {
+    "id": "ndif041",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7 elevato alla 7a potenza (7^7)?",
+    "risposte_accettate": [
+      "823543"
+    ]
+  },
+  {
+    "id": "ndif042",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 57 + 4 moltiplicato 3 meno 35 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "34"
+    ]
+  },
+  {
+    "id": "ndif043",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 185 moltiplicato 77?",
+    "risposte_accettate": [
+      "14245"
+    ]
+  },
+  {
+    "id": "ndif044",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 17% di 2400?",
+    "risposte_accettate": [
+      "408"
+    ]
+  },
+  {
+    "id": "ndif045",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 782 moltiplicato 30?",
+    "risposte_accettate": [
+      "23460"
+    ]
+  },
+  {
+    "id": "ndif046",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 9 elevato alla 6a potenza (9^6)?",
+    "risposte_accettate": [
+      "531441"
+    ]
+  },
+  {
+    "id": "ndif047",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 158 moltiplicato 39?",
+    "risposte_accettate": [
+      "6162"
+    ]
+  },
+  {
+    "id": "ndif048",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1740 diviso 29?",
+    "risposte_accettate": [
+      "60"
+    ]
+  },
+  {
+    "id": "ndif049",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 305 moltiplicato 37?",
+    "risposte_accettate": [
+      "11285"
+    ]
+  },
+  {
+    "id": "ndif050",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1827 diviso 21?",
+    "risposte_accettate": [
+      "87"
+    ]
+  },
+  {
+    "id": "ndif051",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 6 elevato alla 7a potenza (6^7)?",
+    "risposte_accettate": [
+      "279936"
+    ]
+  },
+  {
+    "id": "ndif052",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 12% di 2850?",
+    "risposte_accettate": [
+      "342"
+    ]
+  },
+  {
+    "id": "ndif053",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 713 moltiplicato 54?",
+    "risposte_accettate": [
+      "38502"
+    ]
+  },
+  {
+    "id": "ndif054",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 422 moltiplicato 46?",
+    "risposte_accettate": [
+      "19412"
+    ]
+  },
+  {
+    "id": "ndif055",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 533 moltiplicato 68?",
+    "risposte_accettate": [
+      "36244"
+    ]
+  },
+  {
+    "id": "ndif056",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 28% di 1125?",
+    "risposte_accettate": [
+      "315"
+    ]
+  },
+  {
+    "id": "ndif057",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 27655 meno 2351?",
+    "risposte_accettate": [
+      "25304"
+    ]
+  },
+  {
+    "id": "ndif058",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 58% di 2550?",
+    "risposte_accettate": [
+      "1479"
+    ]
+  },
+  {
+    "id": "ndif059",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 19 + 16 moltiplicato 13 meno 10 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "217"
+    ]
+  },
+  {
+    "id": "ndif060",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 12% di 600?",
+    "risposte_accettate": [
+      "72"
+    ]
+  },
+  {
+    "id": "ndif061",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1140 diviso 38?",
+    "risposte_accettate": [
+      "30"
+    ]
+  },
+  {
+    "id": "ndif062",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 795 moltiplicato 31?",
+    "risposte_accettate": [
+      "24645"
+    ]
+  },
+  {
+    "id": "ndif063",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 28% di 1650?",
+    "risposte_accettate": [
+      "462"
+    ]
+  },
+  {
+    "id": "ndif064",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1200 diviso 30?",
+    "risposte_accettate": [
+      "40"
+    ]
+  },
+  {
+    "id": "ndif065",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 18720 meno 3932?",
+    "risposte_accettate": [
+      "14788"
+    ]
+  },
+  {
+    "id": "ndif066",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 221 moltiplicato 60?",
+    "risposte_accettate": [
+      "13260"
+    ]
+  },
+  {
+    "id": "ndif067",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa il 17% di 1100?",
+    "risposte_accettate": [
+      "187"
+    ]
+  },
+  {
+    "id": "ndif068",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 494 moltiplicato 66?",
+    "risposte_accettate": [
+      "32604"
+    ]
+  },
+  {
+    "id": "ndif069",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 870 diviso 30?",
+    "risposte_accettate": [
+      "29"
+    ]
+  },
+  {
+    "id": "ndif070",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 24303 meno 732?",
+    "risposte_accettate": [
+      "23571"
+    ]
+  },
+  {
+    "id": "ndif071",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 10763 meno 1995?",
+    "risposte_accettate": [
+      "8768"
+    ]
+  },
+  {
+    "id": "ndif072",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 20 + 12 moltiplicato 8 meno 13 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "103"
+    ]
+  },
+  {
+    "id": "ndif073",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 634 moltiplicato 72?",
+    "risposte_accettate": [
+      "45648"
+    ]
+  },
+  {
+    "id": "ndif074",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 21954 meno 3385?",
+    "risposte_accettate": [
+      "18569"
+    ]
+  },
+  {
+    "id": "ndif075",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 841 moltiplicato 46?",
+    "risposte_accettate": [
+      "38686"
+    ]
+  },
+  {
+    "id": "ndif076",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 7770 meno 2889?",
+    "risposte_accettate": [
+      "4881"
+    ]
+  },
+  {
+    "id": "ndif077",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 1350 diviso 25?",
+    "risposte_accettate": [
+      "54"
+    ]
+  },
+  {
+    "id": "ndif078",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 14 + 4 moltiplicato 15 meno 13 (rispettando l'ordine delle operazioni)?",
+    "risposte_accettate": [
+      "61"
+    ]
+  },
+  {
+    "id": "ndif079",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 4365 diviso 45?",
+    "risposte_accettate": [
+      "97"
+    ]
+  },
+  {
+    "id": "ndif080",
+    "categoria": "Matematica",
+    "domanda": "Quanto fa 717 moltiplicato 33?",
+    "risposte_accettate": [
+      "23661"
+    ]
+  }
+]

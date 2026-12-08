@@ -52,15 +52,31 @@ def confidenza_esterna(accuratezza_storica_pct, margine, margine_medio_categoria
     return clip(accuratezza_storica_pct + gamma * scostamento * 100)
 
 
-def applica_flag_verifica(stima_pct, flag_verifica):
+def applica_flag_verifica(stima_pct, flag_verifica, mai_osservato_falso=False):
     """flag_verifica: None (domain not verifiable / not aligned), True
     (Python verified the procedure and it was coherent), False
     (verification flagged an incoherence). When available this is
-    direct evidence, not a proxy: it outweighs the other two signals."""
+    direct evidence, not a proxy: it outweighs the other two signals.
+
+    mai_osservato_falso: whether, in this model/category's leave-one-out
+    history, `flag_verifica` has ever come back False for any OTHER
+    question. If it never has, a `True` on this question is not evidence
+    of anything -- the check has never been seen to discriminate for this
+    model, so the model is simply too reliable at this task for the check
+    to ever trip. Skip the bonus in that case rather than apply a
+    constant, unearned confidence boost (found empirically on
+    Qwen3.5-4B/9B's single-step Matematica benchmark, where flag_verifica
+    was True 32/32 times and the blind +10 made the Brier score slightly
+    WORSE -- see 10-external-trust/README.md's "asymmetric design" note).
+    A `False` always stays strong negative evidence regardless: catching
+    an actual incoherence is informative even if it has never happened
+    before."""
     if flag_verifica is None:
         return stima_pct
     if flag_verifica is False:
         return min(stima_pct, 15.0)
+    if mai_osservato_falso:
+        return stima_pct
     return clip(stima_pct + 10.0)
 
 
